@@ -1,6 +1,8 @@
 <?php
 /**
  * bowtieCMS — Kreator startowy Kickstart (samousuwajacy sie po instalacji).
+ * Konfiguruje Cockpit CMS v2.14.1, role, klucz API, uzytkownika admina/klienta
+ * oraz opcjonalna integracje MariaDB i GitHub Actions.
  */
 
 declare(strict_types=1);
@@ -31,38 +33,84 @@ function sanitizeSvg(string $svgContent): string
     return $clean;
 }
 
+function ensureStorageDir(string $relativePath): bool
+{
+    $dir = __DIR__ . '/storage' . $relativePath;
+    if (!is_dir($dir) && !@mkdir($dir, 0755, true) && !is_dir($dir)) {
+        return false;
+    }
+    if ($relativePath === '/data' && !is_file($dir . '/.htaccess')) {
+        @file_put_contents($dir . '/.htaccess', "deny from all\n");
+    }
+    return is_writable($dir);
+}
+
+$envChecks = [
+    'Wersja PHP >= 8.3.0 (wymagana przez Cockpit CMS v2.14.1)' => version_compare(PHP_VERSION, '8.3.0', '>='),
+    'Rozszerzenie PDO + pdo_sqlite' => extension_loaded('pdo') && extension_loaded('pdo_sqlite'),
+    'Rozszerzenie curl' => extension_loaded('curl'),
+    'Rozszerzenie fileinfo' => extension_loaded('fileinfo'),
+    'Rozszerzenie gd' => extension_loaded('gd'),
+    'Rozszerzenie openssl' => extension_loaded('openssl'),
+    'Zapisywalny katalog cms/config/' => is_dir(__DIR__ . '/config') && is_writable(__DIR__ . '/config'),
+    'Zapisywalny katalog cms/storage/data/' => ensureStorageDir('/data'),
+    'Zapisywalny katalog cms/storage/cache/' => ensureStorageDir('/cache'),
+    'Zapisywalny katalog cms/storage/tmp/thumbs/' => ensureStorageDir('/tmp/thumbs'),
+    'Zapisywalny katalog cms/storage/uploads/' => ensureStorageDir('/uploads'),
+];
+
+$failedChecks = [];
+foreach ($envChecks as $label => $passed) {
+    if (!$passed) {
+        $failedChecks[] = $label;
+    }
+}
+
+$detectedScheme = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ? 'https' : 'http';
+$detectedHost = $_SERVER['HTTP_HOST'] ?? 'localhost';
+$defaultDomain = $detectedScheme . '://' . $detectedHost;
+
 $errors = [];
 $completed = false;
 $generatedApiKey = '';
 
 $values = [
-    'company_name' => '',
-    'domain' => '',
+    'company_name' => 'Firma Testowa',
+    'domain' => $defaultDomain,
     'primary_color' => '#467099',
     'contact_email' => '',
     'contact_phone' => '',
     'contact_address' => '',
+    'verify_mariadb' => '0',
     'db_host' => 'localhost',
     'db_port' => '3306',
     'db_name' => '',
     'db_user' => '',
     'admin_user' => 'admin',
     'admin_email' => '',
+    'create_client_user' => '1',
+    'client_user' => 'klient',
+    'client_email' => '',
     'github_repo' => '',
 ];
 
-if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
+if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST' && $failedChecks === []) {
     $csrf = (string) ($_POST['csrf_token'] ?? '');
     if (!hash_equals((string) $_SESSION['kickstart_csrf'], $csrf)) {
         $errors[] = 'Nieprawidlowy token bezpieczenstwa (CSRF). Odswiez strone i sprobuj ponownie.';
     }
 
     foreach ($values as $key => $default) {
-        $values[$key] = trim((string) ($_POST[$key] ?? $default));
+        if ($key === 'verify_mariadb' || $key === 'create_client_user') {
+            $values[$key] = isset($_POST[$key]) ? '1' : '0';
+        } else {
+            $values[$key] = trim((string) ($_POST[$key] ?? $default));
+        }
     }
 
     $dbPass = (string) ($_POST['db_pass'] ?? '');
     $adminPass = (string) ($_POST['admin_password'] ?? '');
+    $clientPass = (string) ($_POST['client_password'] ?? '');
     $githubPat = trim((string) ($_POST['github_pat'] ?? ''));
 
     if ($values['company_name'] === '') {
@@ -83,17 +131,32 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
         $errors[] = 'Podaj poprawny adres e-mail kontaktowy do stopki.';
     }
 
-    if ($values['db_host'] === '' || $values['db_name'] === '' || $values['db_user'] === '') {
-        $errors[] = 'Dane dostepowe do bazy MariaDB (host, nazwa bazy, uzytkownik) sa wymagane.';
+    if ($values['verify_mariadb'] === '1') {
+        $dbPort = (int) $values['db_port'];
+        if ($values['db_host'] === '' || $values['db_name'] === '' || $values['db_user'] === '') {
+            $errors[] = 'Dane dostepowe do bazy MariaDB (host, nazwa bazy, uzytkownik) sa wymagane po zaznaczeniu weryfikacji MariaDB.';
+        } elseif ($dbPort < 1 || $dbPort > 65535) {
+            $errors[] = 'Podaj poprawny numer portu bazy danych MariaDB.';
+        } else {
+            try {
+                $dsn = sprintf(
+                    'mysql:host=%s;port=%d;dbname=%s;charset=utf8mb4',
+                    $values['db_host'],
+                    $dbPort,
+                    $values['db_name']
+                );
+                new PDO($dsn, $values['db_user'], $dbPass, [
+                    PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
+                    PDO::ATTR_TIMEOUT => 5,
+                ]);
+            } catch (Throwable $e) {
+                $errors[] = 'Nie udalo sie polaczyc z baza MariaDB: ' . $e->getMessage();
+            }
+        }
     }
 
-    $dbPort = (int) $values['db_port'];
-    if ($dbPort < 1 || $dbPort > 65535) {
-        $errors[] = 'Podaj poprawny numer portu bazy danych.';
-    }
-
-    if (!preg_match('/^[A-Za-z0-9_-]{3,40}$/', $values['admin_user'])) {
-        $errors[] = 'Login administratora powinien miec 3-40 znakow (litery, cyfry, _ lub -).';
+    if (!preg_match('/^[A-Za-z0-9_.-]{2,60}$/', $values['admin_user'])) {
+        $errors[] = 'Login administratora powinien miec 2-60 znakow (litery, cyfry, ., _ lub -).';
     }
 
     if (filter_var($values['admin_email'], FILTER_VALIDATE_EMAIL) === false) {
@@ -104,30 +167,23 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
         $errors[] = 'Haslo administratora musi miec co najmniej 8 znakow.';
     }
 
-    if (!preg_match('/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/', $values['github_repo'])) {
-        $errors[] = 'Repozytorium GitHub musi miec format wlasciciel/nazwa (np. firma/strona-www).';
-    }
-
-    if ($githubPat === '') {
-        $errors[] = 'Token GitHub PAT jest wymagany do automatycznej publikacji.';
-    }
-
-    // Weryfikacja polaczenia PDO z MariaDB
-    if ($errors === []) {
-        try {
-            $dsn = sprintf(
-                'mysql:host=%s;port=%d;dbname=%s;charset=utf8mb4',
-                $values['db_host'],
-                $dbPort,
-                $values['db_name']
-            );
-            new PDO($dsn, $values['db_user'], $dbPass, [
-                PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
-                PDO::ATTR_TIMEOUT => 5,
-            ]);
-        } catch (Throwable $e) {
-            $errors[] = 'Nie udalo sie polaczyc z baza MariaDB: ' . $e->getMessage();
+    if ($values['create_client_user'] === '1') {
+        if (!preg_match('/^[A-Za-z0-9_.-]{2,60}$/', $values['client_user'])) {
+            $errors[] = 'Login konta testowego klienta powinien miec 2-60 znakow.';
         }
+        if (filter_var($values['client_email'], FILTER_VALIDATE_EMAIL) === false) {
+            $errors[] = 'Podaj poprawny adres e-mail konta klienta.';
+        }
+        if (strlen($clientPass) < 8) {
+            $errors[] = 'Haslo konta klienta musi miec co najmniej 8 znakow.';
+        }
+        if ($values['client_user'] === $values['admin_user']) {
+            $errors[] = 'Login konta klienta musi roznic sie od loginu administratora.';
+        }
+    }
+
+    if ($values['github_repo'] !== '' && !preg_match('/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/', $values['github_repo'])) {
+        $errors[] = 'Repozytorium GitHub musi miec format wlasciciel/nazwa (np. firma/strona-www).';
     }
 
     // Obsluga uploadu logo (SVG / PNG / WebP)
@@ -158,87 +214,199 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
                     $errors[] = 'Logo musi byc w formacie SVG, PNG lub WebP.';
                 } else {
                     $uploadsDir = __DIR__ . '/storage/uploads';
-                    if (!is_dir($uploadsDir) && !mkdir($uploadsDir, 0755, true) && !is_dir($uploadsDir)) {
-                        $errors[] = 'Nie mozna utworzyc katalogu cms/storage/uploads.';
-                    } else {
-                        $targetName = 'logo.' . $ext;
-                        $targetPath = $uploadsDir . '/' . $targetName;
+                    $targetName = 'logo.' . $ext;
+                    $targetPath = $uploadsDir . '/' . $targetName;
 
-                        if ($ext === 'svg') {
-                            $rawSvg = (string) file_get_contents($tmpPath);
-                            if (stripos($rawSvg, '<svg') === false) {
-                                $errors[] = 'Przeslany plik SVG jest nieprawidlowy.';
-                            } elseif (file_put_contents($targetPath, sanitizeSvg($rawSvg)) === false) {
-                                $errors[] = 'Nie udalo sie zapisac pliku logo SVG.';
-                            } else {
-                                $logoFileName = $targetName;
-                            }
-                        } elseif (!move_uploaded_file($tmpPath, $targetPath)) {
-                            $errors[] = 'Nie udalo sie zapisac pliku logo.';
+                    if ($ext === 'svg') {
+                        $rawSvg = (string) file_get_contents($tmpPath);
+                        if (stripos($rawSvg, '<svg') === false) {
+                            $errors[] = 'Przeslany plik SVG jest nieprawidlowy.';
+                        } elseif (file_put_contents($targetPath, sanitizeSvg($rawSvg)) === false) {
+                            $errors[] = 'Nie udalo sie zapisac pliku logo SVG.';
                         } else {
                             $logoFileName = $targetName;
                         }
+                    } elseif (!move_uploaded_file($tmpPath, $targetPath)) {
+                        $errors[] = 'Nie udalo sie zapisac pliku logo.';
+                    } else {
+                        $logoFileName = $targetName;
                     }
                 }
             }
         }
     }
 
-    // Zapis config.php, utworzenie znacznika .installed i samousuniecie instalatora
     if ($errors === []) {
         $configDir = __DIR__ . '/config';
-        if (!is_dir($configDir) && !mkdir($configDir, 0755, true) && !is_dir($configDir)) {
-            $errors[] = 'Nie mozna utworzyc katalogu cms/config.';
-        } else {
-            $generatedApiKey = bin2hex(random_bytes(32));
-            $secKey = bin2hex(random_bytes(32));
-            $dsn = sprintf(
-                'mysql:host=%s;port=%d;dbname=%s;charset=utf8mb4',
-                $values['db_host'],
-                $dbPort,
-                $values['db_name']
-            );
+        $generatedApiKey = bin2hex(random_bytes(32));
+        $secKey = bin2hex(random_bytes(32));
 
-            $configData = [
-                'app.name' => $values['company_name'] . ' CMS',
-                'sec-key' => $secKey,
-                'i18n' => 'pl',
-                'database' => [
-                    'server' => $dsn,
-                    'options' => [
-                        'user' => $values['db_user'],
-                        'password' => $dbPass,
-                    ],
+        $configData = [
+            'app.name' => $values['company_name'] . ' CMS',
+            'sec-key' => $secKey,
+            'site_url' => $values['domain'],
+            'bowtie' => [
+                'api_key' => $generatedApiKey,
+                'github_repo' => $values['github_repo'],
+                'github_pat' => $githubPat,
+                'site_meta' => [
+                    'company_name' => $values['company_name'],
+                    'domain' => $values['domain'],
+                    'logo' => $logoFileName,
+                    'primary_color' => strtoupper($values['primary_color']),
+                    'contact_email' => $values['contact_email'],
+                    'contact_phone' => $values['contact_phone'],
+                    'contact_address' => $values['contact_address'],
                 ],
-                'bowtie' => [
-                    'api_key' => $generatedApiKey,
-                    'github_repo' => $values['github_repo'],
-                    'github_pat' => $githubPat,
-                    'site_meta' => [
-                        'company_name' => $values['company_name'],
-                        'domain' => $values['domain'],
-                        'logo' => $logoFileName,
-                        'primary_color' => strtoupper($values['primary_color']),
-                        'contact_email' => $values['contact_email'],
-                        'contact_phone' => $values['contact_phone'],
-                        'contact_address' => $values['contact_address'],
-                    ],
-                    'admin' => [
-                        'user' => $values['admin_user'],
-                        'email' => $values['admin_email'],
-                        'password_hash' => password_hash($adminPass, PASSWORD_DEFAULT),
-                    ],
-                ],
+            ],
+        ];
+
+        if ($values['verify_mariadb'] === '1') {
+            $configData['bowtie']['mariadb'] = [
+                'host' => $values['db_host'],
+                'port' => (int) $values['db_port'],
+                'dbname' => $values['db_name'],
+                'user' => $values['db_user'],
             ];
+        }
 
-            $configPhp = "<?php\nreturn " . var_export($configData, true) . ";\n";
-            if (file_put_contents($configDir . '/config.php', $configPhp, LOCK_EX) === false) {
-                $errors[] = 'Nie udalo sie zapisac pliku cms/config/config.php. Sprawdz uprawnienia zapisu.';
-            } elseif (file_put_contents($installedMarker, gmdate('c') . "\n", LOCK_EX) === false) {
-                $errors[] = 'Nie udalo sie utworzyc pliku znacznika cms/.installed.';
-            } else {
-                $completed = true;
-                @unlink(__FILE__);
+        $configPhp = "<?php\nreturn " . var_export($configData, true) . ";\n";
+        if (file_put_contents($configDir . '/config.php', $configPhp, LOCK_EX) === false) {
+            $errors[] = 'Nie udalo sie zapisac pliku cms/config/config.php. Sprawdz uprawnienia zapisu.';
+        } else {
+            try {
+                if (!class_exists('Cockpit')) {
+                    require __DIR__ . '/bootstrap.php';
+                }
+                $app = Cockpit::instance(__DIR__);
+                $now = time();
+
+                // 1. Konto administratora Cockpit CMS
+                if ($app->dataStorage->getCollection('system/users')->count() === 0) {
+                    $adminAccount = [
+                        'active' => true,
+                        'user' => $values['admin_user'],
+                        'name' => $values['admin_user'],
+                        'email' => $values['admin_email'],
+                        'password' => $app->hash($adminPass),
+                        'i18n' => 'en',
+                        'role' => 'admin',
+                        'theme' => 'auto',
+                        '_created' => $now,
+                        '_modified' => $now,
+                    ];
+                    $app->dataStorage->save('system/users', $adminAccount);
+                }
+
+                // 2. Rola "klient" z cms/storage/system/roles.php
+                $rolesFile = __DIR__ . '/storage/system/roles.php';
+                $rolesDef = is_file($rolesFile) ? require $rolesFile : [];
+                if (is_array($rolesDef) && isset($rolesDef['klient'])) {
+                    $klientDef = $rolesDef['klient'];
+                    $klientPerms = array_filter(
+                        is_array($klientDef['permissions'] ?? null) ? $klientDef['permissions'] : [],
+                        static fn($val) => (bool) $val
+                    );
+
+                    if (!$app->dataStorage->findOne('system/roles', ['appid' => 'klient'])) {
+                        $klientRole = [
+                            'appid' => 'klient',
+                            'name' => (string) ($klientDef['name'] ?? 'Klient'),
+                            'info' => (string) ($klientDef['info'] ?? ''),
+                            'permissions' => $klientPerms,
+                            'expressions' => [],
+                            '_created' => $now,
+                            '_modified' => $now,
+                        ];
+                        $app->dataStorage->save('system/roles', $klientRole);
+                    }
+                }
+
+                // 3. Rola read-only dla Astro build API oraz klucz API
+                if (!$app->dataStorage->findOne('system/roles', ['appid' => 'bowtie_api'])) {
+                    $apiRole = [
+                        'appid' => 'bowtie_api',
+                        'name' => 'bowtieCMS API (Read-only)',
+                        'info' => 'Tylko odczyt opublikowanych podstron dla builda Astro SSG',
+                        'permissions' => [
+                            'content/pages/read' => true,
+                        ],
+                        'expressions' => [],
+                        '_created' => $now,
+                        '_modified' => $now,
+                    ];
+                    $app->dataStorage->save('system/roles', $apiRole);
+                }
+
+                $apiKeyDoc = [
+                    'key' => $generatedApiKey,
+                    'name' => 'bowtieCMS Astro Build',
+                    'role' => 'bowtie_api',
+                    'meta' => [],
+                    '_created' => $now,
+                    '_modified' => $now,
+                ];
+                $app->dataStorage->save('system/api_keys', $apiKeyDoc);
+
+                // 4. Opcjonalne konto testowe z rola "klient"
+                if ($values['create_client_user'] === '1' && !$app->dataStorage->findOne('system/users', ['user' => $values['client_user']])) {
+                    $clientAccount = [
+                        'active' => true,
+                        'user' => $values['client_user'],
+                        'name' => 'Klient',
+                        'email' => $values['client_email'],
+                        'password' => $app->hash($clientPass),
+                        'i18n' => 'en',
+                        'role' => 'klient',
+                        'theme' => 'auto',
+                        '_created' => $now,
+                        '_modified' => $now,
+                    ];
+                    $app->dataStorage->save('system/users', $clientAccount);
+                }
+
+                // 5. Startowa strona "home", aby API i Astro od razu zwracaly tresc
+                if ($app->dataStorage->getCollection('content/collections/pages')->count() === 0) {
+                    $starterHome = [
+                        'title' => 'Strona główna',
+                        'slug' => 'home',
+                        'seoDescription' => 'Oficjalna strona internetowa ' . $values['company_name'],
+                        'sections' => [
+                            [
+                                'component' => 'hero',
+                                'settings' => [
+                                    'heading' => 'Witamy w ' . $values['company_name'],
+                                    'subheading' => 'To jest startowa sekcja Hero wygenerowana przez kreator bowtieCMS Kickstart. Mozesz ja dowolnie edytowac w panelu CMS.',
+                                    'ctaText' => 'Skontaktuj się',
+                                    'ctaLink' => $values['contact_email'] !== '' ? 'mailto:' . $values['contact_email'] : '#main-content',
+                                ],
+                            ],
+                            [
+                                'component' => 'text',
+                                'settings' => [
+                                    'content' => '<h2>Pierwsze kroki</h2><p>Zaloguj sie do panelu <strong>/cms</strong>, edytuj kolekcje <em>Podstrony</em> i dodaj wlasne sekcje lub podstrony.</p>',
+                                ],
+                            ],
+                        ],
+                        '_state' => 1,
+                        '_created' => $now,
+                        '_modified' => $now,
+                    ];
+                    $app->dataStorage->save('content/collections/pages', $starterHome);
+                }
+
+                $app->helper('acl')->cache();
+                $app->helper('api')->cache();
+                $app->trigger('app.system.install');
+
+                if (file_put_contents($installedMarker, gmdate('c') . "\n", LOCK_EX) === false) {
+                    $errors[] = 'Nie udalo sie utworzyc pliku znacznika cms/.installed.';
+                } else {
+                    $completed = true;
+                    @unlink(__FILE__);
+                }
+            } catch (Throwable $e) {
+                $errors[] = 'Blad podczas inicjalizacji Cockpit CMS: ' . $e->getMessage();
             }
         }
     }
@@ -254,14 +422,16 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
     :root { --primary: #467099; --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #475569; --border: #cbd5e1; }
     * { box-sizing: border-box; }
     body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; }
-    .wrap { max-width: 760px; margin: 2.5rem auto; padding: 0 1rem; }
+    .wrap { max-width: 780px; margin: 2.5rem auto; padding: 0 1rem; }
     .card { background: var(--card); border: 1px solid #e2e8f0; border-radius: 14px; padding: 2rem; box-shadow: 0 4px 20px rgba(15, 23, 42, .05); }
     h1 { margin: 0 0 .5rem; font-size: 1.65rem; }
-    h2 { margin: 1.75rem 0 .75rem; font-size: 1.1rem; border-bottom: 1px solid #e2e8f0; padding-bottom: .35rem; color: var(--primary); }
-    p.lead { margin: 0 0 1.5rem; color: var(--muted); }
+    h2 { margin: 1.75rem 0 .75rem; font-size: 1.05rem; border-bottom: 1px solid #e2e8f0; padding-bottom: .35rem; color: var(--primary); }
+    p.lead { margin: 0 0 1.25rem; color: var(--muted); }
+    .hint { font-size: .82rem; color: var(--muted); margin: .25rem 0 .75rem; }
     .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
     .full { grid-column: 1 / -1; }
     label { display: block; font-size: .875rem; font-weight: 600; margin-bottom: .3rem; }
+    label.inline { display: flex; align-items: center; gap: .5rem; font-weight: 600; cursor: pointer; }
     input[type="text"], input[type="email"], input[type="password"], input[type="url"], input[type="number"], input[type="file"] {
       width: 100%; padding: .6rem .75rem; border: 1px solid var(--border); border-radius: 8px; font-size: .95rem; background: #fff;
     }
@@ -270,7 +440,8 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
     .alert { background: #fef2f2; border: 1px solid #fecaca; color: #991b1b; padding: 1rem; border-radius: 8px; margin-bottom: 1.25rem; }
     .alert ul { margin: 0; padding-left: 1.25rem; }
     .success { background: #f0fdf4; border: 1px solid #bbf7d0; color: #166534; padding: 1.25rem; border-radius: 10px; }
-    .code { display: block; margin: .75rem 0; padding: .75rem; background: #0f172a; color: #f8fafc; border-radius: 8px; font-family: monospace; word-break: break-all; font-size: .875rem; }
+    .code { display: block; margin: .75rem 0; padding: .85rem; background: #0f172a; color: #f8fafc; border-radius: 8px; font-family: monospace; white-space: pre-wrap; word-break: break-all; font-size: .84rem; }
+    .btn { display: inline-block; margin-top: 1rem; padding: .7rem 1.2rem; border-radius: 8px; background: var(--primary); color: #fff; text-decoration: none; font-weight: 600; }
     button { margin-top: 1.75rem; width: 100%; padding: .85rem 1.25rem; border: 0; border-radius: 10px; background: var(--primary); color: #fff; font-size: 1rem; font-weight: 600; cursor: pointer; }
     button:hover { filter: brightness(0.95); }
     @media (max-width: 640px) { .grid { grid-template-columns: 1fr; } }
@@ -280,16 +451,27 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
   <div class="wrap">
     <div class="card">
       <h1>bowtieCMS Kickstart</h1>
-      <p class="lead">Jednorazowa konfiguracja witryny klienta, polaczenia MariaDB oraz automatyzacji publikacji GitHub Actions.</p>
+      <p class="lead">Kreator startowy dla Cockpit CMS v2.14.1 oraz frontendu Astro SSG.</p>
 
-      <?php if ($completed): ?>
+      <?php if ($failedChecks !== []): ?>
+        <div class="alert">
+          <strong>Hosting nie spelnia wymagan srodowiskowych:</strong>
+          <ul>
+            <?php foreach ($failedChecks as $checkError): ?>
+              <li><?= h($checkError) ?></li>
+            <?php endforeach; ?>
+          </ul>
+        </div>
+      <?php elseif ($completed): ?>
         <div class="success">
           <h2>Instalacja zakonczona pomyslnie</h2>
-          <p>Plik <code>cms/config/config.php</code> oraz znacznik <code>cms/.installed</code> zostaly utworzone, a instalator <code>install.php</code> zostal usuniety z serwera.</p>
-          <p><strong>Skopiuj ponizszy klucz do sekretow GitHub Actions (<code>COCKPIT_API_KEY</code>):</strong></p>
-          <code class="code"><?= h($generatedApiKey) ?></code>
-          <p>Pozostale wymagane sekrety repozytorium: <code>COCKPIT_API_URL</code>, <code>COCKPIT_ASSET_URL</code>, <code>BOWTIE_META_URL</code>, <code>FTP_SERVER</code>, <code>FTP_USERNAME</code>, <code>FTP_PASSWORD</code>, <code>FTP_SERVER_DIR</code>.</p>
-          <p><a href="/cms">Przejdz do panelu Cockpit CMS</a></p>
+          <p>Utworzono <code>cms/config/config.php</code>, konto administratora, role <code>klient</code>, klucz API oraz startowa podstrone <code>home</code>. Plik <code>install.php</code> zostal automatycznie usuniety.</p>
+          <p><strong>Gotowa konfiguracja <code>.env</code> do lokalnych testow Astro (lub sekretow GitHub Actions):</strong></p>
+          <pre class="code">COCKPIT_API_URL=<?= h($values['domain']) ?>/cms/api
+COCKPIT_API_KEY=<?= h($generatedApiKey) ?>
+COCKPIT_ASSET_URL=<?= h($values['domain']) ?>/cms/storage/uploads
+BOWTIE_META_URL=<?= h($values['domain']) ?>/cms/site-meta.php</pre>
+          <a class="btn" href="/cms">Otworz panel Cockpit CMS</a>
         </div>
       <?php else: ?>
         <?php if ($errors !== []): ?>
@@ -309,11 +491,11 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
           <div class="grid">
             <div>
               <label for="company_name">Nazwa firmy *</label>
-              <input id="company_name" name="company_name" type="text" required value="<?= h($values['company_name']) ?>" placeholder="np. Studio Przyklad Sp. z o.o.">
+              <input id="company_name" name="company_name" type="text" required value="<?= h($values['company_name']) ?>">
             </div>
             <div>
-              <label for="domain">Domena docelowa *</label>
-              <input id="domain" name="domain" type="url" required value="<?= h($values['domain']) ?>" placeholder="https://domena-klienta.pl">
+              <label for="domain">Domena / URL hostingu *</label>
+              <input id="domain" name="domain" type="url" required value="<?= h($values['domain']) ?>">
             </div>
             <div>
               <label for="logo">Logo witryny (SVG, PNG lub WebP, max 2 MB)</label>
@@ -332,7 +514,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
           <div class="grid">
             <div>
               <label for="contact_email">E-mail kontaktowy</label>
-              <input id="contact_email" name="contact_email" type="email" value="<?= h($values['contact_email']) ?>" placeholder="kontakt@domena-klienta.pl">
+              <input id="contact_email" name="contact_email" type="email" value="<?= h($values['contact_email']) ?>" placeholder="kontakt@domena.pl">
             </div>
             <div>
               <label for="contact_phone">Telefon</label>
@@ -344,31 +526,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
             </div>
           </div>
 
-          <h2>3. Baza danych MariaDB</h2>
-          <div class="grid">
-            <div>
-              <label for="db_host">Host *</label>
-              <input id="db_host" name="db_host" type="text" required value="<?= h($values['db_host']) ?>">
-            </div>
-            <div>
-              <label for="db_port">Port *</label>
-              <input id="db_port" name="db_port" type="number" required value="<?= h($values['db_port']) ?>">
-            </div>
-            <div>
-              <label for="db_name">Nazwa bazy *</label>
-              <input id="db_name" name="db_name" type="text" required value="<?= h($values['db_name']) ?>">
-            </div>
-            <div>
-              <label for="db_user">Uzytkownik bazy *</label>
-              <input id="db_user" name="db_user" type="text" required value="<?= h($values['db_user']) ?>">
-            </div>
-            <div class="full">
-              <label for="db_pass">Haslo bazy</label>
-              <input id="db_pass" name="db_pass" type="password" autocomplete="new-password">
-            </div>
-          </div>
-
-          <h2>4. Konto administratora CMS</h2>
+          <h2>3. Konto administratora CMS</h2>
           <div class="grid">
             <div>
               <label for="admin_user">Login administratora *</label>
@@ -376,7 +534,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
             </div>
             <div>
               <label for="admin_email">E-mail administratora *</label>
-              <input id="admin_email" name="admin_email" type="email" required value="<?= h($values['admin_email']) ?>">
+              <input id="admin_email" name="admin_email" type="email" required value="<?= h($values['admin_email']) ?>" placeholder="admin@domena.pl">
             </div>
             <div class="full">
               <label for="admin_password">Haslo administratora (min. 8 znakow) *</label>
@@ -384,19 +542,78 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
             </div>
           </div>
 
-          <h2>5. Integracja CI/CD (GitHub Actions)</h2>
+          <h2>4. Konto testowe klienta (rola ograniczona)</h2>
+          <p class="hint">Ulatwia natychmiastowe przetestowanie widoku klienta (tylko Podstrony i Zasoby).</p>
           <div class="grid">
+            <div class="full">
+              <label class="inline">
+                <input type="checkbox" name="create_client_user" value="1" <?= $values['create_client_user'] === '1' ? 'checked' : '' ?> onchange="document.getElementById('client-fields').style.display=this.checked?'grid':'none'">
+                Utworz konto testowe z rola "klient"
+              </label>
+            </div>
+          </div>
+          <div id="client-fields" class="grid" style="margin-top:.75rem;<?= $values['create_client_user'] === '1' ? '' : 'display:none;' ?>">
             <div>
-              <label for="github_repo">Repozytorium GitHub (owner/repo) *</label>
-              <input id="github_repo" name="github_repo" type="text" required value="<?= h($values['github_repo']) ?>" placeholder="agencja/klient-www">
+              <label for="client_user">Login klienta</label>
+              <input id="client_user" name="client_user" type="text" value="<?= h($values['client_user']) ?>">
             </div>
             <div>
-              <label for="github_pat">GitHub PAT *</label>
-              <input id="github_pat" name="github_pat" type="password" required autocomplete="off" placeholder="ghp_... lub github_pat_...">
+              <label for="client_email">E-mail klienta</label>
+              <input id="client_email" name="client_email" type="email" value="<?= h($values['client_email']) ?>" placeholder="klient@domena.pl">
+            </div>
+            <div class="full">
+              <label for="client_password">Haslo klienta (min. 8 znakow)</label>
+              <input id="client_password" name="client_password" type="password" minlength="8" autocomplete="new-password">
             </div>
           </div>
 
-          <button type="submit">Zapisz konfiguracje i zakoncz instalacje</button>
+          <h2>5. MariaDB (opcjonalnie na hostingu testowym)</h2>
+          <p class="hint">Cockpit CMS v2.14.1 korzysta natywnie z wbudowanej bazy SQLite/MongoLite (zero konfiguracji). Ponizsza sekcja pozwala dodatkowo przetestowac polaczenie PDO z MariaDB.</p>
+          <div class="grid">
+            <div class="full">
+              <label class="inline">
+                <input type="checkbox" name="verify_mariadb" value="1" <?= $values['verify_mariadb'] === '1' ? 'checked' : '' ?> onchange="document.getElementById('mariadb-fields').style.display=this.checked?'grid':'none'">
+                Zweryfikuj polaczenie z baza MariaDB
+              </label>
+            </div>
+          </div>
+          <div id="mariadb-fields" class="grid" style="margin-top:.75rem;<?= $values['verify_mariadb'] === '1' ? '' : 'display:none;' ?>">
+            <div>
+              <label for="db_host">Host</label>
+              <input id="db_host" name="db_host" type="text" value="<?= h($values['db_host']) ?>">
+            </div>
+            <div>
+              <label for="db_port">Port</label>
+              <input id="db_port" name="db_port" type="number" value="<?= h($values['db_port']) ?>">
+            </div>
+            <div>
+              <label for="db_name">Nazwa bazy</label>
+              <input id="db_name" name="db_name" type="text" value="<?= h($values['db_name']) ?>">
+            </div>
+            <div>
+              <label for="db_user">Uzytkownik bazy</label>
+              <input id="db_user" name="db_user" type="text" value="<?= h($values['db_user']) ?>">
+            </div>
+            <div class="full">
+              <label for="db_pass">Haslo bazy</label>
+              <input id="db_pass" name="db_pass" type="password" autocomplete="new-password">
+            </div>
+          </div>
+
+          <h2>6. Integracja GitHub Actions (opcjonalnie w trybie testowym)</h2>
+          <p class="hint">Mozesz zostawic puste na czas testow CMS i uzupelnic pozniej w <code>cms/config/config.php</code>.</p>
+          <div class="grid">
+            <div>
+              <label for="github_repo">Repozytorium GitHub (owner/repo)</label>
+              <input id="github_repo" name="github_repo" type="text" value="<?= h($values['github_repo']) ?>" placeholder="agencja/klient-www">
+            </div>
+            <div>
+              <label for="github_pat">GitHub PAT</label>
+              <input id="github_pat" name="github_pat" type="password" autocomplete="off" placeholder="ghp_... lub github_pat_...">
+            </div>
+          </div>
+
+          <button type="submit">Zainstaluj Cockpit CMS i zapisz konfiguracje</button>
         </form>
       <?php endif; ?>
     </div>

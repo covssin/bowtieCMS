@@ -115,6 +115,10 @@ if (isset($app) && is_object($app) && method_exists($app, 'on')) {
         bowtie_trigger_github_deploy('content.item.save');
     });
 
+    $app->on('content.remove.before', static function () {
+        bowtie_trigger_github_deploy('content.remove.before');
+    });
+
     $app->on('content.item.remove', static function () {
         bowtie_trigger_github_deploy('content.item.remove');
     });

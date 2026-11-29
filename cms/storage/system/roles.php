@@ -20,6 +20,7 @@ return [
       'content/pages/read' => true,
       'content/pages/create' => true,
       'content/pages/update' => true,
+      'content/pages/publish' => true,
       'content/pages/delete' => false,
     ],
   ],

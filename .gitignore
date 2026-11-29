@@ -5,9 +5,20 @@ dist/
 .env.*
 !.env.example
 
-# Wygenerowane pliki instalacyjne i sekrety CMS na produkcji
+# Wygenerowane pliki instalacyjne, sekrety i runtime CMS na produkcji
 cms/config/config.php
 cms/.installed
 cms/storage/.last_dispatch
+cms/storage/cache/*
+!cms/storage/cache/.gitkeep
+cms/storage/data/*
+!cms/storage/data/.gitkeep
+!cms/storage/data/.htaccess
+cms/storage/logs/*
+!cms/storage/logs/.gitkeep
+cms/storage/tmp/*
+!cms/storage/tmp/.gitkeep
+!cms/storage/tmp/thumbs/
+cms/storage/tmp/thumbs/*
 cms/storage/uploads/*
 !cms/storage/uploads/.gitkeep
