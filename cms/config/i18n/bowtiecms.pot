@@ -1,0 +1,2400 @@
+# bowtieCMS Panel Translation Template (GNU Gettext .pot)
+# Copyright (C) 2026 bowtieCMS
+msgid ""
+msgstr ""
+"Project-Id-Version: bowtieCMS 1.0\n"
+"POT-Creation-Date: 2026-11-29 23:02+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: modules/System/views/api/index.php
+msgid "Access"
+msgstr ""
+
+#: modules/App/layouts/app.php
+msgid "Account"
+msgstr ""
+
+#: modules/System/views/info.php
+msgid "Accounts"
+msgstr ""
+
+#: modules/Content/views/collection/item.php
+#: modules/Content/views/tree/item.php
+msgid "Actions"
+msgstr ""
+
+#: modules/System/views/users/user.php
+msgid "Action verification"
+msgstr ""
+
+#: modules/App/assets/vue-components/fields/field-nav.js
+#: modules/System/views/users/user.php
+msgid "Active"
+msgstr ""
+
+#: modules/System/views/worker/index.php
+msgid "Active workers"
+msgstr ""
+
+#: modules/Content/assets/vue-components/items-tree.js
+msgid "Add child item"
+msgstr ""
+
+#: modules/App/assets/vue-components/fields/richtext/menu-bar.js
+msgid "Add column left"
+msgstr ""
+
+#: modules/App/assets/vue-components/fields/richtext/menu-bar.js
+msgid "Add column right"
+msgstr ""
+
+#: modules/System/assets/vue-components/fields/manager.js
+msgid "Add field"
+msgstr ""
+
+#: modules/Content/assets/dialogs/batch-edit.js
+msgid "Add fields"
+msgstr ""
+
+#: modules/System/assets/vue-components/fields/renderer.js
+msgid "Add item"
+msgstr ""
+
+#: modules/Assets/assets/vue-components/field-asset.js
+msgid "Additional asset meta information"
+msgstr ""
+
+#: modules/Assets/assets/vue-components/field-asset.js
+msgid "Additional meta information"
+msgstr ""
+
+#: modules/System/views/api/index.php
+msgid "Add key"
+msgstr ""
+
+#: modules/System/views/locales/index.php
+msgid "Add locale"
+msgstr ""
+
+#: modules/System/views/users/roles/index.php
+msgid "Add role"
+msgstr ""
+
+#: modules/App/assets/vue-components/fields/field-table.js
+msgid "Add row"
+msgstr ""
+
+#: modules/App/assets/vue-components/fields/richtext/menu-bar.js
+msgid "Add row above"
+msgstr ""
+
+#: modules/App/assets/vue-components/fields/richtext/menu-bar.js
+msgid "Add row below"
+msgstr ""
+
+#: modules/Content/views/models/model.php
+msgid "Add url"
+msgstr ""
+
+#: modules/System/views/users/index.php
+msgid "Add user"
+msgstr ""
+
+#: modules/System/views/users/user.php
+msgid "Admin UI language"
+msgstr ""
+
+#: modules/System/views/spaces/create.php
+msgid "Admin user"
+msgstr ""
+
+#: modules/Assets/assets/dialogs/asset-folder.js
+msgid "A folder with this name already exists in the selected location"
+msgstr ""
+
+#: modules/System/views/logs/index.php
+msgid "Alert"
+msgstr ""
+
+#: modules/App/assets/dialog/app-search.js
+#: modules/Content/assets/vue-components/content-recent-items.js
+#: modules/Content/views/collection/items.php
+msgid "All"
+msgstr ""
+
+#: modules/Assets/assets/vue-components/dashboard-widget.js
+msgid "All assets"
+msgstr ""
+
+#: modules/System/assets/vue-components/fields/renderer.js
+msgid "All fields"
+msgstr ""
+
+#: modules/Content/views/index.php
+#: modules/System/views/spaces/index.php
+msgid "All groups"
+msgstr ""
+
+#: modules/Content/assets/vue-components/content-recent-items.js
+#: modules/Content/views/collection/items.php
+msgid "All items"
+msgstr ""
+
+#: modules/System/assets/vue-components/fields/manager.js
+msgid "Allow multiple values"
+msgstr ""
+
+#: modules/App/assets/vue-components/fields/richtext/dialogs/image.js
+msgid "Alternative text"
+msgstr ""
+
+#: modules/System/assets/dialogs/acl-expression.js
+msgid "Any content field"
+msgstr ""
+
+#: modules/System/assets/dialogs/acl-expression.js
+msgid "Any custom user field"
+msgstr ""
+
+#: modules/System/views/api/index.php
+#: modules/System/views/api/key.php
+msgid "API & Security"
+msgstr ""
+
+#: modules/System/views/api/key.php
+#: modules/System/views/users/user.php
+msgid "API Key"
+msgstr ""
+
+#: modules/System/views/api/index.php
+#: modules/System/views/api/key.php
+msgid "Api key copied!"
+msgstr ""
+
+#: modules/System/views/api/key.php
+msgid "Api key created!"
+msgstr ""
+
+#: modules/System/views/api/index.php
+msgid "API keys"
+msgstr ""
+
+#: modules/System/views/api/key.php
+msgid "Api key updated!"
+msgstr ""
+
+#: modules/System/assets/vue-components/api/rest-api-playground.js
+msgid "API Reference"
+msgstr ""
+
+#: modules/System/views/users/roles/role.php
+msgid "APPID"
+msgstr ""
+
+#: modules/Content/views/collection/item.php
+#: modules/Content/views/collection/items.php
+msgid "Archive"
+msgstr ""
+
+#: modules/Assets/assets/vue-components/assets-manager.js
+msgid "Asset actions"
+msgstr ""
+
+#: modules/Assets/assets/dialogs/asset.js
+msgid "Asset file updated!"
+msgstr ""
+
+#: modules/Assets/assets/dialogs/asset.js
+#: modules/Assets/assets/vue-components/assets-manager.js
+msgid "Asset link copied!"
+msgstr ""
+
+#: modules/Assets/assets/vue-components/assets-manager.js
+msgid "Asset removed!"
+msgstr ""
+
+#: modules/Assets/assets/vue-components/dashboard-widget.js
+#: modules/Assets/views/index.php
+msgid "Assets"
+msgstr ""
+
+#: modules/Assets/assets/vue-components/assets-manager.js
+msgid "Assets removed!"
+msgstr ""
+
+#: modules/System/views/info.php
+msgid "Assets url"
+msgstr ""
+
+#: modules/Assets/assets/dialogs/asset.js
+msgid "Asset updated!"
+msgstr ""
+
+#: modules/Assets/assets/dialogs/asset-folder.js
+#: modules/Assets/assets/dialogs/asset.js
+msgid "Assign folder"
+msgstr ""
+
+#: modules/System/assets/vue-components/api/rest-api-playground.js
+msgid "Authentication"
+msgstr ""
+
+#: modules/System/views/users/user.php
+msgid "Auto"
+msgstr ""
+
+#: modules/System/views/api/rest-api-viewer.php
+msgid "Back"
+msgstr ""
+
+#: modules/App/views/auth/reset-password.php
+#: modules/App/views/auth/set-password.php
+msgid "Back to login"
+msgstr ""
+
+#: modules/App/views/auth/magiclink.php
+msgid "Back to password login"
+msgstr ""
+
+#: modules/Content/views/collection/items.php
+msgid "Batch edit"
+msgstr ""
+
+#: modules/Content/assets/dialogs/batch-edit.js
+msgid "Batch edit items"
+msgstr ""
+
+#: modules/System/assets/vue-components/api/rest-api-playground.js
+msgid "Binary response"
+msgstr ""
+
+#: modules/System/assets/vue-components/api/rest-api-playground.js
+msgid "Body"
+msgstr ""
+
+#: modules/App/assets/vue-components/fields/richtext/field-richtext.js
+msgid "Bold"
+msgstr ""
+
+#: modules/Assets/assets/vue-components/dashboard-widget.js
+#: modules/Content/assets/vue-components/content-recent-items.js
+msgid "By me"
+msgstr ""
+
+#: modules/System/views/info.php
+msgid "Cache"
+msgstr ""
+
+#: modules/System/views/info.php
+msgid "Cache cleared!"
+msgstr ""
+
+#: modules/App/assets/app.bundle.js
+#: modules/App/assets/js/app/ui.js
+#: modules/App/assets/vue-components/fields/field-nav.js
+msgid "Cancel"
+msgstr ""
+
+#: modules/System/views/logs/index.php
+msgid "Channel"
+msgstr ""
+
+#: modules/System/views/logs/index.php
+msgid "Channels"
+msgstr ""
+
+#: modules/App/views/auth/magiclink.php
+#: modules/App/views/auth/reset-password.php
+msgid "Check your inbox"
+msgstr ""
+
+#: modules/System/assets/vue-components/api/rest-api-playground.js
+msgid "Choose an operation from the sidebar to inspect its docs."
+msgstr ""
+
+#: modules/System/assets/vue-components/fields/renderer.js
+msgid "Clear"
+msgstr ""
+
+#: modules/System/views/info.php
+msgid "Clear cache"
+msgstr ""
+
+#: modules/Content/views/collection/items.php
+msgid "Clear changes"
+msgstr ""
+
+#: modules/Content/views/collection/items.php
+#: modules/Content/views/index.php
+#: modules/System/assets/vue-components/fields/renderer.js
+msgid "Clone"
+msgstr ""
+
+#: modules/Content/views/collection/item.php
+#: modules/Content/views/tree/item.php
+msgid "Clone item"
+msgstr ""
+
+#: modules/App/assets/dialog/app-search.js
+#: modules/Assets/assets/dialogs/asset.js
+#: modules/Content/assets/dialogs/batch-edit.js
+msgid "Close"
+msgstr ""
+
+#: modules/System/assets/dialogs/content-preview.js
+msgid "Close preview"
+msgstr ""
+
+#: modules/System/views/users/roles/role.php
+msgid "Collapse all"
+msgstr ""
+
+#: modules/Content/views/index.php
+#: modules/Content/views/models/model.php
+msgid "Collection"
+msgstr ""
+
+#: modules/Content/views/collection/items.php
+msgid "Collection actions"
+msgstr ""
+
+#: modules/Content/views/index.php
+msgid "Collections"
+msgstr ""
+
+#: modules/App/assets/vue-components/fields/richtext/dialogs/color.js
+#: modules/Content/views/models/model.php
+msgid "Color"
+msgstr ""
+
+#: modules/Assets/assets/dialogs/asset.js
+msgid "Color copied!"
+msgstr ""
+
+#: modules/System/views/users/user.php
+msgid "Color theme"
+msgstr ""
+
+#: modules/System/views/worker/index.php
+msgid "Completed"
+msgstr ""
+
+#: modules/System/assets/vue-components/fields/manager.js
+msgid "Condition"
+msgstr ""
+
+#: modules/System/views/api/index.php
+msgid "Configure"
+msgstr ""
+
+#: modules/System/views/api/key.php
+msgid "Configure public API access permissions for unauthenticated requests."
+msgstr ""
+
+#: modules/System/views/spaces/create.php
+msgid "Connection successful!"
+msgstr ""
+
+#: modules/Content/assets/vue-components/dashboard-widget.js
+#: modules/Content/views/collection/item.php
+#: modules/Content/views/collection/items.php
+msgid "Content"
+msgstr ""
+
+#: modules/Content/views/collection/item.php
+#: modules/Content/views/singleton/item.php
+#: modules/Content/views/tree/item.php
+msgid "Content preview"
+msgstr ""
+
+#: modules/System/assets/vue-components/api/rest-api-playground.js
+msgid "Cookies"
+msgstr ""
+
+#: modules/Assets/assets/dialogs/asset-folder.js
+#: modules/Assets/assets/dialogs/asset.js
+#: modules/Content/views/collection/item.php
+msgid "Copy"
+msgstr ""
+
+#: modules/Assets/assets/dialogs/asset.js
+#: modules/Assets/assets/vue-components/assets-manager.js
+msgid "Copy asset link"
+msgstr ""
+
+#: modules/System/assets/vue-components/api/rest-api-playground.js
+msgid "Copy URL"
+msgstr ""
+
+#: modules/System/assets/vue-components/fields/renderer.js
+msgid "Copy value from another locale"
+msgstr ""
+
+#: modules/Content/assets/vue-components/content-model-permissions.js
+#: modules/System/views/users/user.php
+msgid "Create"
+msgstr ""
+
+#: modules/Content/views/collection/items.php
+msgid "Created"
+msgstr ""
+
+#: modules/Assets/assets/dialogs/asset.js
+#: modules/Content/views/collection/item.php
+#: modules/Content/views/singleton/item.php
+msgid "Created at"
+msgstr ""
+
+#: modules/System/assets/dialogs/acl-expression.js
+msgid "Created by (user ID)"
+msgstr ""
+
+#: modules/Content/views/collection/items.php
+msgid "Created by me"
+msgstr ""
+
+#: modules/System/assets/dialogs/acl-expression.js
+msgid "Created timestamp"
+msgstr ""
+
+#: modules/Finder/assets/vue-components/finder.js
+msgid "Create file"
+msgstr ""
+
+#: modules/Assets/assets/dialogs/asset-folder.js
+#: modules/Assets/assets/vue-components/assets-manager.js
+#: modules/Finder/assets/vue-components/finder.js
+msgid "Create folder"
+msgstr ""
+
+#: modules/Content/assets/vue-components/content-recent-items.js
+#: modules/Content/views/collection/item.php
+#: modules/Content/views/collection/items.php
+msgid "Create item"
+msgstr ""
+
+#: modules/System/views/api/key.php
+msgid "Create key"
+msgstr ""
+
+#: modules/System/views/locales/locale.php
+msgid "Create locale"
+msgstr ""
+
+#: modules/Content/views/index.php
+#: modules/Content/views/models/model.php
+msgid "Create model"
+msgstr ""
+
+#: modules/Content/views/index.php
+msgid "Create Model"
+msgstr ""
+
+#: modules/Content/views/collection/item.php
+#: modules/Content/views/tree/item.php
+msgid "Create new item"
+msgstr ""
+
+#: modules/Content/views/collection/items.php
+msgid "Create new view"
+msgstr ""
+
+#: modules/System/views/users/roles/role.php
+msgid "Create role"
+msgstr ""
+
+#: modules/System/assets/vue-components/dashboard/spaces.js
+#: modules/System/views/spaces/create.php
+#: modules/System/views/spaces/index.php
+msgid "Create space"
+msgstr ""
+
+#: modules/System/views/users/user.php
+msgid "Create user"
+msgstr ""
+
+#: modules/Assets/assets/dialogs/asset-folder.js
+msgid "Creating folder failed!"
+msgstr ""
+
+#: modules/System/assets/vue-components/api/rest-api-playground.js
+msgid "cURL copied!"
+msgstr ""
+
+#: modules/App/assets/vue-components/fields/richtext/components/format.js
+#: modules/Updater/views/index.php
+msgid "Current"
+msgstr ""
+
+#: modules/App/views/lockedResouce.php
+msgid "Current Editor"
+msgstr ""
+
+#: modules/System/assets/dialogs/acl-expression.js
+msgid "Current user ID"
+msgstr ""
+
+#: modules/System/views/api/rest-api-viewer.php
+msgid "Custom OpenAPI explorer built with Cockpit UI"
+msgstr ""
+
+#: modules/System/assets/dialogs/acl-expression.js
+msgid "Custom Rule"
+msgstr ""
+
+#: modules/System/views/users/user.php
+msgid "Dark"
+msgstr ""
+
+#: modules/System/views/users/user.php
+msgid "Dark mode"
+msgstr ""
+
+#: modules/App/layouts/app.php
+msgid "Dashboard"
+msgstr ""
+
+#: modules/Content/assets/vue-components/content-model-permissions.js
+msgid "Data"
+msgstr ""
+
+#: modules/System/views/info.php
+#: modules/System/views/spaces/create.php
+msgid "Datastorage"
+msgstr ""
+
+#: modules/Content/views/collection/item.php
+#: modules/Content/views/singleton/item.php
+#: modules/Content/views/tree/item.php
+msgid "Data updated!"
+msgstr ""
+
+#: modules/System/views/logs/index.php
+msgid "Date"
+msgstr ""
+
+#: modules/System/views/logs/index.php
+msgid "Debug"
+msgstr ""
+
+#: modules/System/views/info.php
+msgid "Debug mode"
+msgstr ""
+
+#: modules/Content/assets/dialogs/batch-edit.js
+#: modules/Content/views/collection/item.php
+#: modules/Content/views/singleton/item.php
+msgid "Default"
+msgstr ""
+
+#: modules/Assets/assets/vue-components/assets-manager.js
+#: modules/Content/assets/vue-components/content-model-permissions.js
+#: modules/Content/assets/vue-components/items-tree.js
+msgid "Delete"
+msgstr ""
+
+#: modules/App/assets/vue-components/fields/richtext/menu-bar.js
+msgid "Delete column"
+msgstr ""
+
+#: modules/App/assets/vue-components/fields/richtext/menu-bar.js
+msgid "Delete row"
+msgstr ""
+
+#: modules/App/assets/vue-components/fields/richtext/menu-bar.js
+msgid "Delete table"
+msgstr ""
+
+#: modules/Content/views/collection/items.php
+msgid "Delete view"
+msgstr ""
+
+#: modules/System/assets/dialogs/acl-expression.js
+msgid "Denial message"
+msgstr ""
+
+#: modules/System/assets/vue-components/api/rest-api-playground.js
+msgid "Deprecated"
+msgstr ""
+
+#: modules/Content/views/models/model.php
+#: modules/System/assets/vue-components/fields/manager.js
+msgid "Display name"
+msgstr ""
+
+#: modules/System/assets/vue-components/fields/manager.js
+msgid "Displays a hint for content editors"
+msgstr ""
+
+#: modules/Content/views/collection/item.php
+#: modules/Content/views/singleton/item.php
+#: modules/Content/views/tree/item.php
+msgid "Document"
+msgstr ""
+
+#: modules/Assets/assets/vue-components/assets-manager.js
+#: modules/Finder/assets/vue-components/finder.js
+#: modules/System/assets/dialogs/bucket-picker.js
+msgid "Download"
+msgstr ""
+
+#: modules/System/assets/dialogs/acl-expression.js
+msgid "e.g. You can only edit your own items"
+msgstr ""
+
+#: modules/Assets/assets/vue-components/assets-manager.js
+#: modules/Content/assets/vue-components/items-tree.js
+#: modules/Content/views/collection/items.php
+msgid "Edit"
+msgstr ""
+
+#: modules/Assets/assets/dialogs/asset.js
+#: modules/Assets/assets/vue-components/field-asset.js
+msgid "Edit asset"
+msgstr ""
+
+#: modules/Finder/assets/dialogs/file-editor.js
+msgid "Edit file"
+msgstr ""
+
+#: modules/Assets/assets/dialogs/asset-folder.js
+msgid "Edit folder"
+msgstr ""
+
+#: modules/System/views/api/key.php
+msgid "Edit key"
+msgstr ""
+
+#: modules/App/assets/vue-components/fields/field-nav.js
+msgid "Edit link"
+msgstr ""
+
+#: modules/System/views/locales/locale.php
+msgid "Edit locale"
+msgstr ""
+
+#: modules/Content/assets/vue-components/content-model-permissions.js
+#: modules/Content/views/collection/item.php
+#: modules/Content/views/collection/items.php
+msgid "Edit model"
+msgstr ""
+
+#: modules/System/views/users/roles/role.php
+msgid "Edit role"
+msgstr ""
+
+#: modules/System/views/users/user.php
+msgid "Edit user"
+msgstr ""
+
+#: modules/Content/views/collection/items.php
+msgid "Edit view"
+msgstr ""
+
+#: modules/System/views/users/user.php
+msgid "Email"
+msgstr ""
+
+#: modules/Finder/assets/vue-components/finder.js
+#: modules/System/assets/dialogs/bucket-picker.js
+msgid "Empty"
+msgstr ""
+
+#: modules/System/views/locales/locale.php
+msgid "Enabled"
+msgstr ""
+
+#: modules/Content/views/models/model.php
+msgid "Enable revisions"
+msgstr ""
+
+#: modules/System/assets/vue-components/api/rest-api-playground.js
+msgid "endpoints"
+msgstr ""
+
+#: modules/Assets/assets/dialogs/asset-folder.js
+msgid "Enter folder name"
+msgstr ""
+
+#: modules/App/views/auth/magiclink.php
+msgid "Enter your email to receive a magic link for signing in"
+msgstr ""
+
+#: modules/System/views/info.php
+msgid "Env"
+msgstr ""
+
+#: modules/System/views/logs/index.php
+msgid "Error"
+msgstr ""
+
+#: modules/System/assets/dialogs/acl-expression.js
+msgid "Examples"
+msgstr ""
+
+#: modules/App/views/dashboard/index.php
+msgid "Excited for your creations today!"
+msgstr ""
+
+#: modules/System/assets/vue-components/api/rest-api-playground.js
+msgid "Expected responses"
+msgstr ""
+
+#: modules/System/assets/dialogs/acl-expression.js
+msgid "Expression"
+msgstr ""
+
+#: modules/System/views/info.php
+msgid "Extensions"
+msgstr ""
+
+#: modules/System/views/worker/index.php
+msgid "Failed"
+msgstr ""
+
+#: modules/System/assets/vue-components/fields/renderer.js
+msgid "Field required:"
+msgstr ""
+
+#: modules/Content/assets/dialogs/batch-edit.js
+#: modules/Content/views/models/model.php
+#: modules/System/assets/vue-components/fields/manager.js
+msgid "Fields"
+msgstr ""
+
+#: modules/System/assets/vue-components/fields/manager.js
+msgid "Field settings"
+msgstr ""
+
+#: modules/Finder/assets/vue-components/finder.js
+#: modules/System/assets/dialogs/bucket-picker.js
+msgid "File(s) deleted"
+msgstr ""
+
+#: modules/Finder/assets/vue-components/finder.js
+#: modules/System/assets/dialogs/bucket-picker.js
+msgid "File(s) size exceeds max upload size limit!"
+msgstr ""
+
+#: modules/Finder/assets/vue-components/finder.js
+#: modules/System/assets/dialogs/bucket-picker.js
+msgid "File actions"
+msgstr ""
+
+#: modules/Finder/assets/dialogs/file-editor.js
+msgid "File updated!"
+msgstr ""
+
+#: modules/System/assets/vue-components/fields/manager.js
+msgid "Filter..."
+msgstr ""
+
+#: modules/Content/views/tree/items.php
+msgid "Filtered items"
+msgstr ""
+
+#: modules/System/views/info.php
+msgid "Filter env vars..."
+msgstr ""
+
+#: modules/Finder/assets/vue-components/finder.js
+#: modules/System/assets/dialogs/bucket-picker.js
+msgid "Filter files & folders..."
+msgstr ""
+
+#: modules/System/views/users/roles/role.php
+msgid "Filter groups..."
+msgstr ""
+
+#: modules/System/assets/vue-components/icon-picker.js
+msgid "Filter icons..."
+msgstr ""
+
+#: modules/Content/assets/dialogs/select-content-item.js
+#: modules/Content/views/collection/items.php
+#: modules/Content/views/tree/items.php
+msgid "Filter items..."
+msgstr ""
+
+#: modules/System/views/worker/index.php
+msgid "Filter jobs..."
+msgstr ""
+
+#: modules/System/views/logs/index.php
+msgid "Filter message..."
+msgstr ""
+
+#: modules/Content/assets/dialogs/switch-model-view.js
+#: modules/Content/assets/vue-components/content-model-permissions.js
+#: modules/Content/views/index.php
+msgid "Filter models..."
+msgstr ""
+
+#: modules/System/assets/vue-components/dashboard/spaces.js
+#: modules/System/views/spaces/index.php
+msgid "Filter spaces..."
+msgstr ""
+
+#: modules/System/views/users/index.php
+msgid "Filter users..."
+msgstr ""
+
+#: modules/Finder/assets/dialogs/finder.js
+#: modules/Finder/views/index.php
+msgid "Finder"
+msgstr ""
+
+#: modules/Assets/assets/dialogs/asset.js
+msgid "Folder"
+msgstr ""
+
+#: modules/Assets/assets/vue-components/assets-manager.js
+#: modules/Finder/assets/vue-components/finder.js
+#: modules/System/assets/dialogs/bucket-picker.js
+msgid "Folder actions"
+msgstr ""
+
+#: modules/Assets/assets/dialogs/asset-folder.js
+msgid "Folder created!"
+msgstr ""
+
+#: modules/Assets/assets/dialogs/asset-folder.js
+msgid "Folder icon"
+msgstr ""
+
+#: modules/Assets/assets/dialogs/asset-folder.js
+msgid "Folder name"
+msgstr ""
+
+#: modules/Assets/assets/dialogs/asset-folder.js
+msgid "Folder name contains invalid characters"
+msgstr ""
+
+#: modules/Assets/assets/dialogs/asset-folder.js
+msgid "Folder name is required"
+msgstr ""
+
+#: modules/Assets/assets/vue-components/assets-manager.js
+msgid "Folder removed!"
+msgstr ""
+
+#: modules/Assets/assets/dialogs/asset-folder.js
+msgid "Folder updated!"
+msgstr ""
+
+#: modules/System/assets/dialogs/form.js
+#: modules/System/views/users/user.php
+msgid "Form"
+msgstr ""
+
+#: modules/App/assets/vue-components/fields/field-nav.js
+#: modules/System/assets/vue-components/fields/manager.js
+#: modules/System/views/info.php
+msgid "General"
+msgstr ""
+
+#: modules/Assets/assets/vue-components/dashboard-widget.js
+msgid "Go to assets"
+msgstr ""
+
+#: modules/Content/assets/vue-components/dashboard-widget.js
+msgid "Go to content"
+msgstr ""
+
+#: modules/Content/views/models/model.php
+msgid "Goto form"
+msgstr ""
+
+#: modules/Content/assets/vue-components/options-link-model.js
+#: modules/Content/views/models/model.php
+msgid "Goto items"
+msgstr ""
+
+#: modules/System/assets/vue-components/dashboard/spaces.js
+msgid "Go to spaces"
+msgstr ""
+
+#: modules/System/assets/dialogs/graphql-viewer.js
+msgid "GraphQL Playground"
+msgstr ""
+
+#: modules/Content/views/index.php
+#: modules/Content/views/models/model.php
+#: modules/System/assets/vue-components/fields/manager.js
+msgid "Group"
+msgstr ""
+
+#: modules/System/assets/vue-components/api/rest-api-playground.js
+msgid "Headers"
+msgstr ""
+
+#: modules/App/assets/vue-components/fields/richtext/dialogs/image.js
+msgid "Height"
+msgstr ""
+
+#: modules/App/views/dashboard/index.php
+msgid "Hello, %s"
+msgstr ""
+
+#: modules/App/assets/vue-components/fields/richtext/field-richtext.js
+msgid "Highlight"
+msgstr ""
+
+#: modules/System/views/locales/locale.php
+msgid "i18n"
+msgstr ""
+
+#: modules/Updater/views/index.php
+msgid "I acknowledge the risks"
+msgstr ""
+
+#: modules/Assets/assets/dialogs/asset-folder.js
+#: modules/Content/views/models/model.php
+msgid "Icon"
+msgstr ""
+
+#: modules/Assets/assets/dialogs/asset-folder.js
+#: modules/Assets/assets/dialogs/asset.js
+#: modules/Content/views/collection/item.php
+msgid "ID copied!"
+msgstr ""
+
+#: modules/App/assets/vue-components/fields/richtext/dialogs/image.js
+msgid "Image"
+msgstr ""
+
+#: modules/Content/views/models/model.php
+#: modules/System/assets/vue-components/fields/manager.js
+#: modules/System/views/logs/index.php
+msgid "Info"
+msgstr ""
+
+#: config/bootstrap.php
+msgid "Interface language"
+msgstr ""
+
+#: modules/App/views/errors/500.php
+msgid "Internal Server Error"
+msgstr ""
+
+#: modules/App/assets/vue-components/fields/richtext/dialogs/image.js
+msgid "Invalid or potentially dangerous image URL"
+msgstr ""
+
+#: modules/App/assets/vue-components/fields/richtext/dialogs/link.js
+msgid "Invalid or potentially dangerous URL"
+msgstr ""
+
+#: modules/App/assets/app.bundle.js
+msgid "Invalid state to consume buffer"
+msgstr ""
+
+#: modules/App/assets/vue-components/fields/richtext/field-richtext.js
+msgid "Italic"
+msgstr ""
+
+#: modules/Assets/assets/vue-components/assets-manager.js
+#: modules/Content/assets/dialogs/select-content-item.js
+#: modules/Content/views/collection/items.php
+msgid "Item"
+msgstr ""
+
+#: modules/Finder/assets/vue-components/finder.js
+#: modules/System/assets/dialogs/bucket-picker.js
+msgid "Item(s) deleted"
+msgstr ""
+
+#: modules/Content/assets/vue-components/items-tree.js
+#: modules/Content/views/collection/items.php
+msgid "Item actions"
+msgstr ""
+
+#: modules/System/assets/dialogs/acl-expression.js
+msgid "Item ID"
+msgstr ""
+
+#: modules/Content/views/collection/items.php
+msgid "Item removed!"
+msgstr ""
+
+#: modules/System/views/users/roles/role.php
+msgid "Item rule"
+msgstr ""
+
+#: modules/Assets/assets/vue-components/assets-manager.js
+#: modules/Content/assets/dialogs/select-content-item.js
+#: modules/Content/assets/vue-components/content-model-permissions.js
+msgid "Items"
+msgstr ""
+
+#: modules/Content/views/collection/items.php
+msgid "Items removed!"
+msgstr ""
+
+#: modules/Content/assets/dialogs/batch-edit.js
+msgid "Items updated!"
+msgstr ""
+
+#: modules/System/assets/vue-components/fields/renderer.js
+msgid "Item value"
+msgstr ""
+
+#: modules/System/views/worker/index.php
+msgid "Jobs"
+msgstr ""
+
+#: modules/System/assets/dialogs/json-viewer.js
+msgid "JSON copied!"
+msgstr ""
+
+#: modules/Content/views/collection/item.php
+#: modules/Content/views/singleton/item.php
+#: modules/Content/views/tree/item.php
+msgid "JSON Object"
+msgstr ""
+
+#: modules/System/assets/dialogs/json-viewer.js
+msgid "JSON Viewer"
+msgstr ""
+
+#: modules/System/views/users/user.php
+msgid "Keep current password"
+msgstr ""
+
+#: config/bootstrap.php
+msgid "Language"
+msgstr ""
+
+#: modules/Updater/views/index.php
+msgid "Latest development version"
+msgstr ""
+
+#: modules/Content/assets/vue-components/dashboard-widget.js
+msgid "Latest updated content items"
+msgstr ""
+
+#: modules/Assets/assets/vue-components/dashboard-widget.js
+msgid "Latest uploaded assets"
+msgstr ""
+
+#: modules/System/views/info.php
+msgid "License"
+msgstr ""
+
+#: modules/System/views/info.php
+msgid "Licensed domain"
+msgstr ""
+
+#: modules/System/views/info.php
+msgid "License key"
+msgstr ""
+
+#: modules/System/views/users/user.php
+msgid "Light"
+msgstr ""
+
+#: modules/System/views/users/user.php
+msgid "Light mode"
+msgstr ""
+
+#: modules/App/assets/vue-components/fields/richtext/dialogs/link.js
+msgid "Link"
+msgstr ""
+
+#: modules/Assets/assets/vue-components/field-asset.js
+msgid "Link asset"
+msgstr ""
+
+#: modules/System/assets/vue-components/bucket-file.js
+msgid "Link file"
+msgstr ""
+
+#: modules/Content/assets/dialogs/select-content-item.js
+msgid "Link selected"
+msgstr ""
+
+#: modules/System/views/info.php
+msgid "Loaded Addons"
+msgstr ""
+
+#: modules/System/views/info.php
+msgid "Load environment variables"
+msgstr ""
+
+#: modules/App/assets/app.bundle.js
+#: modules/App/assets/components/app-loader/app-loader.js
+msgid "Loading"
+msgstr ""
+
+#: modules/System/assets/vue-components/revisions/dialog.js
+msgid "Loading diff library failed!"
+msgstr ""
+
+#: modules/System/assets/vue-components/fields/renderer.js
+msgid "Locale"
+msgstr ""
+
+#: modules/System/views/locales/locale.php
+msgid "Locale created!"
+msgstr ""
+
+#: modules/Content/assets/dialogs/batch-edit.js
+#: modules/System/views/locales/index.php
+#: modules/System/views/locales/locale.php
+msgid "Locales"
+msgstr ""
+
+#: modules/System/views/locales/locale.php
+msgid "Locale updated!"
+msgstr ""
+
+#: modules/System/assets/vue-components/fields/renderer.js
+msgid "Localized"
+msgstr ""
+
+#: modules/System/assets/vue-components/fields/manager.js
+msgid "Localize field"
+msgstr ""
+
+#: modules/App/views/auth/dialog.php
+#: modules/App/views/auth/login.php
+msgid "Log in"
+msgstr ""
+
+#: modules/App/views/auth/dialog.php
+#: modules/App/views/auth/login.php
+msgid "Login failed."
+msgstr ""
+
+#: modules/App/views/auth/login.php
+msgid "Login Options"
+msgstr ""
+
+#: modules/App/views/auth/dialog.php
+#: modules/App/views/auth/login.php
+msgid "Login session expired."
+msgstr ""
+
+#: modules/App/views/auth/login.php
+msgid "Log in to your account"
+msgstr ""
+
+#: modules/App/views/auth/login.php
+msgid "Login via Magic Link"
+msgstr ""
+
+#: modules/App/layouts/app.php
+msgid "Logout"
+msgstr ""
+
+#: modules/System/views/logs/index.php
+msgid "Logs"
+msgstr ""
+
+#: modules/System/views/info.php
+msgid "Mailer"
+msgstr ""
+
+#: modules/Content/views/collection/item.php
+#: modules/Content/views/singleton/item.php
+#: modules/Content/views/tree/item.php
+msgid "Manage"
+msgstr ""
+
+#: modules/Content/assets/vue-components/content-model-permissions.js
+msgid "Manage models"
+msgstr ""
+
+#: modules/System/views/users/index.php
+msgid "Manage roles"
+msgstr ""
+
+#: modules/System/views/users/roles/index.php
+msgid "Manage users"
+msgstr ""
+
+#: modules/Content/assets/dialogs/batch-edit.js
+msgid "Matching filter"
+msgstr ""
+
+#: modules/System/views/info.php
+msgid "Max. execution time"
+msgstr ""
+
+#: modules/System/views/info.php
+msgid "Memory limit"
+msgstr ""
+
+#: modules/System/views/logs/index.php
+msgid "Message"
+msgstr ""
+
+#: modules/App/assets/vue-components/fields/field-nav.js
+#: modules/Content/views/models/model.php
+#: modules/System/assets/vue-components/fields/manager.js
+msgid "Meta"
+msgstr ""
+
+#: modules/Assets/assets/vue-components/assets-manager.js
+msgid "Mime"
+msgstr ""
+
+#: modules/System/views/worker/index.php
+msgid "Mode"
+msgstr ""
+
+#: modules/Content/assets/vue-components/content-model-permissions.js
+msgid "Model"
+msgstr ""
+
+#: modules/Content/views/models/model.php
+msgid "Model accent color"
+msgstr ""
+
+#: modules/Content/views/singleton/item.php
+#: modules/Content/views/tree/items.php
+msgid "Model actions"
+msgstr ""
+
+#: modules/Content/views/models/model.php
+msgid "Model can have multiple items"
+msgstr ""
+
+#: modules/Content/views/models/model.php
+msgid "Model created!"
+msgstr ""
+
+#: modules/Content/views/index.php
+msgid "Model duplicated!"
+msgstr ""
+
+#: modules/Content/views/models/model.php
+msgid "Model has one single item"
+msgstr ""
+
+#: modules/Content/views/models/model.php
+msgid "Model icon"
+msgstr ""
+
+#: modules/Content/views/index.php
+msgid "Model removed!"
+msgstr ""
+
+#: modules/Content/views/index.php
+msgid "Models"
+msgstr ""
+
+#: modules/Content/views/models/model.php
+msgid "Model updated!"
+msgstr ""
+
+#: modules/Content/assets/dialogs/select-content-item.js
+#: modules/Content/views/collection/items.php
+msgid "Modified"
+msgstr ""
+
+#: modules/Assets/assets/dialogs/asset.js
+#: modules/Content/views/collection/item.php
+#: modules/Content/views/singleton/item.php
+msgid "Modified at"
+msgstr ""
+
+#: modules/System/assets/dialogs/acl-expression.js
+msgid "Modified by (user ID)"
+msgstr ""
+
+#: modules/System/assets/dialogs/acl-expression.js
+msgid "Modified timestamp"
+msgstr ""
+
+#: modules/App/views/auth/login.php
+msgid "More Options"
+msgstr ""
+
+#: modules/System/assets/vue-components/fields/manager.js
+msgid "Move down"
+msgstr ""
+
+#: modules/Content/assets/vue-components/items-tree.js
+#: modules/System/assets/vue-components/fields/renderer.js
+msgid "Move first"
+msgstr ""
+
+#: modules/Content/assets/vue-components/items-tree.js
+msgid "Move item"
+msgstr ""
+
+#: modules/Content/assets/vue-components/items-tree.js
+#: modules/System/assets/vue-components/fields/renderer.js
+msgid "Move last"
+msgstr ""
+
+#: modules/System/assets/vue-components/fields/manager.js
+msgid "Move up"
+msgstr ""
+
+#: modules/Content/views/collection/items.php
+msgid "My views"
+msgstr ""
+
+#: modules/Content/assets/dialogs/view-settings.js
+#: modules/Content/views/models/model.php
+#: modules/Finder/assets/vue-components/finder.js
+msgid "Name"
+msgstr ""
+
+#: modules/App/assets/vue-components/fields/field-nav.js
+msgid "Navlink"
+msgstr ""
+
+#: modules/Content/views/collection/item.php
+#: modules/Content/views/tree/item.php
+msgid "New Item"
+msgstr ""
+
+#: modules/Content/views/index.php
+msgid "New model name"
+msgstr ""
+
+#: modules/App/views/auth/set-password.php
+msgid "New Password"
+msgstr ""
+
+#: modules/Assets/assets/vue-components/assets-manager.js
+#: modules/Content/assets/dialogs/select-content-item.js
+#: modules/Content/views/collection/items.php
+msgid "Next"
+msgstr ""
+
+#: modules/System/views/worker/index.php
+msgid "No active workers"
+msgstr ""
+
+#: modules/System/views/api/key.php
+#: modules/System/views/users/user.php
+msgid "No api key created yet"
+msgstr ""
+
+#: modules/System/views/api/index.php
+msgid "No API keys"
+msgstr ""
+
+#: modules/Assets/assets/vue-components/assets-manager.js
+msgid "No assets"
+msgstr ""
+
+#: modules/Assets/assets/vue-components/field-asset.js
+msgid "No asset selected"
+msgstr ""
+
+#: modules/System/assets/vue-components/revisions/dialog.js
+msgid "No changes"
+msgstr ""
+
+#: modules/App/assets/vue-components/fields/field-table.js
+msgid "No columns defined"
+msgstr ""
+
+#: modules/Content/assets/vue-components/field-content-item-link.js
+msgid "No content item linked"
+msgstr ""
+
+#: modules/Content/assets/vue-components/content-recent-items.js
+msgid "No content items"
+msgstr ""
+
+#: modules/Content/views/models/model.php
+msgid "No content preview urls defined"
+msgstr ""
+
+#: modules/System/assets/vue-components/api/rest-api-playground.js
+msgid "No endpoints found"
+msgstr ""
+
+#: modules/System/assets/vue-components/fields/manager.js
+msgid "No fields"
+msgstr ""
+
+#: modules/Content/views/collection/item.php
+#: modules/Content/views/singleton/item.php
+#: modules/Content/views/tree/item.php
+msgid "No fields defined"
+msgstr ""
+
+#: modules/System/assets/vue-components/bucket-file.js
+msgid "No file linked"
+msgstr ""
+
+#: modules/System/assets/vue-components/icon-picker.js
+msgid "No icons found"
+msgstr ""
+
+#: modules/App/assets/vue-components/fields/field-nav.js
+#: modules/Content/assets/dialogs/select-content-item.js
+#: modules/Content/views/collection/items.php
+msgid "No items"
+msgstr ""
+
+#: modules/System/views/worker/index.php
+msgid "No jobs"
+msgstr ""
+
+#: modules/System/views/locales/index.php
+msgid "No locales"
+msgstr ""
+
+#: modules/Content/views/collection/item.php
+#: modules/Content/views/singleton/item.php
+#: modules/Content/views/tree/item.php
+msgid "No locales."
+msgstr ""
+
+#: modules/System/views/logs/index.php
+msgid "No log items"
+msgstr ""
+
+#: modules/Content/views/index.php
+msgid "No models"
+msgstr ""
+
+#: modules/Content/assets/vue-components/options-link-model.js
+msgid "No models available"
+msgstr ""
+
+#: modules/Content/assets/vue-components/field-content-item-link.js
+msgid "No model selected"
+msgstr ""
+
+#: modules/Content/views/index.php
+msgid "No models found"
+msgstr ""
+
+#: modules/Assets/assets/dialogs/asset-folder.js
+#: modules/Assets/assets/dialogs/asset.js
+msgid "none"
+msgstr ""
+
+#: modules/System/assets/dialogs/json-viewer.js
+msgid "No results found"
+msgstr ""
+
+#: modules/System/assets/vue-components/revisions/widget.js
+msgid "No revisions yet"
+msgstr ""
+
+#: modules/System/views/users/roles/index.php
+msgid "No roles"
+msgstr ""
+
+#: modules/System/views/api/key.php
+msgid "No role set"
+msgstr ""
+
+#: modules/System/assets/vue-components/dashboard/spaces.js
+#: modules/System/views/spaces/index.php
+msgid "No spaces"
+msgstr ""
+
+#: modules/App/assets/dialog/app-search.js
+msgid "Nothing found"
+msgstr ""
+
+#: modules/System/views/logs/index.php
+msgid "Notice"
+msgstr ""
+
+#: modules/Updater/views/index.php
+msgid "Notices"
+msgstr ""
+
+#: modules/System/views/users/index.php
+msgid "No users found"
+msgstr ""
+
+#: modules/System/views/info.php
+msgid "No vars found"
+msgstr ""
+
+#: modules/System/assets/dialogs/acl-expression.js
+msgid "Only drafts"
+msgstr ""
+
+#: modules/System/assets/dialogs/acl-expression.js
+msgid "Only own items"
+msgstr ""
+
+#: modules/System/views/info.php
+msgid "Opcache"
+msgstr ""
+
+#: modules/System/views/info.php
+msgid "Opcache cleared!"
+msgstr ""
+
+#: modules/System/views/users/roles/role.php
+msgid "Open all"
+msgstr ""
+
+#: modules/System/assets/dialogs/api-viewer.js
+msgid "OpenAPI powered explorer with live requests"
+msgstr ""
+
+#: modules/System/assets/vue-components/api/rest-api-playground.js
+msgid "OpenAPI spec unavailable"
+msgstr ""
+
+#: modules/System/views/spaces/index.php
+msgid "Open Finder"
+msgstr ""
+
+#: modules/Assets/assets/vue-components/assets-manager.js
+msgid "Open folder:"
+msgstr ""
+
+#: modules/System/assets/dialogs/api-viewer.js
+msgid "Open page"
+msgstr ""
+
+#: modules/Content/views/collection/item.php
+#: modules/Content/views/singleton/item.php
+#: modules/Content/views/tree/item.php
+msgid "Open preview"
+msgstr ""
+
+#: modules/System/views/spaces/create.php
+#: modules/System/views/spaces/index.php
+msgid "Open space"
+msgstr ""
+
+#: modules/System/assets/dialogs/acl-expression.js
+msgid "Optional message shown when the rule denies access"
+msgstr ""
+
+#: modules/System/assets/vue-components/fields/manager.js
+msgid "Options"
+msgstr ""
+
+#: modules/Content/views/models/model.php
+msgid "Organize content items as tree"
+msgstr ""
+
+#: modules/Content/views/models/model.php
+msgid "Other"
+msgstr ""
+
+#: modules/Content/views/index.php
+msgid "Overview"
+msgstr ""
+
+#: modules/System/assets/dialogs/acl-expression.js
+msgid "Own items or drafts"
+msgstr ""
+
+#: modules/System/assets/vue-components/api/rest-api-playground.js
+msgid "Parameters"
+msgstr ""
+
+#: modules/Assets/assets/dialogs/asset-folder.js
+msgid "Parent folder"
+msgstr ""
+
+#: modules/App/views/auth/dialog.php
+#: modules/App/views/auth/login.php
+#: modules/System/assets/vue-components/api/rest-api-playground.js
+msgid "Password"
+msgstr ""
+
+#: modules/App/views/auth/reset-password.php
+#: modules/App/views/auth/set-password.php
+msgid "Password reset"
+msgstr ""
+
+#: modules/App/views/auth/set-password.php
+msgid "Password updated!"
+msgstr ""
+
+#: modules/System/assets/vue-components/api/rest-api-playground.js
+msgid "Path params"
+msgstr ""
+
+#: modules/System/views/worker/index.php
+msgid "Pending"
+msgstr ""
+
+#: modules/System/views/users/roles/role.php
+msgid "Permissions"
+msgstr ""
+
+#: modules/System/views/info.php
+msgid "PHP SAPI"
+msgstr ""
+
+#: modules/System/views/api/index.php
+msgid "Playground"
+msgstr ""
+
+#: modules/Updater/views/index.php
+msgid "Please confirm that you have read and understood the risks of updating your system."
+msgstr ""
+
+#: modules/System/views/users/user.php
+msgid "Please enter your password to verify this action"
+msgstr ""
+
+#: modules/Content/views/models/model.php
+msgid "Preview"
+msgstr ""
+
+#: modules/Assets/assets/vue-components/assets-manager.js
+#: modules/Content/assets/dialogs/select-content-item.js
+#: modules/Content/views/collection/items.php
+msgid "Previous"
+msgstr ""
+
+#: modules/Content/assets/dialogs/view-settings.js
+msgid "Private"
+msgstr ""
+
+#: modules/System/views/api/key.php
+msgid "Public API"
+msgstr ""
+
+#: modules/System/views/api/index.php
+msgid "Public API access permissions for unauthenticated requests."
+msgstr ""
+
+#: modules/Content/assets/vue-components/content-model-permissions.js
+msgid "Publish"
+msgstr ""
+
+#: modules/Content/assets/vue-components/content-recent-items.js
+#: modules/Content/views/collection/item.php
+#: modules/Content/views/collection/items.php
+msgid "Published"
+msgstr ""
+
+#: modules/System/assets/dialogs/acl-expression.js
+msgid "Publish state (0=draft, 1=published)"
+msgstr ""
+
+#: modules/System/assets/vue-components/api/rest-api-playground.js
+msgid "Query params"
+msgstr ""
+
+#: modules/Content/assets/vue-components/content-model-permissions.js
+msgid "Read"
+msgstr ""
+
+#: modules/Finder/assets/dialogs/file-editor.js
+msgid "Readonly"
+msgstr ""
+
+#: modules/System/views/info.php
+msgid "Realpath Cache"
+msgstr ""
+
+#: modules/System/assets/dialogs/acl-expression.js
+msgid "Reference"
+msgstr ""
+
+#: modules/System/views/worker/index.php
+msgid "Reload"
+msgstr ""
+
+#: modules/Content/views/collection/items.php
+msgid "Reload content"
+msgstr ""
+
+#: modules/App/assets/components/app-tags/app-tags.js
+msgid "Remove"
+msgstr ""
+
+#: modules/App/assets/vue-components/fields/field-table.js
+msgid "Remove selected"
+msgstr ""
+
+#: modules/Content/views/collection/items.php
+msgid "Removing view failed!"
+msgstr ""
+
+#: modules/Finder/assets/vue-components/finder.js
+#: modules/System/assets/dialogs/bucket-picker.js
+msgid "Rename"
+msgstr ""
+
+#: modules/Content/assets/vue-components/content-model-permissions.js
+msgid "Reorder tree"
+msgstr ""
+
+#: modules/Assets/assets/vue-components/field-asset.js
+msgid "Replace asset"
+msgstr ""
+
+#: modules/System/assets/vue-components/api/rest-api-playground.js
+msgid "Request body"
+msgstr ""
+
+#: modules/App/views/errors/404.php
+msgid "Requested resource is not available"
+msgstr ""
+
+#: modules/System/assets/vue-components/api/rest-api-playground.js
+msgid "Request URL copied!"
+msgstr ""
+
+#: modules/System/assets/vue-components/api/rest-api-playground.js
+#: modules/System/assets/vue-components/fields/manager.js
+#: modules/System/assets/vue-components/fields/renderer.js
+msgid "Required"
+msgstr ""
+
+#: modules/System/views/worker/index.php
+msgid "Reserved"
+msgstr ""
+
+#: modules/Assets/assets/vue-components/assets-manager.js
+#: modules/Content/assets/dialogs/select-content-item.js
+#: modules/Content/views/collection/items.php
+msgid "Reset"
+msgstr ""
+
+#: modules/App/views/auth/login.php
+msgid "Reset Password"
+msgstr ""
+
+#: modules/App/Helper/Admin.php
+msgid "Resource \"%s\" unlocked by %s"
+msgstr ""
+
+#: modules/System/assets/vue-components/api/rest-api-playground.js
+msgid "Response"
+msgstr ""
+
+#: modules/System/assets/vue-components/api/rest-api-playground.js
+msgid "Response copied!"
+msgstr ""
+
+#: modules/System/assets/dialogs/api-viewer.js
+#: modules/System/views/api/rest-api-viewer.php
+msgid "REST API Playground"
+msgstr ""
+
+#: modules/System/assets/vue-components/revisions/dialog.js
+msgid "Restore all fields"
+msgstr ""
+
+#: modules/Content/views/collection/item.php
+#: modules/Content/views/singleton/item.php
+#: modules/Content/views/tree/item.php
+msgid "Revisions"
+msgstr ""
+
+#: modules/System/views/api/key.php
+#: modules/System/views/users/user.php
+msgid "Role"
+msgstr ""
+
+#: modules/System/views/users/roles/role.php
+msgid "Role created!"
+msgstr ""
+
+#: modules/System/views/users/roles/index.php
+#: modules/System/views/users/roles/role.php
+msgid "Roles"
+msgstr ""
+
+#: modules/System/views/users/roles/role.php
+msgid "Role updated!"
+msgstr ""
+
+#: modules/App/assets/vue-components/fields/field-nav.js
+#: modules/App/assets/vue-components/fields/richtext/dialogs/color.js
+#: modules/App/assets/vue-components/fields/richtext/dialogs/image.js
+msgid "Save"
+msgstr ""
+
+#: modules/Assets/assets/dialogs/asset-folder.js
+msgid "Saving..."
+msgstr ""
+
+#: modules/Assets/assets/vue-components/assets-manager.js
+#: modules/Content/assets/dialogs/select-content-item.js
+#: modules/Content/views/collection/items.php
+msgid "Search"
+msgstr ""
+
+#: modules/App/layouts/app.php
+msgid "Search (Ctrl + Space)"
+msgstr ""
+
+#: modules/App/assets/dialog/app-search.js
+#: modules/System/assets/dialogs/json-viewer.js
+msgid "Search..."
+msgstr ""
+
+#: modules/System/assets/vue-components/api/rest-api-playground.js
+msgid "Search endpoints..."
+msgstr ""
+
+#: modules/Assets/assets/vue-components/assets-manager.js
+msgid "Search for assets or folders"
+msgstr ""
+
+#: modules/System/views/users/user.php
+msgid "Secret copied!"
+msgstr ""
+
+#: modules/Assets/assets/vue-components/assets-manager.js
+msgid "Select"
+msgstr ""
+
+#: modules/Updater/views/index.php
+msgid "Select..."
+msgstr ""
+
+#: modules/System/assets/vue-components/api/rest-api-playground.js
+msgid "Select an endpoint"
+msgstr ""
+
+#: modules/Assets/assets/dialogs/asset-picker.js
+msgid "Select asset"
+msgstr ""
+
+#: modules/System/assets/vue-components/revisions/dialog.js
+msgid "Select a version"
+msgstr ""
+
+#: modules/App/assets/vue-components/fields/field-color.js
+msgid "Select color"
+msgstr ""
+
+#: modules/Content/assets/vue-components/options-link-model.js
+msgid "Select content model..."
+msgstr ""
+
+#: modules/Content/assets/dialogs/batch-edit.js
+msgid "Select fields to update"
+msgstr ""
+
+#: modules/System/assets/vue-components/fields/manager.js
+msgid "Select field type"
+msgstr ""
+
+#: modules/System/assets/dialogs/bucket-picker.js
+msgid "Select file"
+msgstr ""
+
+#: modules/System/assets/vue-components/icon-picker.js
+msgid "Select icon"
+msgstr ""
+
+#: modules/Content/assets/dialogs/select-content-item.js
+msgid "Select model item"
+msgstr ""
+
+#: modules/Updater/views/index.php
+msgid "Select version..."
+msgstr ""
+
+#: modules/System/assets/vue-components/api/rest-api-playground.js
+msgid "Sending..."
+msgstr ""
+
+#: modules/App/views/auth/magiclink.php
+#: modules/App/views/auth/reset-password.php
+msgid "Send link"
+msgstr ""
+
+#: modules/System/assets/vue-components/api/rest-api-playground.js
+msgid "Send request"
+msgstr ""
+
+#: modules/System/assets/vue-components/api/rest-api-playground.js
+msgid "Server"
+msgstr ""
+
+#: modules/App/views/auth/dialog.php
+msgid "Session expired"
+msgstr ""
+
+#: modules/Assets/assets/dialogs/asset.js
+msgid "Set focal point"
+msgstr ""
+
+#: modules/Content/views/collection/items.php
+msgid "Set state"
+msgstr ""
+
+#: modules/App/layouts/app.php
+#: modules/Finder/views/index.php
+#: modules/System/views/api/index.php
+msgid "Settings"
+msgstr ""
+
+#: modules/Content/assets/dialogs/view-settings.js
+msgid "Shared"
+msgstr ""
+
+#: modules/Content/views/collection/items.php
+msgid "Shared views"
+msgstr ""
+
+#: modules/Assets/assets/vue-components/assets-manager.js
+msgid "Show"
+msgstr ""
+
+#: modules/Content/views/collection/items.php
+msgid "Show Fields"
+msgstr ""
+
+#: modules/System/assets/vue-components/revisions/widget.js
+msgid "Show more revisions"
+msgstr ""
+
+#: modules/System/assets/vue-components/fields/manager.js
+msgid "Show or hide field based on a condition"
+msgstr ""
+
+#: modules/Content/views/index.php
+#: modules/Content/views/models/model.php
+msgid "Singleton"
+msgstr ""
+
+#: modules/Content/views/index.php
+msgid "Singletons"
+msgstr ""
+
+#: modules/Assets/assets/vue-components/assets-manager.js
+#: modules/Finder/assets/vue-components/finder.js
+msgid "Size"
+msgstr ""
+
+#: modules/App/assets/vue-components/fields/richtext/dialogs/image.js
+msgid "Source"
+msgstr ""
+
+#: modules/System/views/spaces/create.php
+msgid "Space created"
+msgstr ""
+
+#: modules/System/views/spaces/index.php
+msgid "Space removed!"
+msgstr ""
+
+#: modules/System/views/spaces/create.php
+#: modules/System/views/spaces/index.php
+msgid "Spaces"
+msgstr ""
+
+#: modules/System/assets/vue-components/api/rest-api-playground.js
+msgid "Spec loading failed"
+msgstr ""
+
+#: modules/System/views/worker/index.php
+msgid "Start"
+msgstr ""
+
+#: modules/App/assets/vue-components/fields/richtext/field-richtext.js
+msgid "Start writing..."
+msgstr ""
+
+#: modules/Content/assets/dialogs/select-content-item.js
+#: modules/Content/views/collection/item.php
+#: modules/Content/views/collection/items.php
+msgid "State"
+msgstr ""
+
+#: modules/Content/views/collection/items.php
+msgid "State updated!"
+msgstr ""
+
+#: modules/System/views/worker/index.php
+msgid "Stop Worker"
+msgstr ""
+
+#: modules/System/views/worker/index.php
+msgid "Stop worker failed"
+msgstr ""
+
+#: modules/Content/views/models/model.php
+msgid "Store every content update as version"
+msgstr ""
+
+#: modules/App/assets/vue-components/fields/richtext/field-richtext.js
+msgid "Subscript"
+msgstr ""
+
+#: modules/System/views/locales/locale.php
+msgid "Suggestion for name"
+msgstr ""
+
+#: modules/App/assets/vue-components/fields/richtext/field-richtext.js
+msgid "Superscript"
+msgstr ""
+
+#: modules/System/views/info.php
+msgid "Supported image types"
+msgstr ""
+
+#: modules/System/assets/dialogs/content-preview.js
+msgid "Switch locale"
+msgstr ""
+
+#: modules/Content/assets/dialogs/switch-model-view.js
+msgid "Switch model"
+msgstr ""
+
+#: modules/App/layouts/app.php
+#: modules/System/views/info.php
+#: modules/System/views/worker/index.php
+msgid "System"
+msgstr ""
+
+#: modules/System/views/info.php
+msgid "System temporary directory"
+msgstr ""
+
+#: modules/Updater/views/index.php
+msgid "System Update"
+msgstr ""
+
+#: modules/App/assets/vue-components/fields/field-nav.js
+#: modules/App/assets/vue-components/fields/richtext/dialogs/link.js
+#: modules/Updater/views/index.php
+msgid "Target"
+msgstr ""
+
+#: modules/System/views/tower.php
+msgid "Terminal"
+msgstr ""
+
+#: modules/System/views/spaces/create.php
+msgid "Test connection"
+msgstr ""
+
+#: modules/System/views/info.php
+msgid "Test mailer"
+msgstr ""
+
+#: modules/System/views/info.php
+msgid "Test mail sent!"
+msgstr ""
+
+#: modules/System/assets/vue-components/api/rest-api-playground.js
+msgid "This auth scheme is not yet interactive in the custom playground."
+msgstr ""
+
+#: modules/App/views/lockedResouce.php
+msgid "This resource is currently being worked on by another editor"
+msgstr ""
+
+#: modules/Content/assets/dialogs/view-settings.js
+msgid "This view is visible only to you"
+msgstr ""
+
+#: modules/Content/assets/dialogs/view-settings.js
+msgid "This view is visible to everyone"
+msgstr ""
+
+#: modules/App/assets/vue-components/fields/field-nav.js
+#: modules/App/assets/vue-components/fields/richtext/dialogs/link.js
+#: modules/Assets/assets/vue-components/assets-manager.js
+msgid "Title"
+msgstr ""
+
+#: modules/App/assets/vue-components/fields/field-nav.js
+msgid "Title..."
+msgstr ""
+
+#: modules/Assets/assets/vue-components/assets-manager.js
+msgid "Toggle asset options"
+msgstr ""
+
+#: modules/Content/assets/vue-components/items-tree.js
+msgid "Toggle children"
+msgstr ""
+
+#: modules/System/views/users/user.php
+msgid "Token copied!"
+msgstr ""
+
+#: modules/System/assets/vue-components/api/rest-api-playground.js
+msgid "Token value"
+msgstr ""
+
+#: modules/System/views/tower.php
+msgid "Tower web console is not available on your server"
+msgstr ""
+
+#: modules/Content/views/collection/item.php
+#: modules/Content/views/singleton/item.php
+#: modules/Content/views/tree/item.php
+msgid "Translation"
+msgstr ""
+
+#: modules/Content/views/index.php
+#: modules/Content/views/models/model.php
+msgid "Tree"
+msgstr ""
+
+#: modules/Content/views/index.php
+msgid "Trees"
+msgstr ""
+
+#: modules/System/assets/vue-components/api/rest-api-playground.js
+msgid "Try a different search term."
+msgstr ""
+
+#: modules/System/views/users/user.php
+msgid "Two-factor authentication (2FA)"
+msgstr ""
+
+#: modules/Content/views/models/model.php
+#: modules/System/assets/vue-components/fields/manager.js
+#: modules/System/views/logs/index.php
+msgid "Type"
+msgstr ""
+
+#: modules/App/assets/components/app-tags/app-tags.js
+msgid "Type and press Enter to add tags"
+msgstr ""
+
+#: modules/App/views/errors/401.php
+msgid "Unauthorized request"
+msgstr ""
+
+#: modules/App/assets/vue-components/fields/richtext/field-richtext.js
+msgid "Underline"
+msgstr ""
+
+#: modules/Content/assets/vue-components/field-content-item-link.js
+msgid "Unknown model"
+msgstr ""
+
+#: modules/App/assets/app.bundle.js
+msgid "Unknown state"
+msgstr ""
+
+#: modules/App/views/lockedResouce.php
+msgid "Unlock resource"
+msgstr ""
+
+#: modules/Content/assets/vue-components/content-recent-items.js
+#: modules/Content/views/collection/item.php
+#: modules/Content/views/collection/items.php
+msgid "Unpublished"
+msgstr ""
+
+#: modules/Assets/assets/dialogs/asset.js
+#: modules/Content/assets/dialogs/batch-edit.js
+#: modules/Content/assets/vue-components/content-model-permissions.js
+msgid "Update"
+msgstr ""
+
+#: modules/System/assets/dialogs/content-preview.js
+msgid "Update & Close"
+msgstr ""
+
+#: modules/Finder/assets/vue-components/finder.js
+msgid "Updated"
+msgstr ""
+
+#: modules/Content/views/collection/items.php
+msgid "Updated by me"
+msgstr ""
+
+#: modules/Content/views/collection/item.php
+#: modules/Content/views/tree/item.php
+#: modules/System/assets/vue-components/fields/renderer.js
+msgid "Update item"
+msgstr ""
+
+#: modules/System/views/api/key.php
+msgid "Update key"
+msgstr ""
+
+#: modules/System/views/locales/locale.php
+msgid "Update locale"
+msgstr ""
+
+#: modules/Content/views/models/model.php
+msgid "Update model"
+msgstr ""
+
+#: modules/App/views/auth/set-password.php
+msgid "Update password"
+msgstr ""
+
+#: config/bootstrap.php
+msgid "Updater"
+msgstr ""
+
+#: modules/System/views/users/roles/role.php
+msgid "Update role"
+msgstr ""
+
+#: modules/Content/views/collection/items.php
+msgid "Update state"
+msgstr ""
+
+#: modules/Content/views/collection/items.php
+msgid "Update view"
+msgstr ""
+
+#: modules/Assets/assets/dialogs/asset-folder.js
+msgid "Updating folder failed!"
+msgstr ""
+
+#: modules/Assets/assets/vue-components/assets-manager.js
+msgid "Upload asset"
+msgstr ""
+
+#: modules/Finder/assets/vue-components/finder.js
+#: modules/System/assets/dialogs/bucket-picker.js
+msgid "Upload failed!"
+msgstr ""
+
+#: modules/Assets/assets/vue-components/assets-manager.js
+msgid "Upload failed for:"
+msgstr ""
+
+#: modules/Finder/assets/vue-components/finder.js
+#: modules/System/assets/dialogs/bucket-picker.js
+msgid "Upload file"
+msgstr ""
+
+#: modules/System/views/info.php
+msgid "Upload file size limit"
+msgstr ""
+
+#: modules/App/assets/vue-components/fields/field-nav.js
+#: modules/App/assets/vue-components/fields/richtext/dialogs/link.js
+msgid "Url"
+msgstr ""
+
+#: modules/System/views/users/index.php
+#: modules/System/views/users/user.php
+msgid "User"
+msgstr ""
+
+#: modules/System/views/users/user.php
+msgid "User created!"
+msgstr ""
+
+#: modules/System/assets/dialogs/acl-expression.js
+msgid "User email"
+msgstr ""
+
+#: modules/System/assets/dialogs/acl-expression.js
+#: modules/System/assets/vue-components/api/rest-api-playground.js
+#: modules/System/views/spaces/create.php
+msgid "Username"
+msgstr ""
+
+#: modules/App/views/auth/dialog.php
+#: modules/App/views/auth/login.php
+msgid "Username or Email"
+msgstr ""
+
+#: modules/System/assets/dialogs/acl-expression.js
+msgid "User role"
+msgstr ""
+
+#: modules/App/layouts/app.php
+#: modules/System/views/users/index.php
+#: modules/System/views/users/roles/index.php
+msgid "Users"
+msgstr ""
+
+#: modules/System/views/users/user.php
+msgid "User updated!"
+msgstr ""
+
+#: modules/System/views/users/user.php
+msgid "Use system preference"
+msgstr ""
+
+#: modules/System/assets/dialogs/acl-expression.js
+msgid "Variables"
+msgstr ""
+
+#: modules/App/views/auth/dialog.php
+#: modules/App/views/auth/login.php
+#: modules/App/views/auth/magiclink.twofa.php
+msgid "Verification failed."
+msgstr ""
+
+#: modules/App/views/auth/dialog.php
+#: modules/App/views/auth/login.php
+#: modules/App/views/auth/magiclink.twofa.php
+msgid "Verify code"
+msgstr ""
+
+#: modules/System/views/info.php
+msgid "Version"
+msgstr ""
+
+#: modules/System/assets/vue-components/revisions/dialog.js
+msgid "Versions"
+msgstr ""
+
+#: modules/Content/views/collection/items.php
+msgid "View"
+msgstr ""
+
+#: modules/Content/views/collection/items.php
+msgid "View actions"
+msgstr ""
+
+#: modules/Content/assets/dialogs/view-settings.js
+msgid "View created!"
+msgstr ""
+
+#: modules/Content/views/collection/items.php
+msgid "View removed!"
+msgstr ""
+
+#: modules/Content/assets/dialogs/view-settings.js
+#: modules/Content/views/collection/items.php
+msgid "View updated!"
+msgstr ""
+
+#: modules/Content/assets/dialogs/view-settings.js
+msgid "Visibility"
+msgstr ""
+
+#: modules/System/views/logs/index.php
+msgid "Warning"
+msgstr ""
+
+#: modules/App/assets/vue-components/fields/richtext/dialogs/image.js
+msgid "Width"
+msgstr ""
+
+#: modules/System/views/worker/index.php
+msgid "Worker"
+msgstr ""
+
+#: modules/System/views/worker/index.php
+msgid "Worker stopped"
+msgstr ""
+
+#: modules/Content/assets/vue-components/items-tree.js
+msgid "You are not allowed to move content items"
+msgstr ""
+
+#: modules/App/assets/vue-components/dirty-check.js
+msgid "You have unsaved data! Are you sure you want to leave?"
+msgstr ""
+
+#: modules/App/views/auth/magiclink.php
+#: modules/App/views/auth/reset-password.php
+msgid "Your Email"
+msgstr ""
+
+#: modules/Updater/views/index.php
+msgid "Your system is up to date"
+msgstr ""

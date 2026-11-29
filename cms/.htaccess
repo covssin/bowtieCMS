@@ -18,7 +18,7 @@ AddDefaultCharset UTF-8
     # Block access to all dotfiles except .spaces and .well-known/
     RewriteRule (^|/)\.(?!spaces|well-known\/) - [F,L]
     # Block access to sensitive file extensions
-    RewriteRule \.(?:sqlite|sdb|s3db|db|yaml|yml|env|lic)$ - [F,L]
+    RewriteRule \.(?:sqlite|sdb|s3db|db|yaml|yml|env|lic|pot|po)$ - [F,L]
     # Block direct access to the tower cli
     RewriteRule ^tower$ - [F,L]
     # Block access to sensitive config and package files

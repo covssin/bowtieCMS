@@ -1,0 +1,2403 @@
+# Polish translation for bowtieCMS / Cockpit CMS v2
+# Copyright (C) 2026 bowtieCMS
+msgid ""
+msgstr ""
+"Project-Id-Version: bowtieCMS 1.0\n"
+"POT-Creation-Date: 2026-11-29 23:03+0000\n"
+"PO-Revision-Date: 2026-11-29 23:03+0000\n"
+"Language: pl\n"
+"X-Language-Name: Polski\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/views/api/index.php
+msgid "Access"
+msgstr "Dostęp"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/App/layouts/app.php
+msgid "Account"
+msgstr "Konto"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/views/info.php
+msgid "Accounts"
+msgstr "Konta"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/views/collection/item.php
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/views/tree/item.php
+msgid "Actions"
+msgstr "Akcje"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/views/users/user.php
+msgid "Action verification"
+msgstr "Weryfikacja akcji"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/App/assets/vue-components/fields/field-nav.js
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/views/users/user.php
+msgid "Active"
+msgstr "Aktywny"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/views/worker/index.php
+msgid "Active workers"
+msgstr "Aktywni workerzy"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/assets/vue-components/items-tree.js
+msgid "Add child item"
+msgstr "Dodaj element podrzędny"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/App/assets/vue-components/fields/richtext/menu-bar.js
+msgid "Add column left"
+msgstr "Dodaj kolumnę po lewej"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/App/assets/vue-components/fields/richtext/menu-bar.js
+msgid "Add column right"
+msgstr "Dodaj kolumnę po prawej"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/assets/vue-components/fields/manager.js
+msgid "Add field"
+msgstr "Dodaj pole"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/assets/dialogs/batch-edit.js
+msgid "Add fields"
+msgstr "Dodaj pola"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/assets/vue-components/fields/renderer.js
+msgid "Add item"
+msgstr "Dodaj element"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Assets/assets/vue-components/field-asset.js
+msgid "Additional asset meta information"
+msgstr "Dodatkowe metadane zasobu"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Assets/assets/vue-components/field-asset.js
+msgid "Additional meta information"
+msgstr "Dodatkowe metadane"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/views/api/index.php
+msgid "Add key"
+msgstr "Dodaj klucz"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/views/locales/index.php
+msgid "Add locale"
+msgstr "Dodaj język"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/views/users/roles/index.php
+msgid "Add role"
+msgstr "Dodaj rolę"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/App/assets/vue-components/fields/field-table.js
+msgid "Add row"
+msgstr "Dodaj wiersz"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/App/assets/vue-components/fields/richtext/menu-bar.js
+msgid "Add row above"
+msgstr "Dodaj wiersz powyżej"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/App/assets/vue-components/fields/richtext/menu-bar.js
+msgid "Add row below"
+msgstr "Dodaj wiersz poniżej"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/views/models/model.php
+msgid "Add url"
+msgstr "Dodaj URL"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/views/users/index.php
+msgid "Add user"
+msgstr "Dodaj użytkownika"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/views/users/user.php
+msgid "Admin UI language"
+msgstr "Język panelu administratora"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/views/spaces/create.php
+msgid "Admin user"
+msgstr "Administrator"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Assets/assets/dialogs/asset-folder.js
+msgid "A folder with this name already exists in the selected location"
+msgstr "Folder o tej nazwie już istnieje w wybranej lokalizacji"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/views/logs/index.php
+msgid "Alert"
+msgstr "Alert"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/App/assets/dialog/app-search.js
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/assets/vue-components/content-recent-items.js
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/views/collection/items.php
+msgid "All"
+msgstr "Wszystkie"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Assets/assets/vue-components/dashboard-widget.js
+msgid "All assets"
+msgstr "Wszystkie zasoby"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/assets/vue-components/fields/renderer.js
+msgid "All fields"
+msgstr "Wszystkie pola"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/views/index.php
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/views/spaces/index.php
+msgid "All groups"
+msgstr "Wszystkie grupy"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/assets/vue-components/content-recent-items.js
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/views/collection/items.php
+msgid "All items"
+msgstr "Wszystkie wpisy"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/assets/vue-components/fields/manager.js
+msgid "Allow multiple values"
+msgstr "Zezwól na wiele wartości"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/App/assets/vue-components/fields/richtext/dialogs/image.js
+msgid "Alternative text"
+msgstr "Tekst alternatywny"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/assets/dialogs/acl-expression.js
+msgid "Any content field"
+msgstr "Dowolne pole treści"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/assets/dialogs/acl-expression.js
+msgid "Any custom user field"
+msgstr "Dowolne pole użytkownika"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/views/api/index.php
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/views/api/key.php
+msgid "API & Security"
+msgstr "API i bezpieczeństwo"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/views/api/key.php
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/views/users/user.php
+msgid "API Key"
+msgstr "Klucz API"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/views/api/index.php
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/views/api/key.php
+msgid "Api key copied!"
+msgstr "Skopiowano klucz API!"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/views/api/key.php
+msgid "Api key created!"
+msgstr "Utworzono klucz API!"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/views/api/index.php
+msgid "API keys"
+msgstr "Klucze API"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/views/api/key.php
+msgid "Api key updated!"
+msgstr "Zaktualizowano klucz API!"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/assets/vue-components/api/rest-api-playground.js
+msgid "API Reference"
+msgstr "Dokumentacja API"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/views/users/roles/role.php
+msgid "APPID"
+msgstr "APPID"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/views/collection/item.php
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/views/collection/items.php
+msgid "Archive"
+msgstr "Archiwum"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Assets/assets/vue-components/assets-manager.js
+msgid "Asset actions"
+msgstr "Akcje zasobu"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Assets/assets/dialogs/asset.js
+msgid "Asset file updated!"
+msgstr "Zaktualizowano plik zasobu!"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Assets/assets/dialogs/asset.js
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Assets/assets/vue-components/assets-manager.js
+msgid "Asset link copied!"
+msgstr "Skopiowano link do zasobu!"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Assets/assets/vue-components/assets-manager.js
+msgid "Asset removed!"
+msgstr "Usunięto zasób!"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Assets/assets/vue-components/dashboard-widget.js
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Assets/views/index.php
+msgid "Assets"
+msgstr "Zasoby"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Assets/assets/vue-components/assets-manager.js
+msgid "Assets removed!"
+msgstr "Usunięto zasoby!"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/views/info.php
+msgid "Assets url"
+msgstr "Adres URL zasobów"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Assets/assets/dialogs/asset.js
+msgid "Asset updated!"
+msgstr "Zaktualizowano zasób!"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Assets/assets/dialogs/asset-folder.js
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Assets/assets/dialogs/asset.js
+msgid "Assign folder"
+msgstr "Przypisz folder"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/assets/vue-components/api/rest-api-playground.js
+msgid "Authentication"
+msgstr "Uwierzytelnianie"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/views/users/user.php
+msgid "Auto"
+msgstr "Automatyczny"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/views/api/rest-api-viewer.php
+msgid "Back"
+msgstr "Wstecz"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/App/views/auth/reset-password.php
+#: C:/Users/Desktop/distro/bowtieCMS//modules/App/views/auth/set-password.php
+msgid "Back to login"
+msgstr "Powrót do logowania"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/App/views/auth/magiclink.php
+msgid "Back to password login"
+msgstr "Powrót do logowania hasłem"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/views/collection/items.php
+msgid "Batch edit"
+msgstr "Edycja masowa"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/assets/dialogs/batch-edit.js
+msgid "Batch edit items"
+msgstr "Edytuj wybrane wpisy"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/assets/vue-components/api/rest-api-playground.js
+msgid "Binary response"
+msgstr "Odpowiedź binarna"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/assets/vue-components/api/rest-api-playground.js
+msgid "Body"
+msgstr "Treść żądania"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/App/assets/vue-components/fields/richtext/field-richtext.js
+msgid "Bold"
+msgstr "Pogrubienie"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Assets/assets/vue-components/dashboard-widget.js
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/assets/vue-components/content-recent-items.js
+msgid "By me"
+msgstr "Moje"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/views/info.php
+msgid "Cache"
+msgstr "Pamięć podręczna"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/views/info.php
+msgid "Cache cleared!"
+msgstr "Wyczyszczono pamięć podręczną!"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/App/assets/app.bundle.js
+#: C:/Users/Desktop/distro/bowtieCMS//modules/App/assets/js/app/ui.js
+#: C:/Users/Desktop/distro/bowtieCMS//modules/App/assets/vue-components/fields/field-nav.js
+msgid "Cancel"
+msgstr "Anuluj"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/views/logs/index.php
+msgid "Channel"
+msgstr "Kanał"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/views/logs/index.php
+msgid "Channels"
+msgstr "Kanały"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/App/views/auth/magiclink.php
+#: C:/Users/Desktop/distro/bowtieCMS//modules/App/views/auth/reset-password.php
+msgid "Check your inbox"
+msgstr "Sprawdź swoją skrzynkę e-mail"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/assets/vue-components/api/rest-api-playground.js
+msgid "Choose an operation from the sidebar to inspect its docs."
+msgstr "Wybierz operację z panelu bocznego, aby zobaczyć dokumentację."
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/assets/vue-components/fields/renderer.js
+msgid "Clear"
+msgstr "Wyczyść"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/views/info.php
+msgid "Clear cache"
+msgstr "Wyczyść pamięć podręczną"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/views/collection/items.php
+msgid "Clear changes"
+msgstr "Wyczyść zmiany"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/views/collection/items.php
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/views/index.php
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/assets/vue-components/fields/renderer.js
+msgid "Clone"
+msgstr "Klonuj"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/views/collection/item.php
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/views/tree/item.php
+msgid "Clone item"
+msgstr "Duplikuj wpis"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/App/assets/dialog/app-search.js
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Assets/assets/dialogs/asset.js
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/assets/dialogs/batch-edit.js
+msgid "Close"
+msgstr "Zamknij"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/assets/dialogs/content-preview.js
+msgid "Close preview"
+msgstr "Zamknij podgląd"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/views/users/roles/role.php
+msgid "Collapse all"
+msgstr "Zwiń wszystko"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/views/index.php
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/views/models/model.php
+msgid "Collection"
+msgstr "Kolekcja"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/views/collection/items.php
+msgid "Collection actions"
+msgstr "Akcje kolekcji"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/views/index.php
+msgid "Collections"
+msgstr "Kolekcje"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/App/assets/vue-components/fields/richtext/dialogs/color.js
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/views/models/model.php
+msgid "Color"
+msgstr "Kolor"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Assets/assets/dialogs/asset.js
+msgid "Color copied!"
+msgstr "Skopiowano kolor!"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/views/users/user.php
+msgid "Color theme"
+msgstr "Motyw kolorystyczny"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/views/worker/index.php
+msgid "Completed"
+msgstr "Zakończone"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/assets/vue-components/fields/manager.js
+msgid "Condition"
+msgstr "Warunek"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/views/api/index.php
+msgid "Configure"
+msgstr "Konfiguruj"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/views/api/key.php
+msgid "Configure public API access permissions for unauthenticated requests."
+msgstr "Skonfiguruj uprawnienia publicznego API dla nieuwierzytelnionych żądań."
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/views/spaces/create.php
+msgid "Connection successful!"
+msgstr "Połączenie udane!"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/assets/vue-components/dashboard-widget.js
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/views/collection/item.php
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/views/collection/items.php
+msgid "Content"
+msgstr "Treści"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/views/collection/item.php
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/views/singleton/item.php
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/views/tree/item.php
+msgid "Content preview"
+msgstr "Podgląd treści"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/assets/vue-components/api/rest-api-playground.js
+msgid "Cookies"
+msgstr "Ciasteczka"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Assets/assets/dialogs/asset-folder.js
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Assets/assets/dialogs/asset.js
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/views/collection/item.php
+msgid "Copy"
+msgstr "Kopiuj"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Assets/assets/dialogs/asset.js
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Assets/assets/vue-components/assets-manager.js
+msgid "Copy asset link"
+msgstr "Kopiuj link do zasobu"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/assets/vue-components/api/rest-api-playground.js
+msgid "Copy URL"
+msgstr "Kopiuj URL"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/assets/vue-components/fields/renderer.js
+msgid "Copy value from another locale"
+msgstr "Skopiuj wartość z innego języka"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/assets/vue-components/content-model-permissions.js
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/views/users/user.php
+msgid "Create"
+msgstr "Utwórz"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/views/collection/items.php
+msgid "Created"
+msgstr "Utworzono"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Assets/assets/dialogs/asset.js
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/views/collection/item.php
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/views/singleton/item.php
+msgid "Created at"
+msgstr "Data utworzenia"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/assets/dialogs/acl-expression.js
+msgid "Created by (user ID)"
+msgstr "Utworzone przez (ID użytkownika)"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/views/collection/items.php
+msgid "Created by me"
+msgstr "Utworzone przeze mnie"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/assets/dialogs/acl-expression.js
+msgid "Created timestamp"
+msgstr "Znacznik czasu utworzenia"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Finder/assets/vue-components/finder.js
+msgid "Create file"
+msgstr "Utwórz plik"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Assets/assets/dialogs/asset-folder.js
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Assets/assets/vue-components/assets-manager.js
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Finder/assets/vue-components/finder.js
+msgid "Create folder"
+msgstr "Utwórz folder"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/assets/vue-components/content-recent-items.js
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/views/collection/item.php
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/views/collection/items.php
+msgid "Create item"
+msgstr "Utwórz wpis"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/views/api/key.php
+msgid "Create key"
+msgstr "Utwórz klucz"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/views/locales/locale.php
+msgid "Create locale"
+msgstr "Dodaj język"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/views/index.php
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/views/models/model.php
+msgid "Create model"
+msgstr "Utwórz model"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/views/index.php
+msgid "Create Model"
+msgstr "Utwórz model"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/views/collection/item.php
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/views/tree/item.php
+msgid "Create new item"
+msgstr "Utwórz nowy wpis"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/views/collection/items.php
+msgid "Create new view"
+msgstr "Utwórz nowy widok"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/views/users/roles/role.php
+msgid "Create role"
+msgstr "Utwórz rolę"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/assets/vue-components/dashboard/spaces.js
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/views/spaces/create.php
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/views/spaces/index.php
+msgid "Create space"
+msgstr "Utwórz przestrzeń"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/views/users/user.php
+msgid "Create user"
+msgstr "Utwórz użytkownika"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Assets/assets/dialogs/asset-folder.js
+msgid "Creating folder failed!"
+msgstr "Tworzenie folderu nie powiodło się!"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/assets/vue-components/api/rest-api-playground.js
+msgid "cURL copied!"
+msgstr "Skopiowano polecenie cURL!"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/App/assets/vue-components/fields/richtext/components/format.js
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Updater/views/index.php
+msgid "Current"
+msgstr "Bieżący"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/App/views/lockedResouce.php
+msgid "Current Editor"
+msgstr "Aktualny edytor"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/assets/dialogs/acl-expression.js
+msgid "Current user ID"
+msgstr "ID bieżącego użytkownika"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/views/api/rest-api-viewer.php
+msgid "Custom OpenAPI explorer built with Cockpit UI"
+msgstr "Eksplorator OpenAPI zbudowany w Cockpit UI"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/assets/dialogs/acl-expression.js
+msgid "Custom Rule"
+msgstr "Własna reguła"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/views/users/user.php
+msgid "Dark"
+msgstr "Ciemny"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/views/users/user.php
+msgid "Dark mode"
+msgstr "Tryb ciemny"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/App/layouts/app.php
+msgid "Dashboard"
+msgstr "Pulpit"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/assets/vue-components/content-model-permissions.js
+msgid "Data"
+msgstr "Dane"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/views/info.php
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/views/spaces/create.php
+msgid "Datastorage"
+msgstr "Magazyn danych"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/views/collection/item.php
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/views/singleton/item.php
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/views/tree/item.php
+msgid "Data updated!"
+msgstr "Dane zaktualizowane!"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/views/logs/index.php
+msgid "Date"
+msgstr "Data"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/views/logs/index.php
+msgid "Debug"
+msgstr "Debugowanie"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/views/info.php
+msgid "Debug mode"
+msgstr "Tryb debugowania"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/assets/dialogs/batch-edit.js
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/views/collection/item.php
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/views/singleton/item.php
+msgid "Default"
+msgstr "Domyślny"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Assets/assets/vue-components/assets-manager.js
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/assets/vue-components/content-model-permissions.js
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/assets/vue-components/items-tree.js
+msgid "Delete"
+msgstr "Usuń"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/App/assets/vue-components/fields/richtext/menu-bar.js
+msgid "Delete column"
+msgstr "Usuń kolumnę"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/App/assets/vue-components/fields/richtext/menu-bar.js
+msgid "Delete row"
+msgstr "Usuń wiersz"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/App/assets/vue-components/fields/richtext/menu-bar.js
+msgid "Delete table"
+msgstr "Usuń tabelę"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/views/collection/items.php
+msgid "Delete view"
+msgstr "Usuń widok"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/assets/dialogs/acl-expression.js
+msgid "Denial message"
+msgstr "Komunikat odmowy"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/assets/vue-components/api/rest-api-playground.js
+msgid "Deprecated"
+msgstr "Przestarzałe"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/views/models/model.php
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/assets/vue-components/fields/manager.js
+msgid "Display name"
+msgstr "Nazwa wyświetlana"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/assets/vue-components/fields/manager.js
+msgid "Displays a hint for content editors"
+msgstr "Wyświetla wskazówkę dla redaktorów"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/views/collection/item.php
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/views/singleton/item.php
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/views/tree/item.php
+msgid "Document"
+msgstr "Dokument"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Assets/assets/vue-components/assets-manager.js
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Finder/assets/vue-components/finder.js
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/assets/dialogs/bucket-picker.js
+msgid "Download"
+msgstr "Pobierz"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/assets/dialogs/acl-expression.js
+msgid "e.g. You can only edit your own items"
+msgstr "np. Możesz edytować tylko własne wpisy"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Assets/assets/vue-components/assets-manager.js
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/assets/vue-components/items-tree.js
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/views/collection/items.php
+msgid "Edit"
+msgstr "Edytuj"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Assets/assets/dialogs/asset.js
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Assets/assets/vue-components/field-asset.js
+msgid "Edit asset"
+msgstr "Edytuj zasób"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Finder/assets/dialogs/file-editor.js
+msgid "Edit file"
+msgstr "Edytuj plik"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Assets/assets/dialogs/asset-folder.js
+msgid "Edit folder"
+msgstr "Edytuj folder"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/views/api/key.php
+msgid "Edit key"
+msgstr "Edytuj klucz"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/App/assets/vue-components/fields/field-nav.js
+msgid "Edit link"
+msgstr "Edytuj link"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/views/locales/locale.php
+msgid "Edit locale"
+msgstr "Edytuj język"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/assets/vue-components/content-model-permissions.js
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/views/collection/item.php
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/views/collection/items.php
+msgid "Edit model"
+msgstr "Edytuj model"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/views/users/roles/role.php
+msgid "Edit role"
+msgstr "Edytuj rolę"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/views/users/user.php
+msgid "Edit user"
+msgstr "Edytuj użytkownika"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/views/collection/items.php
+msgid "Edit view"
+msgstr "Edytuj widok"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/views/users/user.php
+msgid "Email"
+msgstr "E-mail"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Finder/assets/vue-components/finder.js
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/assets/dialogs/bucket-picker.js
+msgid "Empty"
+msgstr "Pusty"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/views/locales/locale.php
+msgid "Enabled"
+msgstr "Włączone"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/views/models/model.php
+msgid "Enable revisions"
+msgstr "Włącz historię wersji"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/assets/vue-components/api/rest-api-playground.js
+msgid "endpoints"
+msgstr "punktów końcowych"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Assets/assets/dialogs/asset-folder.js
+msgid "Enter folder name"
+msgstr "Podaj nazwę folderu"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/App/views/auth/magiclink.php
+msgid "Enter your email to receive a magic link for signing in"
+msgstr "Podaj adres e-mail, aby otrzymać link do logowania"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/views/info.php
+msgid "Env"
+msgstr "Zmienne środowiskowe"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/views/logs/index.php
+msgid "Error"
+msgstr "Błąd"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/assets/dialogs/acl-expression.js
+msgid "Examples"
+msgstr "Przykłady"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/App/views/dashboard/index.php
+msgid "Excited for your creations today!"
+msgstr "Miłej pracy nad treściami!"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/assets/vue-components/api/rest-api-playground.js
+msgid "Expected responses"
+msgstr "Oczekiwane odpowiedzi"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/assets/dialogs/acl-expression.js
+msgid "Expression"
+msgstr "Wyrażenie"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/views/info.php
+msgid "Extensions"
+msgstr "Rozszerzenia"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/views/worker/index.php
+msgid "Failed"
+msgstr "Niepowodzenie"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/assets/vue-components/fields/renderer.js
+msgid "Field required:"
+msgstr "Wymagane pole:"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/assets/dialogs/batch-edit.js
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/views/models/model.php
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/assets/vue-components/fields/manager.js
+msgid "Fields"
+msgstr "Pola"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/assets/vue-components/fields/manager.js
+msgid "Field settings"
+msgstr "Ustawienia pola"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Finder/assets/vue-components/finder.js
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/assets/dialogs/bucket-picker.js
+msgid "File(s) deleted"
+msgstr "Usunięto plik(i)"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Finder/assets/vue-components/finder.js
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/assets/dialogs/bucket-picker.js
+msgid "File(s) size exceeds max upload size limit!"
+msgstr "Rozmiar pliku przekracza maksymalny limit!"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Finder/assets/vue-components/finder.js
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/assets/dialogs/bucket-picker.js
+msgid "File actions"
+msgstr "Akcje pliku"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Finder/assets/dialogs/file-editor.js
+msgid "File updated!"
+msgstr "Zaktualizowano plik!"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/assets/vue-components/fields/manager.js
+msgid "Filter..."
+msgstr "Filtruj..."
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/views/tree/items.php
+msgid "Filtered items"
+msgstr "Przefiltrowane wpisy"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/views/info.php
+msgid "Filter env vars..."
+msgstr "Filtruj zmienne środowiskowe..."
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Finder/assets/vue-components/finder.js
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/assets/dialogs/bucket-picker.js
+msgid "Filter files & folders..."
+msgstr "Filtruj pliki i foldery..."
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/views/users/roles/role.php
+msgid "Filter groups..."
+msgstr "Filtruj grupy..."
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/assets/vue-components/icon-picker.js
+msgid "Filter icons..."
+msgstr "Filtruj ikony..."
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/assets/dialogs/select-content-item.js
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/views/collection/items.php
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/views/tree/items.php
+msgid "Filter items..."
+msgstr "Filtruj wpisy..."
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/views/worker/index.php
+msgid "Filter jobs..."
+msgstr "Filtruj zadania..."
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/views/logs/index.php
+msgid "Filter message..."
+msgstr "Filtruj wiadomości..."
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/assets/dialogs/switch-model-view.js
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/assets/vue-components/content-model-permissions.js
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/views/index.php
+msgid "Filter models..."
+msgstr "Filtruj modele..."
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/assets/vue-components/dashboard/spaces.js
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/views/spaces/index.php
+msgid "Filter spaces..."
+msgstr "Filtruj przestrzenie..."
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/views/users/index.php
+msgid "Filter users..."
+msgstr "Filtruj użytkowników..."
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Finder/assets/dialogs/finder.js
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Finder/views/index.php
+msgid "Finder"
+msgstr "Menedżer plików"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Assets/assets/dialogs/asset.js
+msgid "Folder"
+msgstr "Folder"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Assets/assets/vue-components/assets-manager.js
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Finder/assets/vue-components/finder.js
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/assets/dialogs/bucket-picker.js
+msgid "Folder actions"
+msgstr "Akcje folderu"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Assets/assets/dialogs/asset-folder.js
+msgid "Folder created!"
+msgstr "Utworzono folder!"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Assets/assets/dialogs/asset-folder.js
+msgid "Folder icon"
+msgstr "Ikona folderu"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Assets/assets/dialogs/asset-folder.js
+msgid "Folder name"
+msgstr "Nazwa folderu"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Assets/assets/dialogs/asset-folder.js
+msgid "Folder name contains invalid characters"
+msgstr "Nazwa folderu zawiera niedozwolone znaki"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Assets/assets/dialogs/asset-folder.js
+msgid "Folder name is required"
+msgstr "Nazwa folderu jest wymagana"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Assets/assets/vue-components/assets-manager.js
+msgid "Folder removed!"
+msgstr "Usunięto folder!"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Assets/assets/dialogs/asset-folder.js
+msgid "Folder updated!"
+msgstr "Zaktualizowano folder!"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/assets/dialogs/form.js
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/views/users/user.php
+msgid "Form"
+msgstr "Formularz"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/App/assets/vue-components/fields/field-nav.js
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/assets/vue-components/fields/manager.js
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/views/info.php
+msgid "General"
+msgstr "Ogólne"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Assets/assets/vue-components/dashboard-widget.js
+msgid "Go to assets"
+msgstr "Przejdź do zasobów"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/assets/vue-components/dashboard-widget.js
+msgid "Go to content"
+msgstr "Przejdź do treści"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/views/models/model.php
+msgid "Goto form"
+msgstr "Przejdź do formularza"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/assets/vue-components/options-link-model.js
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/views/models/model.php
+msgid "Goto items"
+msgstr "Przejdź do wpisów"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/assets/vue-components/dashboard/spaces.js
+msgid "Go to spaces"
+msgstr "Przejdź do przestrzeni"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/assets/dialogs/graphql-viewer.js
+msgid "GraphQL Playground"
+msgstr "Eksplorator GraphQL"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/views/index.php
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/views/models/model.php
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/assets/vue-components/fields/manager.js
+msgid "Group"
+msgstr "Grupa"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/assets/vue-components/api/rest-api-playground.js
+msgid "Headers"
+msgstr "Nagłówki"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/App/assets/vue-components/fields/richtext/dialogs/image.js
+msgid "Height"
+msgstr "Wysokość"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/App/views/dashboard/index.php
+msgid "Hello, %s"
+msgstr "Witaj, %s"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/App/assets/vue-components/fields/richtext/field-richtext.js
+msgid "Highlight"
+msgstr "Wyróżnienie"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/views/locales/locale.php
+msgid "i18n"
+msgstr "i18n"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Updater/views/index.php
+msgid "I acknowledge the risks"
+msgstr "Rozumiem ryzyko"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Assets/assets/dialogs/asset-folder.js
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/views/models/model.php
+msgid "Icon"
+msgstr "Ikona"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Assets/assets/dialogs/asset-folder.js
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Assets/assets/dialogs/asset.js
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/views/collection/item.php
+msgid "ID copied!"
+msgstr "Skopiowano ID!"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/App/assets/vue-components/fields/richtext/dialogs/image.js
+msgid "Image"
+msgstr "Obraz"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/views/models/model.php
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/assets/vue-components/fields/manager.js
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/views/logs/index.php
+msgid "Info"
+msgstr "Informacje"
+
+#: config/bootstrap.php
+msgid "Interface language"
+msgstr "Język interfejsu"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/App/views/errors/500.php
+msgid "Internal Server Error"
+msgstr "Wewnętrzny błąd serwera"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/App/assets/vue-components/fields/richtext/dialogs/image.js
+msgid "Invalid or potentially dangerous image URL"
+msgstr "Nieprawidłowy lub potencjalnie niebezpieczny adres URL obrazu"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/App/assets/vue-components/fields/richtext/dialogs/link.js
+msgid "Invalid or potentially dangerous URL"
+msgstr "Nieprawidłowy lub potencjalnie niebezpieczny adres URL"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/App/assets/app.bundle.js
+msgid "Invalid state to consume buffer"
+msgstr "Nieprawidłowy stan bufora"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/App/assets/vue-components/fields/richtext/field-richtext.js
+msgid "Italic"
+msgstr "Kursywa"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Assets/assets/vue-components/assets-manager.js
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/assets/dialogs/select-content-item.js
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/views/collection/items.php
+msgid "Item"
+msgstr "Wpis"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Finder/assets/vue-components/finder.js
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/assets/dialogs/bucket-picker.js
+msgid "Item(s) deleted"
+msgstr "Usunięto element(y)"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/assets/vue-components/items-tree.js
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/views/collection/items.php
+msgid "Item actions"
+msgstr "Akcje wpisu"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/assets/dialogs/acl-expression.js
+msgid "Item ID"
+msgstr "ID wpisu"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/views/collection/items.php
+msgid "Item removed!"
+msgstr "Usunięto wpis!"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/views/users/roles/role.php
+msgid "Item rule"
+msgstr "Reguła wpisu"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Assets/assets/vue-components/assets-manager.js
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/assets/dialogs/select-content-item.js
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/assets/vue-components/content-model-permissions.js
+msgid "Items"
+msgstr "Wpisy"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/views/collection/items.php
+msgid "Items removed!"
+msgstr "Usunięto wpisy!"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/assets/dialogs/batch-edit.js
+msgid "Items updated!"
+msgstr "Zaktualizowano wpisy!"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/assets/vue-components/fields/renderer.js
+msgid "Item value"
+msgstr "Wartość pola"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/views/worker/index.php
+msgid "Jobs"
+msgstr "Zadania"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/assets/dialogs/json-viewer.js
+msgid "JSON copied!"
+msgstr "Skopiowano JSON!"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/views/collection/item.php
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/views/singleton/item.php
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/views/tree/item.php
+msgid "JSON Object"
+msgstr "Obiekt JSON"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/assets/dialogs/json-viewer.js
+msgid "JSON Viewer"
+msgstr "Podgląd JSON"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/views/users/user.php
+msgid "Keep current password"
+msgstr "Zachowaj obecne hasło"
+
+#: config/bootstrap.php
+msgid "Language"
+msgstr "Język"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Updater/views/index.php
+msgid "Latest development version"
+msgstr "Najnowsza wersja rozwojowa"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/assets/vue-components/dashboard-widget.js
+msgid "Latest updated content items"
+msgstr "Ostatnio aktualizowane treści"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Assets/assets/vue-components/dashboard-widget.js
+msgid "Latest uploaded assets"
+msgstr "Ostatnio przesłane zasoby"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/views/info.php
+msgid "License"
+msgstr "Licencja"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/views/info.php
+msgid "Licensed domain"
+msgstr "Licencjonowana domena"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/views/info.php
+msgid "License key"
+msgstr "Klucz licencji"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/views/users/user.php
+msgid "Light"
+msgstr "Jasny"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/views/users/user.php
+msgid "Light mode"
+msgstr "Tryb jasny"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/App/assets/vue-components/fields/richtext/dialogs/link.js
+msgid "Link"
+msgstr "Odnośnik"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Assets/assets/vue-components/field-asset.js
+msgid "Link asset"
+msgstr "Powiąż zasób"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/assets/vue-components/bucket-file.js
+msgid "Link file"
+msgstr "Powiąż plik"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/assets/dialogs/select-content-item.js
+msgid "Link selected"
+msgstr "Powiąż wybrane"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/views/info.php
+msgid "Loaded Addons"
+msgstr "Załadowane dodatki"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/views/info.php
+msgid "Load environment variables"
+msgstr "Wczytaj zmienne środowiskowe"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/App/assets/app.bundle.js
+#: C:/Users/Desktop/distro/bowtieCMS//modules/App/assets/components/app-loader/app-loader.js
+msgid "Loading"
+msgstr "Ładowanie"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/assets/vue-components/revisions/dialog.js
+msgid "Loading diff library failed!"
+msgstr "Nie udało się załadować biblioteki porównywania!"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/assets/vue-components/fields/renderer.js
+msgid "Locale"
+msgstr "Język"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/views/locales/locale.php
+msgid "Locale created!"
+msgstr "Dodano język!"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/assets/dialogs/batch-edit.js
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/views/locales/index.php
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/views/locales/locale.php
+msgid "Locales"
+msgstr "Języki"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/views/locales/locale.php
+msgid "Locale updated!"
+msgstr "Zaktualizowano język!"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/assets/vue-components/fields/renderer.js
+msgid "Localized"
+msgstr "Tłumaczone"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/assets/vue-components/fields/manager.js
+msgid "Localize field"
+msgstr "Tłumacz pole"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/App/views/auth/dialog.php
+#: C:/Users/Desktop/distro/bowtieCMS//modules/App/views/auth/login.php
+msgid "Log in"
+msgstr "Zaloguj się"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/App/views/auth/dialog.php
+#: C:/Users/Desktop/distro/bowtieCMS//modules/App/views/auth/login.php
+msgid "Login failed."
+msgstr "Logowanie nie powiodło się."
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/App/views/auth/login.php
+msgid "Login Options"
+msgstr "Opcje logowania"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/App/views/auth/dialog.php
+#: C:/Users/Desktop/distro/bowtieCMS//modules/App/views/auth/login.php
+msgid "Login session expired."
+msgstr "Sesja logowania wygasła."
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/App/views/auth/login.php
+msgid "Log in to your account"
+msgstr "Zaloguj się na swoje konto"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/App/views/auth/login.php
+msgid "Login via Magic Link"
+msgstr "Zaloguj się przez Magic Link"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/App/layouts/app.php
+msgid "Logout"
+msgstr "Wyloguj się"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/views/logs/index.php
+msgid "Logs"
+msgstr "Logi"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/views/info.php
+msgid "Mailer"
+msgstr "Poczta"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/views/collection/item.php
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/views/singleton/item.php
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/views/tree/item.php
+msgid "Manage"
+msgstr "Zarządzaj"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/assets/vue-components/content-model-permissions.js
+msgid "Manage models"
+msgstr "Zarządzaj modelami"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/views/users/index.php
+msgid "Manage roles"
+msgstr "Zarządzaj rolami"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/views/users/roles/index.php
+msgid "Manage users"
+msgstr "Zarządzaj użytkownikami"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/assets/dialogs/batch-edit.js
+msgid "Matching filter"
+msgstr "Pasujący filtr"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/views/info.php
+msgid "Max. execution time"
+msgstr "Maks. czas wykonania"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/views/info.php
+msgid "Memory limit"
+msgstr "Limit pamięci"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/views/logs/index.php
+msgid "Message"
+msgstr "Wiadomość"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/App/assets/vue-components/fields/field-nav.js
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/views/models/model.php
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/assets/vue-components/fields/manager.js
+msgid "Meta"
+msgstr "Metadane"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Assets/assets/vue-components/assets-manager.js
+msgid "Mime"
+msgstr "Typ MIME"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/views/worker/index.php
+msgid "Mode"
+msgstr "Tryb"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/assets/vue-components/content-model-permissions.js
+msgid "Model"
+msgstr "Model"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/views/models/model.php
+msgid "Model accent color"
+msgstr "Kolor akcentu modelu"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/views/singleton/item.php
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/views/tree/items.php
+msgid "Model actions"
+msgstr "Akcje modelu"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/views/models/model.php
+msgid "Model can have multiple items"
+msgstr "Model może zawierać wiele wpisów"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/views/models/model.php
+msgid "Model created!"
+msgstr "Utworzono model!"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/views/index.php
+msgid "Model duplicated!"
+msgstr "Zduplikowano model!"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/views/models/model.php
+msgid "Model has one single item"
+msgstr "Model zawiera jeden wpis (singleton)"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/views/models/model.php
+msgid "Model icon"
+msgstr "Ikona modelu"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/views/index.php
+msgid "Model removed!"
+msgstr "Usunięto model!"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/views/index.php
+msgid "Models"
+msgstr "Modele"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/views/models/model.php
+msgid "Model updated!"
+msgstr "Zaktualizowano model!"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/assets/dialogs/select-content-item.js
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/views/collection/items.php
+msgid "Modified"
+msgstr "Zmodyfikowano"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Assets/assets/dialogs/asset.js
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/views/collection/item.php
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/views/singleton/item.php
+msgid "Modified at"
+msgstr "Data modyfikacji"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/assets/dialogs/acl-expression.js
+msgid "Modified by (user ID)"
+msgstr "Zmodyfikowane przez (ID użytkownika)"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/assets/dialogs/acl-expression.js
+msgid "Modified timestamp"
+msgstr "Znacznik czasu modyfikacji"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/App/views/auth/login.php
+msgid "More Options"
+msgstr "Więcej opcji"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/assets/vue-components/fields/manager.js
+msgid "Move down"
+msgstr "Przesuń w dół"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/assets/vue-components/items-tree.js
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/assets/vue-components/fields/renderer.js
+msgid "Move first"
+msgstr "Przesuń na początek"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/assets/vue-components/items-tree.js
+msgid "Move item"
+msgstr "Przenieś element"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/assets/vue-components/items-tree.js
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/assets/vue-components/fields/renderer.js
+msgid "Move last"
+msgstr "Przesuń na koniec"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/assets/vue-components/fields/manager.js
+msgid "Move up"
+msgstr "Przesuń w górę"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/views/collection/items.php
+msgid "My views"
+msgstr "Moje widoki"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/assets/dialogs/view-settings.js
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/views/models/model.php
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Finder/assets/vue-components/finder.js
+msgid "Name"
+msgstr "Nazwa"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/App/assets/vue-components/fields/field-nav.js
+msgid "Navlink"
+msgstr "Link nawigacji"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/views/collection/item.php
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/views/tree/item.php
+msgid "New Item"
+msgstr "Nowy wpis"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/views/index.php
+msgid "New model name"
+msgstr "Nazwa nowego modelu"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/App/views/auth/set-password.php
+msgid "New Password"
+msgstr "Nowe hasło"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Assets/assets/vue-components/assets-manager.js
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/assets/dialogs/select-content-item.js
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/views/collection/items.php
+msgid "Next"
+msgstr "Następna"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/views/worker/index.php
+msgid "No active workers"
+msgstr "Brak aktywnych workerów"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/views/api/key.php
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/views/users/user.php
+msgid "No api key created yet"
+msgstr "Nie utworzono jeszcze klucza API"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/views/api/index.php
+msgid "No API keys"
+msgstr "Brak kluczy API"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Assets/assets/vue-components/assets-manager.js
+msgid "No assets"
+msgstr "Brak zasobów"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Assets/assets/vue-components/field-asset.js
+msgid "No asset selected"
+msgstr "Nie wybrano zasobu"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/assets/vue-components/revisions/dialog.js
+msgid "No changes"
+msgstr "Brak zmian"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/App/assets/vue-components/fields/field-table.js
+msgid "No columns defined"
+msgstr "Nie zdefiniowano kolumn"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/assets/vue-components/field-content-item-link.js
+msgid "No content item linked"
+msgstr "Nie powiązano wpisu"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/assets/vue-components/content-recent-items.js
+msgid "No content items"
+msgstr "Brak wpisów treści"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/views/models/model.php
+msgid "No content preview urls defined"
+msgstr "Nie zdefiniowano adresów podglądu"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/assets/vue-components/api/rest-api-playground.js
+msgid "No endpoints found"
+msgstr "Nie znaleziono punktów końcowych"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/assets/vue-components/fields/manager.js
+msgid "No fields"
+msgstr "Brak pól"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/views/collection/item.php
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/views/singleton/item.php
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/views/tree/item.php
+msgid "No fields defined"
+msgstr "Nie zdefiniowano pól"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/assets/vue-components/bucket-file.js
+msgid "No file linked"
+msgstr "Nie powiązano pliku"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/assets/vue-components/icon-picker.js
+msgid "No icons found"
+msgstr "Nie znaleziono ikon"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/App/assets/vue-components/fields/field-nav.js
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/assets/dialogs/select-content-item.js
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/views/collection/items.php
+msgid "No items"
+msgstr "Brak wpisów"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/views/worker/index.php
+msgid "No jobs"
+msgstr "Brak zadań"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/views/locales/index.php
+msgid "No locales"
+msgstr "Brak języków"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/views/collection/item.php
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/views/singleton/item.php
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/views/tree/item.php
+msgid "No locales."
+msgstr "Brak języków."
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/views/logs/index.php
+msgid "No log items"
+msgstr "Brak wpisów w logach"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/views/index.php
+msgid "No models"
+msgstr "Brak modeli"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/assets/vue-components/options-link-model.js
+msgid "No models available"
+msgstr "Brak dostępnych modeli"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/assets/vue-components/field-content-item-link.js
+msgid "No model selected"
+msgstr "Nie wybrano modelu"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/views/index.php
+msgid "No models found"
+msgstr "Nie znaleziono modeli"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Assets/assets/dialogs/asset-folder.js
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Assets/assets/dialogs/asset.js
+msgid "none"
+msgstr "brak"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/assets/dialogs/json-viewer.js
+msgid "No results found"
+msgstr "Brak wyników"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/assets/vue-components/revisions/widget.js
+msgid "No revisions yet"
+msgstr "Brak historii wersji"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/views/users/roles/index.php
+msgid "No roles"
+msgstr "Brak ról"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/views/api/key.php
+msgid "No role set"
+msgstr "Nie przypisano roli"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/assets/vue-components/dashboard/spaces.js
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/views/spaces/index.php
+msgid "No spaces"
+msgstr "Brak przestrzeni"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/App/assets/dialog/app-search.js
+msgid "Nothing found"
+msgstr "Nic nie znaleziono"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/views/logs/index.php
+msgid "Notice"
+msgstr "Informacja"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Updater/views/index.php
+msgid "Notices"
+msgstr "Powiadomienia"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/views/users/index.php
+msgid "No users found"
+msgstr "Nie znaleziono użytkowników"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/views/info.php
+msgid "No vars found"
+msgstr "Nie znaleziono zmiennych"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/assets/dialogs/acl-expression.js
+msgid "Only drafts"
+msgstr "Tylko szkice"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/assets/dialogs/acl-expression.js
+msgid "Only own items"
+msgstr "Tylko własne wpisy"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/views/info.php
+msgid "Opcache"
+msgstr "OPcache"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/views/info.php
+msgid "Opcache cleared!"
+msgstr "Wyczyszczono OPcache!"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/views/users/roles/role.php
+msgid "Open all"
+msgstr "Rozwiń wszystko"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/assets/dialogs/api-viewer.js
+msgid "OpenAPI powered explorer with live requests"
+msgstr "Eksplorator OpenAPI z żądaniami na żywo"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/assets/vue-components/api/rest-api-playground.js
+msgid "OpenAPI spec unavailable"
+msgstr "Specyfikacja OpenAPI niedostępna"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/views/spaces/index.php
+msgid "Open Finder"
+msgstr "Otwórz menedżer plików"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Assets/assets/vue-components/assets-manager.js
+msgid "Open folder:"
+msgstr "Otwórz folder:"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/assets/dialogs/api-viewer.js
+msgid "Open page"
+msgstr "Otwórz stronę"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/views/collection/item.php
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/views/singleton/item.php
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/views/tree/item.php
+msgid "Open preview"
+msgstr "Otwórz podgląd"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/views/spaces/create.php
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/views/spaces/index.php
+msgid "Open space"
+msgstr "Otwórz przestrzeń"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/assets/dialogs/acl-expression.js
+msgid "Optional message shown when the rule denies access"
+msgstr "Opcjonalny komunikat wyświetlany przy odmowie dostępu"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/assets/vue-components/fields/manager.js
+msgid "Options"
+msgstr "Opcje"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/views/models/model.php
+msgid "Organize content items as tree"
+msgstr "Organizuj wpisy w strukturze drzewa"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/views/models/model.php
+msgid "Other"
+msgstr "Inne"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/views/index.php
+msgid "Overview"
+msgstr "Przegląd"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/assets/dialogs/acl-expression.js
+msgid "Own items or drafts"
+msgstr "Własne wpisy lub szkice"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/assets/vue-components/api/rest-api-playground.js
+msgid "Parameters"
+msgstr "Parametry"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Assets/assets/dialogs/asset-folder.js
+msgid "Parent folder"
+msgstr "Folder nadrzędny"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/App/views/auth/dialog.php
+#: C:/Users/Desktop/distro/bowtieCMS//modules/App/views/auth/login.php
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/assets/vue-components/api/rest-api-playground.js
+msgid "Password"
+msgstr "Hasło"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/App/views/auth/reset-password.php
+#: C:/Users/Desktop/distro/bowtieCMS//modules/App/views/auth/set-password.php
+msgid "Password reset"
+msgstr "Reset hasła"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/App/views/auth/set-password.php
+msgid "Password updated!"
+msgstr "Zaktualizowano hasło!"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/assets/vue-components/api/rest-api-playground.js
+msgid "Path params"
+msgstr "Parametry ścieżki"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/views/worker/index.php
+msgid "Pending"
+msgstr "Oczekujące"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/views/users/roles/role.php
+msgid "Permissions"
+msgstr "Uprawnienia"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/views/info.php
+msgid "PHP SAPI"
+msgstr "PHP SAPI"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/views/api/index.php
+msgid "Playground"
+msgstr "Tester API"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Updater/views/index.php
+msgid "Please confirm that you have read and understood the risks of updating your system."
+msgstr "Potwierdź, że zapoznałeś się z ryzykiem aktualizacji systemu."
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/views/users/user.php
+msgid "Please enter your password to verify this action"
+msgstr "Podaj hasło, aby potwierdzić tę operację"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/views/models/model.php
+msgid "Preview"
+msgstr "Podgląd"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Assets/assets/vue-components/assets-manager.js
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/assets/dialogs/select-content-item.js
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/views/collection/items.php
+msgid "Previous"
+msgstr "Poprzednia"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/assets/dialogs/view-settings.js
+msgid "Private"
+msgstr "Prywatny"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/views/api/key.php
+msgid "Public API"
+msgstr "Publiczne API"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/views/api/index.php
+msgid "Public API access permissions for unauthenticated requests."
+msgstr "Uprawnienia publicznego API dla nieuwierzytelnionych żądań."
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/assets/vue-components/content-model-permissions.js
+msgid "Publish"
+msgstr "Publikuj"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/assets/vue-components/content-recent-items.js
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/views/collection/item.php
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/views/collection/items.php
+msgid "Published"
+msgstr "Opublikowano"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/assets/dialogs/acl-expression.js
+msgid "Publish state (0=draft, 1=published)"
+msgstr "Stan publikacji (0=szkic, 1=opublikowano)"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/assets/vue-components/api/rest-api-playground.js
+msgid "Query params"
+msgstr "Parametry zapytania"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/assets/vue-components/content-model-permissions.js
+msgid "Read"
+msgstr "Odczyt"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Finder/assets/dialogs/file-editor.js
+msgid "Readonly"
+msgstr "Tylko do odczytu"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/views/info.php
+msgid "Realpath Cache"
+msgstr "Realpath Cache"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/assets/dialogs/acl-expression.js
+msgid "Reference"
+msgstr "Referencja"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/views/worker/index.php
+msgid "Reload"
+msgstr "Odśwież"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/views/collection/items.php
+msgid "Reload content"
+msgstr "Odśwież treści"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/App/assets/components/app-tags/app-tags.js
+msgid "Remove"
+msgstr "Usuń"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/App/assets/vue-components/fields/field-table.js
+msgid "Remove selected"
+msgstr "Usuń wybrane"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/views/collection/items.php
+msgid "Removing view failed!"
+msgstr "Usuwanie widoku nie powiodło się!"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Finder/assets/vue-components/finder.js
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/assets/dialogs/bucket-picker.js
+msgid "Rename"
+msgstr "Zmień nazwę"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/assets/vue-components/content-model-permissions.js
+msgid "Reorder tree"
+msgstr "Zmień kolejność drzewa"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Assets/assets/vue-components/field-asset.js
+msgid "Replace asset"
+msgstr "Zamień zasób"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/assets/vue-components/api/rest-api-playground.js
+msgid "Request body"
+msgstr "Treść żądania"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/App/views/errors/404.php
+msgid "Requested resource is not available"
+msgstr "Żądany zasób nie jest dostępny"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/assets/vue-components/api/rest-api-playground.js
+msgid "Request URL copied!"
+msgstr "Skopiowano adres żądania!"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/assets/vue-components/api/rest-api-playground.js
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/assets/vue-components/fields/manager.js
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/assets/vue-components/fields/renderer.js
+msgid "Required"
+msgstr "Wymagane"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/views/worker/index.php
+msgid "Reserved"
+msgstr "Zarezerwowane"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Assets/assets/vue-components/assets-manager.js
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/assets/dialogs/select-content-item.js
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/views/collection/items.php
+msgid "Reset"
+msgstr "Resetuj"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/App/views/auth/login.php
+msgid "Reset Password"
+msgstr "Zresetuj hasło"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/App/Helper/Admin.php
+msgid "Resource \"%s\" unlocked by %s"
+msgstr "Zasób „%s” został odblokowany przez %s"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/assets/vue-components/api/rest-api-playground.js
+msgid "Response"
+msgstr "Odpowiedź"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/assets/vue-components/api/rest-api-playground.js
+msgid "Response copied!"
+msgstr "Skopiowano odpowiedź!"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/assets/dialogs/api-viewer.js
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/views/api/rest-api-viewer.php
+msgid "REST API Playground"
+msgstr "Eksplorator REST API"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/assets/vue-components/revisions/dialog.js
+msgid "Restore all fields"
+msgstr "Przywróć wszystkie pola"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/views/collection/item.php
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/views/singleton/item.php
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/views/tree/item.php
+msgid "Revisions"
+msgstr "Wersje"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/views/api/key.php
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/views/users/user.php
+msgid "Role"
+msgstr "Rola"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/views/users/roles/role.php
+msgid "Role created!"
+msgstr "Utworzono rolę!"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/views/users/roles/index.php
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/views/users/roles/role.php
+msgid "Roles"
+msgstr "Role"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/views/users/roles/role.php
+msgid "Role updated!"
+msgstr "Zaktualizowano rolę!"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/App/assets/vue-components/fields/field-nav.js
+#: C:/Users/Desktop/distro/bowtieCMS//modules/App/assets/vue-components/fields/richtext/dialogs/color.js
+#: C:/Users/Desktop/distro/bowtieCMS//modules/App/assets/vue-components/fields/richtext/dialogs/image.js
+msgid "Save"
+msgstr "Zapisz"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Assets/assets/dialogs/asset-folder.js
+msgid "Saving..."
+msgstr "Zapisywanie..."
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Assets/assets/vue-components/assets-manager.js
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/assets/dialogs/select-content-item.js
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/views/collection/items.php
+msgid "Search"
+msgstr "Szukaj"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/App/layouts/app.php
+msgid "Search (Ctrl + Space)"
+msgstr "Szukaj (Ctrl + Spacja)"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/App/assets/dialog/app-search.js
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/assets/dialogs/json-viewer.js
+msgid "Search..."
+msgstr "Szukaj..."
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/assets/vue-components/api/rest-api-playground.js
+msgid "Search endpoints..."
+msgstr "Szukaj punktów końcowych..."
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Assets/assets/vue-components/assets-manager.js
+msgid "Search for assets or folders"
+msgstr "Szukaj zasobów lub folderów"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/views/users/user.php
+msgid "Secret copied!"
+msgstr "Skopiowano sekret!"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Assets/assets/vue-components/assets-manager.js
+msgid "Select"
+msgstr "Wybierz"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Updater/views/index.php
+msgid "Select..."
+msgstr "Wybierz..."
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/assets/vue-components/api/rest-api-playground.js
+msgid "Select an endpoint"
+msgstr "Wybierz punkt końcowy"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Assets/assets/dialogs/asset-picker.js
+msgid "Select asset"
+msgstr "Wybierz zasób"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/assets/vue-components/revisions/dialog.js
+msgid "Select a version"
+msgstr "Wybierz wersję"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/App/assets/vue-components/fields/field-color.js
+msgid "Select color"
+msgstr "Wybierz kolor"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/assets/vue-components/options-link-model.js
+msgid "Select content model..."
+msgstr "Wybierz model treści..."
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/assets/dialogs/batch-edit.js
+msgid "Select fields to update"
+msgstr "Wybierz pola do aktualizacji"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/assets/vue-components/fields/manager.js
+msgid "Select field type"
+msgstr "Wybierz typ pola"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/assets/dialogs/bucket-picker.js
+msgid "Select file"
+msgstr "Wybierz plik"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/assets/vue-components/icon-picker.js
+msgid "Select icon"
+msgstr "Wybierz ikonę"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/assets/dialogs/select-content-item.js
+msgid "Select model item"
+msgstr "Wybierz wpis modelu"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Updater/views/index.php
+msgid "Select version..."
+msgstr "Wybierz wersję..."
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/assets/vue-components/api/rest-api-playground.js
+msgid "Sending..."
+msgstr "Wysyłanie..."
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/App/views/auth/magiclink.php
+#: C:/Users/Desktop/distro/bowtieCMS//modules/App/views/auth/reset-password.php
+msgid "Send link"
+msgstr "Wyślij link"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/assets/vue-components/api/rest-api-playground.js
+msgid "Send request"
+msgstr "Wyślij żądanie"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/assets/vue-components/api/rest-api-playground.js
+msgid "Server"
+msgstr "Serwer"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/App/views/auth/dialog.php
+msgid "Session expired"
+msgstr "Sesja wygasła"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Assets/assets/dialogs/asset.js
+msgid "Set focal point"
+msgstr "Ustaw punkt skupienia"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/views/collection/items.php
+msgid "Set state"
+msgstr "Ustaw stan"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/App/layouts/app.php
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Finder/views/index.php
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/views/api/index.php
+msgid "Settings"
+msgstr "Ustawienia"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/assets/dialogs/view-settings.js
+msgid "Shared"
+msgstr "Udostępniony"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/views/collection/items.php
+msgid "Shared views"
+msgstr "Widoki współdzielone"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Assets/assets/vue-components/assets-manager.js
+msgid "Show"
+msgstr "Pokaż"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/views/collection/items.php
+msgid "Show Fields"
+msgstr "Pokaż pola"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/assets/vue-components/revisions/widget.js
+msgid "Show more revisions"
+msgstr "Pokaż więcej wersji"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/assets/vue-components/fields/manager.js
+msgid "Show or hide field based on a condition"
+msgstr "Pokaż lub ukryj pole na podstawie warunku"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/views/index.php
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/views/models/model.php
+msgid "Singleton"
+msgstr "Singleton"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/views/index.php
+msgid "Singletons"
+msgstr "Singletony"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Assets/assets/vue-components/assets-manager.js
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Finder/assets/vue-components/finder.js
+msgid "Size"
+msgstr "Rozmiar"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/App/assets/vue-components/fields/richtext/dialogs/image.js
+msgid "Source"
+msgstr "Źródło"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/views/spaces/create.php
+msgid "Space created"
+msgstr "Utworzono przestrzeń"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/views/spaces/index.php
+msgid "Space removed!"
+msgstr "Usunięto przestrzeń!"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/views/spaces/create.php
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/views/spaces/index.php
+msgid "Spaces"
+msgstr "Przestrzenie"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/assets/vue-components/api/rest-api-playground.js
+msgid "Spec loading failed"
+msgstr "Nie udało się wczytać specyfikacji"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/views/worker/index.php
+msgid "Start"
+msgstr "Start"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/App/assets/vue-components/fields/richtext/field-richtext.js
+msgid "Start writing..."
+msgstr "Zacznij pisać..."
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/assets/dialogs/select-content-item.js
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/views/collection/item.php
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/views/collection/items.php
+msgid "State"
+msgstr "Stan"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/views/collection/items.php
+msgid "State updated!"
+msgstr "Zaktualizowano stan!"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/views/worker/index.php
+msgid "Stop Worker"
+msgstr "Zatrzymaj workera"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/views/worker/index.php
+msgid "Stop worker failed"
+msgstr "Nie udało się zatrzymać workera"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/views/models/model.php
+msgid "Store every content update as version"
+msgstr "Zapisuj każdą zmianę treści jako nową wersję"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/App/assets/vue-components/fields/richtext/field-richtext.js
+msgid "Subscript"
+msgstr "Indeks dolny"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/views/locales/locale.php
+msgid "Suggestion for name"
+msgstr "Sugerowana nazwa"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/App/assets/vue-components/fields/richtext/field-richtext.js
+msgid "Superscript"
+msgstr "Indeks górny"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/views/info.php
+msgid "Supported image types"
+msgstr "Obsługiwane formaty obrazów"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/assets/dialogs/content-preview.js
+msgid "Switch locale"
+msgstr "Zmień język"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/assets/dialogs/switch-model-view.js
+msgid "Switch model"
+msgstr "Zmień model"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/App/layouts/app.php
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/views/info.php
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/views/worker/index.php
+msgid "System"
+msgstr "System"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/views/info.php
+msgid "System temporary directory"
+msgstr "Katalog tymczasowy systemu"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Updater/views/index.php
+msgid "System Update"
+msgstr "Aktualizacja systemu"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/App/assets/vue-components/fields/field-nav.js
+#: C:/Users/Desktop/distro/bowtieCMS//modules/App/assets/vue-components/fields/richtext/dialogs/link.js
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Updater/views/index.php
+msgid "Target"
+msgstr "Cel"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/views/tower.php
+msgid "Terminal"
+msgstr "Terminal"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/views/spaces/create.php
+msgid "Test connection"
+msgstr "Testuj połączenie"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/views/info.php
+msgid "Test mailer"
+msgstr "Testuj pocztę"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/views/info.php
+msgid "Test mail sent!"
+msgstr "Wysłano wiadomość testową!"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/assets/vue-components/api/rest-api-playground.js
+msgid "This auth scheme is not yet interactive in the custom playground."
+msgstr "Ten schemat autoryzacji nie jest jeszcze interaktywny w tym testerze."
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/App/views/lockedResouce.php
+msgid "This resource is currently being worked on by another editor"
+msgstr "Ten zasób jest obecnie edytowany przez innego użytkownika"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/assets/dialogs/view-settings.js
+msgid "This view is visible only to you"
+msgstr "Ten widok jest widoczny tylko dla Ciebie"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/assets/dialogs/view-settings.js
+msgid "This view is visible to everyone"
+msgstr "Ten widok jest widoczny dla wszystkich"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/App/assets/vue-components/fields/field-nav.js
+#: C:/Users/Desktop/distro/bowtieCMS//modules/App/assets/vue-components/fields/richtext/dialogs/link.js
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Assets/assets/vue-components/assets-manager.js
+msgid "Title"
+msgstr "Tytuł"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/App/assets/vue-components/fields/field-nav.js
+msgid "Title..."
+msgstr "Tytuł..."
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Assets/assets/vue-components/assets-manager.js
+msgid "Toggle asset options"
+msgstr "Przełącz opcje zasobu"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/assets/vue-components/items-tree.js
+msgid "Toggle children"
+msgstr "Rozwiń/zwiń podrzędne"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/views/users/user.php
+msgid "Token copied!"
+msgstr "Skopiowano token!"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/assets/vue-components/api/rest-api-playground.js
+msgid "Token value"
+msgstr "Wartość tokenu"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/views/tower.php
+msgid "Tower web console is not available on your server"
+msgstr "Konsola webowa Tower nie jest dostępna na serwerze"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/views/collection/item.php
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/views/singleton/item.php
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/views/tree/item.php
+msgid "Translation"
+msgstr "Tłumaczenie"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/views/index.php
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/views/models/model.php
+msgid "Tree"
+msgstr "Drzewo"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/views/index.php
+msgid "Trees"
+msgstr "Drzewa"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/assets/vue-components/api/rest-api-playground.js
+msgid "Try a different search term."
+msgstr "Spróbuj innego zapytania."
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/views/users/user.php
+msgid "Two-factor authentication (2FA)"
+msgstr "Uwierzytelnianie dwuskładnikowe (2FA)"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/views/models/model.php
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/assets/vue-components/fields/manager.js
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/views/logs/index.php
+msgid "Type"
+msgstr "Typ"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/App/assets/components/app-tags/app-tags.js
+msgid "Type and press Enter to add tags"
+msgstr "Wpisz i naciśnij Enter, aby dodać tagi"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/App/views/errors/401.php
+msgid "Unauthorized request"
+msgstr "Nieautoryzowane żądanie"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/App/assets/vue-components/fields/richtext/field-richtext.js
+msgid "Underline"
+msgstr "Podkreślenie"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/assets/vue-components/field-content-item-link.js
+msgid "Unknown model"
+msgstr "Nieznany model"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/App/assets/app.bundle.js
+msgid "Unknown state"
+msgstr "Nieznany stan"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/App/views/lockedResouce.php
+msgid "Unlock resource"
+msgstr "Odblokuj zasób"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/assets/vue-components/content-recent-items.js
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/views/collection/item.php
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/views/collection/items.php
+msgid "Unpublished"
+msgstr "Nieopublikowany"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Assets/assets/dialogs/asset.js
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/assets/dialogs/batch-edit.js
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/assets/vue-components/content-model-permissions.js
+msgid "Update"
+msgstr "Aktualizuj"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/assets/dialogs/content-preview.js
+msgid "Update & Close"
+msgstr "Aktualizuj i zamknij"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Finder/assets/vue-components/finder.js
+msgid "Updated"
+msgstr "Zaktualizowano"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/views/collection/items.php
+msgid "Updated by me"
+msgstr "Zaktualizowane przeze mnie"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/views/collection/item.php
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/views/tree/item.php
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/assets/vue-components/fields/renderer.js
+msgid "Update item"
+msgstr "Zaktualizuj wpis"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/views/api/key.php
+msgid "Update key"
+msgstr "Zaktualizuj klucz"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/views/locales/locale.php
+msgid "Update locale"
+msgstr "Zaktualizuj język"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/views/models/model.php
+msgid "Update model"
+msgstr "Zaktualizuj model"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/App/views/auth/set-password.php
+msgid "Update password"
+msgstr "Zaktualizuj hasło"
+
+#: config/bootstrap.php
+msgid "Updater"
+msgstr "Aktualizator"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/views/users/roles/role.php
+msgid "Update role"
+msgstr "Zaktualizuj rolę"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/views/collection/items.php
+msgid "Update state"
+msgstr "Zaktualizuj stan"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/views/collection/items.php
+msgid "Update view"
+msgstr "Zaktualizuj widok"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Assets/assets/dialogs/asset-folder.js
+msgid "Updating folder failed!"
+msgstr "Aktualizacja folderu nie powiodła się!"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Assets/assets/vue-components/assets-manager.js
+msgid "Upload asset"
+msgstr "Prześlij zasób"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Finder/assets/vue-components/finder.js
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/assets/dialogs/bucket-picker.js
+msgid "Upload failed!"
+msgstr "Przesyłanie nie powiodło się!"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Assets/assets/vue-components/assets-manager.js
+msgid "Upload failed for:"
+msgstr "Błąd przesyłania pliku:"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Finder/assets/vue-components/finder.js
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/assets/dialogs/bucket-picker.js
+msgid "Upload file"
+msgstr "Prześlij plik"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/views/info.php
+msgid "Upload file size limit"
+msgstr "Limit rozmiaru pliku"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/App/assets/vue-components/fields/field-nav.js
+#: C:/Users/Desktop/distro/bowtieCMS//modules/App/assets/vue-components/fields/richtext/dialogs/link.js
+msgid "Url"
+msgstr "URL"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/views/users/index.php
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/views/users/user.php
+msgid "User"
+msgstr "Użytkownik"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/views/users/user.php
+msgid "User created!"
+msgstr "Utworzono użytkownika!"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/assets/dialogs/acl-expression.js
+msgid "User email"
+msgstr "E-mail użytkownika"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/assets/dialogs/acl-expression.js
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/assets/vue-components/api/rest-api-playground.js
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/views/spaces/create.php
+msgid "Username"
+msgstr "Nazwa użytkownika"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/App/views/auth/dialog.php
+#: C:/Users/Desktop/distro/bowtieCMS//modules/App/views/auth/login.php
+msgid "Username or Email"
+msgstr "Nazwa użytkownika lub e-mail"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/assets/dialogs/acl-expression.js
+msgid "User role"
+msgstr "Rola użytkownika"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/App/layouts/app.php
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/views/users/index.php
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/views/users/roles/index.php
+msgid "Users"
+msgstr "Użytkownicy"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/views/users/user.php
+msgid "User updated!"
+msgstr "Zaktualizowano użytkownika!"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/views/users/user.php
+msgid "Use system preference"
+msgstr "Użyj ustawień systemu"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/assets/dialogs/acl-expression.js
+msgid "Variables"
+msgstr "Zmienne"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/App/views/auth/dialog.php
+#: C:/Users/Desktop/distro/bowtieCMS//modules/App/views/auth/login.php
+#: C:/Users/Desktop/distro/bowtieCMS//modules/App/views/auth/magiclink.twofa.php
+msgid "Verification failed."
+msgstr "Weryfikacja nie powiodła się."
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/App/views/auth/dialog.php
+#: C:/Users/Desktop/distro/bowtieCMS//modules/App/views/auth/login.php
+#: C:/Users/Desktop/distro/bowtieCMS//modules/App/views/auth/magiclink.twofa.php
+msgid "Verify code"
+msgstr "Zweryfikuj kod"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/views/info.php
+msgid "Version"
+msgstr "Wersja"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/assets/vue-components/revisions/dialog.js
+msgid "Versions"
+msgstr "Wersje"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/views/collection/items.php
+msgid "View"
+msgstr "Widok"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/views/collection/items.php
+msgid "View actions"
+msgstr "Akcje widoku"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/assets/dialogs/view-settings.js
+msgid "View created!"
+msgstr "Utworzono widok!"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/views/collection/items.php
+msgid "View removed!"
+msgstr "Usunięto widok!"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/assets/dialogs/view-settings.js
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/views/collection/items.php
+msgid "View updated!"
+msgstr "Zaktualizowano widok!"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/assets/dialogs/view-settings.js
+msgid "Visibility"
+msgstr "Widoczność"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/views/logs/index.php
+msgid "Warning"
+msgstr "Ostrzeżenie"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/App/assets/vue-components/fields/richtext/dialogs/image.js
+msgid "Width"
+msgstr "Szerokość"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/views/worker/index.php
+msgid "Worker"
+msgstr "Worker"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/System/views/worker/index.php
+msgid "Worker stopped"
+msgstr "Zatrzymano workera"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Content/assets/vue-components/items-tree.js
+msgid "You are not allowed to move content items"
+msgstr "Nie masz uprawnień do przenoszenia wpisów"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/App/assets/vue-components/dirty-check.js
+msgid "You have unsaved data! Are you sure you want to leave?"
+msgstr "Masz niezapisane zmiany! Czy na pewno chcesz opuścić stronę?"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/App/views/auth/magiclink.php
+#: C:/Users/Desktop/distro/bowtieCMS//modules/App/views/auth/reset-password.php
+msgid "Your Email"
+msgstr "Twój adres e-mail"
+
+#: C:/Users/Desktop/distro/bowtieCMS//modules/Updater/views/index.php
+msgid "Your system is up to date"
+msgstr "System jest aktualny"

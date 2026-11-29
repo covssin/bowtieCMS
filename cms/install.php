@@ -33,6 +33,22 @@ function sanitizeSvg(string $svgContent): string
     return $clean;
 }
 
+function isDirWritable(string $dir): bool
+{
+    if (!is_dir($dir)) {
+        return false;
+    }
+    if (is_writable($dir)) {
+        return true;
+    }
+    $probe = $dir . '/.write_probe_' . bin2hex(random_bytes(4));
+    if (@file_put_contents($probe, '1') !== false) {
+        @unlink($probe);
+        return true;
+    }
+    return false;
+}
+
 function ensureStorageDir(string $relativePath): bool
 {
     $dir = __DIR__ . '/storage' . $relativePath;
@@ -42,7 +58,7 @@ function ensureStorageDir(string $relativePath): bool
     if ($relativePath === '/data' && !is_file($dir . '/.htaccess')) {
         @file_put_contents($dir . '/.htaccess', "deny from all\n");
     }
-    return is_writable($dir);
+    return isDirWritable($dir);
 }
 
 $envChecks = [
@@ -52,7 +68,7 @@ $envChecks = [
     'Rozszerzenie fileinfo' => extension_loaded('fileinfo'),
     'Rozszerzenie gd' => extension_loaded('gd'),
     'Rozszerzenie openssl' => extension_loaded('openssl'),
-    'Zapisywalny katalog cms/config/' => is_dir(__DIR__ . '/config') && is_writable(__DIR__ . '/config'),
+    'Zapisywalny katalog cms/config/' => isDirWritable(__DIR__ . '/config'),
     'Zapisywalny katalog cms/storage/data/' => ensureStorageDir('/data'),
     'Zapisywalny katalog cms/storage/cache/' => ensureStorageDir('/cache'),
     'Zapisywalny katalog cms/storage/tmp/thumbs/' => ensureStorageDir('/tmp/thumbs'),
@@ -245,6 +261,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST' && $failedChecks === []) {
             'app.name' => $values['company_name'] . ' CMS',
             'sec-key' => $secKey,
             'site_url' => $values['domain'],
+            'i18n' => 'pl',
             'bowtie' => [
                 'api_key' => $generatedApiKey,
                 'github_repo' => $values['github_repo'],
@@ -289,7 +306,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST' && $failedChecks === []) {
                         'name' => $values['admin_user'],
                         'email' => $values['admin_email'],
                         'password' => $app->hash($adminPass),
-                        'i18n' => 'en',
+                        'i18n' => 'pl',
                         'role' => 'admin',
                         'theme' => 'auto',
                         '_created' => $now,
@@ -356,7 +373,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST' && $failedChecks === []) {
                         'name' => 'Klient',
                         'email' => $values['client_email'],
                         'password' => $app->hash($clientPass),
-                        'i18n' => 'en',
+                        'i18n' => 'pl',
                         'role' => 'klient',
                         'theme' => 'auto',
                         '_created' => $now,
