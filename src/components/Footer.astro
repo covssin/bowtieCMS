@@ -1,0 +1,42 @@
+---
+import type { SiteMeta } from '../lib/cockpit';
+
+interface Props {
+  siteMeta: SiteMeta;
+}
+
+const { siteMeta } = Astro.props;
+const currentYear = new Date().getFullYear();
+const { email, phone, address } = siteMeta.contact ?? {};
+const hasContact = Boolean(email || phone || address);
+---
+
+<footer class="border-t border-slate-200 bg-slate-50 text-slate-600">
+  <div class="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8">
+    <div class="flex flex-col justify-between gap-6 md:flex-row md:items-start">
+      <div>
+        <p class="text-base font-semibold text-slate-900">{siteMeta.company_name}</p>
+        {address && <p class="mt-1 text-sm text-slate-600">{address}</p>}
+      </div>
+
+      {hasContact && (
+        <div class="flex flex-col gap-1.5 text-sm md:text-right">
+          {email && (
+            <a href={`mailto:${email}`} class="text-slate-700 hover:text-primary">
+              {email}
+            </a>
+          )}
+          {phone && (
+            <a href={`tel:${phone.replace(/\s+/g, '')}`} class="text-slate-700 hover:text-primary">
+              {phone}
+            </a>
+          )}
+        </div>
+      )}
+    </div>
+
+    <div class="mt-8 border-t border-slate-200 pt-6 text-xs text-slate-500">
+      <p>&copy; {currentYear} {siteMeta.company_name}. Wszelkie prawa zastrzeżone.</p>
+    </div>
+  </div>
+</footer>

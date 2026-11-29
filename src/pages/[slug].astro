@@ -1,0 +1,43 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionRenderer from '../components/sections/SectionRenderer.astro';
+import { fetchCollection, fetchSiteMeta, normalizeSlug, type PageEntry, type SiteMeta } from '../lib/cockpit';
+
+export async function getStaticPaths() {
+  const [siteMeta, pages] = await Promise.all([
+    fetchSiteMeta(),
+    fetchCollection<PageEntry>('pages'),
+  ]);
+
+  return pages
+    .map((page) => ({
+      page,
+      slug: normalizeSlug(page.slug),
+    }))
+    .filter(({ slug }) => slug !== '' && slug !== 'home')
+    .map(({ page, slug }) => ({
+      params: { slug },
+      props: { page, siteMeta, pages, slug },
+    }));
+}
+
+interface Props {
+  page: PageEntry;
+  siteMeta: SiteMeta;
+  pages: PageEntry[];
+  slug: string;
+}
+
+const { page, siteMeta, pages, slug } = Astro.props;
+---
+
+<BaseLayout
+  title={page.title}
+  description={page.seoDescription || ''}
+  siteMeta={siteMeta}
+  pages={pages}
+  currentSlug={slug}
+  canonicalPath={`/${slug}`}
+>
+  <SectionRenderer sections={page.sections} />
+</BaseLayout>

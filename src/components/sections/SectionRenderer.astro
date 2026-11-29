@@ -1,0 +1,22 @@
+---
+import Hero from './Hero.astro';
+import TextBlock from './TextBlock.astro';
+import { normalizeSections, type HeroSectionData, type RawLayoutSection, type TextSectionData } from '../../lib/cockpit';
+
+interface Props {
+  sections?: RawLayoutSection[];
+}
+
+const { sections } = Astro.props;
+const normalized = normalizeSections(sections);
+---
+
+{normalized.map((section) => {
+  if (section.component === 'hero') {
+    return <Hero data={section.settings as unknown as HeroSectionData} />;
+  }
+  if (section.component === 'text') {
+    return <TextBlock data={section.settings as unknown as TextSectionData} />;
+  }
+  return null;
+})}

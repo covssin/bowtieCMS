@@ -1,0 +1,48 @@
+name: Deploy bowtieCMS
+
+on:
+  repository_dispatch:
+    types: [bowtie-update]
+  workflow_dispatch:
+
+concurrency:
+  group: bowtie-deploy
+  cancel-in-progress: true
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Build Astro static site
+        env:
+          COCKPIT_API_URL: ${{ secrets.COCKPIT_API_URL }}
+          COCKPIT_API_KEY: ${{ secrets.COCKPIT_API_KEY }}
+          COCKPIT_ASSET_URL: ${{ secrets.COCKPIT_ASSET_URL }}
+          BOWTIE_META_URL: ${{ secrets.BOWTIE_META_URL }}
+        run: npm run build
+
+      - name: Deploy dist to FTP
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          local-dir: ./dist/
+          server-dir: ${{ secrets.FTP_SERVER_DIR }}
+          exclude: |
+            **/.git*
+            **/.git*/**
+            **/node_modules/**
+            cms/**

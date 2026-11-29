@@ -1,0 +1,36 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionRenderer from '../components/sections/SectionRenderer.astro';
+import { fetchCollection, fetchSiteMeta, normalizeSlug, type PageEntry } from '../lib/cockpit';
+
+const [siteMeta, pages] = await Promise.all([
+  fetchSiteMeta(),
+  fetchCollection<PageEntry>('pages'),
+]);
+
+const homePage = pages.find((page) => normalizeSlug(page.slug) === 'home');
+---
+
+<BaseLayout
+  title={homePage?.title || 'Strona główna'}
+  description={homePage?.seoDescription || ''}
+  siteMeta={siteMeta}
+  pages={pages}
+  currentSlug="home"
+  canonicalPath="/"
+>
+  {homePage && Array.isArray(homePage.sections) && homePage.sections.length > 0 ? (
+    <SectionRenderer sections={homePage.sections} />
+  ) : (
+    <section class="py-20">
+      <div class="mx-auto max-w-3xl px-4 text-center sm:px-6 lg:px-8">
+        <h1 class="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
+          {siteMeta.company_name}
+        </h1>
+        <p class="mt-4 text-base text-slate-600">
+          Witryna jest gotowa. Dodaj w panelu CMS wpis w kolekcji <strong>Podstrony</strong> ze slugiem <code>home</code>, aby opublikować treść strony głównej.
+        </p>
+      </div>
+    </section>
+  )}
+</BaseLayout>

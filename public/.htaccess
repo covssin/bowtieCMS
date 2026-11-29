@@ -1,0 +1,9 @@
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+
+  # Przekieruj na kreator Kickstart, dopoki nie istnieje plik znacznika cms/.installed
+  RewriteCond %{DOCUMENT_ROOT}/cms/.installed !-f
+  RewriteCond %{REQUEST_URI} !^/cms/
+  RewriteRule ^ /cms/install.php [R=302,L]
+</IfModule>

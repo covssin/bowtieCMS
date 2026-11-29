@@ -1,0 +1,136 @@
+---
+import { getAssetUrl, normalizeSlug, type PageEntry, type SiteMeta } from '../lib/cockpit';
+
+interface Props {
+  siteMeta: SiteMeta;
+  pages?: PageEntry[];
+  currentSlug?: string;
+}
+
+const { siteMeta, pages = [], currentSlug = '' } = Astro.props;
+const logoUrl = getAssetUrl(siteMeta.logo);
+
+const navItems = pages
+  .map((page) => {
+    const slug = normalizeSlug(page.slug);
+    return {
+      title: page.title || (slug === 'home' ? 'Strona główna' : slug),
+      slug,
+      href: slug === 'home' ? '/' : `/${slug}`,
+    };
+  })
+  .filter((item) => item.slug !== '')
+  .sort((a, b) => (a.slug === 'home' ? -1 : b.slug === 'home' ? 1 : 0));
+
+const normalizedCurrent = normalizeSlug(currentSlug) || 'home';
+---
+
+<header class="sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur">
+  <div class="mx-auto flex max-w-6xl items-center justify-between gap-6 px-4 py-4 sm:px-6 lg:px-8">
+    <a href="/" class="flex items-center gap-3 text-slate-900 no-underline focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+      {logoUrl ? (
+        <img
+          src={logoUrl}
+          alt={siteMeta.company_name}
+          class="h-9 w-auto max-w-[180px] object-contain"
+          loading="eager"
+          decoding="async"
+        />
+      ) : (
+        <span class="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-primary text-sm font-bold text-white">
+          {siteMeta.company_name.slice(0, 2).toUpperCase()}
+        </span>
+      )}
+      <span class="text-lg font-semibold tracking-tight">{siteMeta.company_name}</span>
+    </a>
+
+    {navItems.length > 0 && (
+      <>
+        <nav aria-label="Główna nawigacja" class="hidden items-center gap-6 md:flex">
+          {navItems.map((item) => {
+            const isActive = item.slug === normalizedCurrent;
+            return (
+              <a
+                href={item.href}
+                aria-current={isActive ? 'page' : undefined}
+                class:list={[
+                  'text-sm font-medium transition-colors',
+                  isActive
+                    ? 'text-primary underline decoration-2 underline-offset-8'
+                    : 'text-slate-600 hover:text-primary',
+                ]}
+              >
+                {item.title}
+              </a>
+            );
+          })}
+        </nav>
+
+        <button
+          type="button"
+          class="inline-flex items-center justify-center rounded-lg border border-slate-300 p-2 text-slate-700 hover:bg-slate-100 md:hidden"
+          aria-expanded="false"
+          aria-controls="mobile-nav"
+          aria-label="Otwórz menu"
+          data-mobile-menu-toggle
+        >
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </>
+    )}
+  </div>
+
+  {navItems.length > 0 && (
+    <nav
+      id="mobile-nav"
+      aria-label="Nawigacja mobilna"
+      class="hidden border-t border-slate-200 bg-white px-4 py-3 md:hidden"
+    >
+      <ul class="flex flex-col gap-2">
+        {navItems.map((item) => {
+          const isActive = item.slug === normalizedCurrent;
+          return (
+            <li>
+              <a
+                href={item.href}
+                aria-current={isActive ? 'page' : undefined}
+                class:list={[
+                  'block rounded-lg px-3 py-2 text-sm font-medium',
+                  isActive ? 'bg-slate-100 text-primary' : 'text-slate-700 hover:bg-slate-50',
+                ]}
+              >
+                {item.title}
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+    </nav>
+  )}
+</header>
+
+<script>
+  const toggleBtn = document.querySelector<HTMLButtonElement>('[data-mobile-menu-toggle]');
+  const mobileNav = document.getElementById('mobile-nav');
+
+  if (toggleBtn && mobileNav) {
+    const setOpen = (open: boolean) => {
+      toggleBtn.setAttribute('aria-expanded', String(open));
+      mobileNav.classList.toggle('hidden', !open);
+    };
+
+    toggleBtn.addEventListener('click', () => {
+      const isExpanded = toggleBtn.getAttribute('aria-expanded') === 'true';
+      setOpen(!isExpanded);
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && toggleBtn.getAttribute('aria-expanded') === 'true') {
+        setOpen(false);
+        toggleBtn.focus();
+      }
+    });
+  }
+</script>
