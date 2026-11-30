@@ -1,11 +1,14 @@
 ---
-import type { TextSectionData } from '../../lib/cockpit';
+import BlockWrapper from './BlockWrapper.astro';
+import { getBlockLayoutClasses, type TextSectionData } from '../../lib/cockpit';
 
 interface Props {
   data: TextSectionData;
+  nested?: boolean;
+  parentDark?: boolean;
 }
 
-const { data } = Astro.props;
+const { data, nested = false, parentDark = false } = Astro.props;
 
 function sanitizeRichHtml(html: string): string {
   return html
@@ -14,13 +17,19 @@ function sanitizeRichHtml(html: string): string {
 }
 
 const safeHtml = sanitizeRichHtml(data.content ?? '');
+const layout = getBlockLayoutClasses(data, { bg: 'white', width: 'narrow', align: 'left' }, { nested, parentDark });
 ---
 
-<section class="py-12 sm:py-16">
-  <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-    <div
-      class="prose prose-slate max-w-none prose-headings:text-slate-900 prose-a:text-primary hover:prose-a:opacity-80 lg:prose-lg"
-      set:html={safeHtml}
-    />
-  </div>
-</section>
+<BlockWrapper layout={layout}>
+  <div
+    class:list={[
+      'prose max-w-none lg:prose-lg',
+      layout.hasCustomTextColor
+        ? 'prose-headings:text-current prose-p:text-current prose-li:text-current prose-strong:text-current prose-a:text-current'
+        : layout.isDarkSurface
+          ? 'prose-invert prose-a:text-white'
+          : 'prose-slate prose-headings:text-slate-900 prose-a:text-primary hover:prose-a:opacity-80',
+    ]}
+    set:html={safeHtml}
+  />
+</BlockWrapper>

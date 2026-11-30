@@ -1,0 +1,45 @@
+---
+import BlockWrapper from './BlockWrapper.astro';
+import { getAssetUrl, getBlockLayoutClasses, type ImageSectionData } from '../../lib/cockpit';
+
+interface Props {
+  data: ImageSectionData;
+  nested?: boolean;
+  parentDark?: boolean;
+}
+
+const { data, nested = false, parentDark = false } = Astro.props;
+const imageUrl = getAssetUrl(data.image);
+const altText =
+  data.alt?.trim() ||
+  (typeof data.image === 'object' && data.image !== null
+    ? data.image.altText || data.image.title || data.caption || ''
+    : data.caption || '');
+const layout = getBlockLayoutClasses(data, { bg: 'white', width: 'default', align: 'center' }, { nested, parentDark });
+---
+
+{imageUrl && (
+  <BlockWrapper layout={layout}>
+    <figure>
+      <div class="overflow-hidden rounded-2xl border border-slate-200 bg-slate-50 shadow-sm">
+        <img
+          src={imageUrl}
+          alt={altText}
+          class="h-auto w-full object-cover"
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
+      {data.caption && (
+        <figcaption
+          class:list={[
+            'mt-3 text-sm',
+            layout.hasCustomTextColor ? 'text-current opacity-85' : layout.isDarkSurface ? 'text-white/80' : 'text-slate-600',
+          ]}
+        >
+          {data.caption}
+        </figcaption>
+      )}
+    </figure>
+  </BlockWrapper>
+)}

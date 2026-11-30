@@ -1,0 +1,406 @@
+---
+import BlockWrapper from './BlockWrapper.astro';
+import { getBlockLayoutClasses, type ContactSectionData } from '../../lib/cockpit';
+
+interface Props {
+  data: ContactSectionData;
+  nested?: boolean;
+  parentDark?: boolean;
+}
+
+const { data, nested = false, parentDark = false } = Astro.props;
+const targetEmail = data.email?.trim() || 'kontakt@kmucha.pl';
+const phone = data.phone?.trim() || '';
+const address = data.address?.trim() || '';
+const submitLabel = data.submitText?.trim() || 'Wyślij wiadomość';
+const formAction = data.formAction?.trim() || '';
+const headingId = 'contact-form-heading';
+const layout = getBlockLayoutClasses(data, { bg: 'white', width: 'default', align: 'left' }, { nested, parentDark });
+---
+
+<BlockWrapper layout={layout} containerClass="grid gap-10 lg:grid-cols-5 lg:gap-14 text-left">
+    <div class="lg:col-span-2">
+      <div class="rounded-2xl border border-slate-200 bg-slate-50 p-6 sm:p-8">
+        <h2 id={headingId} class="text-2xl font-bold tracking-tight text-slate-900">
+          {data.heading}
+        </h2>
+        {data.description && (
+          <p class="mt-3 text-base leading-relaxed text-slate-600">
+            {data.description}
+          </p>
+        )}
+
+        <dl class="mt-8 space-y-5 text-sm">
+          <div>
+            <dt class="font-semibold text-slate-900">Adres e-mail</dt>
+            <dd class="mt-1">
+              <a href={`mailto:${targetEmail}`} class="text-primary underline-offset-4 hover:underline">
+                {targetEmail}
+              </a>
+            </dd>
+          </div>
+
+          {phone && (
+            <div>
+              <dt class="font-semibold text-slate-900">Telefon</dt>
+              <dd class="mt-1">
+                <a href={`tel:${phone.replace(/\s+/g, '')}`} class="text-slate-700 hover:text-primary">
+                  {phone}
+                </a>
+              </dd>
+            </div>
+          )}
+
+          {address && (
+            <div>
+              <dt class="font-semibold text-slate-900">Lokalizacja</dt>
+              <dd class="mt-1 text-slate-700">{address}</dd>
+            </div>
+          )}
+        </dl>
+      </div>
+    </div>
+
+    <div class="lg:col-span-3">
+      <form
+        id="bowtie-contact-form"
+        aria-labelledby={headingId}
+        action={formAction || `mailto:${targetEmail}`}
+        method={formAction ? 'POST' : 'GET'}
+        data-target-email={targetEmail}
+        data-custom-action={formAction}
+        class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8"
+      >
+        <div class="visually-hidden" aria-hidden="true">
+          <label for="contact-company-hp">Firma</label>
+          <input id="contact-company-hp" name="website" type="text" tabindex="-1" autocomplete="off" />
+        </div>
+
+        <div class="bowtie-field mb-6 flex flex-col gap-1.5">
+          <label for="contact-name" class="text-sm font-semibold text-slate-900">
+            Imię i nazwisko <span class="text-red-600" aria-hidden="true">*</span>
+          </label>
+          <input
+            id="contact-name"
+            name="name"
+            type="text"
+            required
+            minlength="2"
+            autocomplete="name"
+            enterkeyhint="next"
+            aria-invalid="false"
+            data-error="contact-name-error"
+            class="min-h-12 w-full rounded-lg border border-slate-400 bg-white px-3.5 py-2.5 text-base text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+          />
+          <p id="contact-name-error" class="bowtie-error-msg mt-1 hidden text-sm text-red-700">
+            <span role="img" aria-label="Błąd">!</span> Podaj swoje imię i nazwisko (min. 2 znaki).
+          </p>
+        </div>
+
+        <div class="bowtie-field mb-6 flex flex-col gap-1.5">
+          <label for="contact-email" class="text-sm font-semibold text-slate-900">
+            Adres e-mail <span class="text-red-600" aria-hidden="true">*</span>
+          </label>
+          <span id="contact-email-hint" class="text-xs text-slate-600">
+            Format: nazwa@domena.pl
+          </span>
+          <input
+            id="contact-email"
+            name="email"
+            type="email"
+            required
+            autocomplete="email"
+            autocorrect="off"
+            autocapitalize="none"
+            spellcheck="false"
+            enterkeyhint="next"
+            aria-describedby="contact-email-hint"
+            aria-invalid="false"
+            data-error="contact-email-error"
+            class="min-h-12 w-full rounded-lg border border-slate-400 bg-white px-3.5 py-2.5 text-base text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+          />
+          <p id="contact-email-error" class="bowtie-error-msg mt-1 hidden text-sm text-red-700">
+            <span role="img" aria-label="Błąd">!</span> Wpisz poprawny adres e-mail w formacie nazwa@domena.pl.
+          </p>
+        </div>
+
+        <div class="bowtie-field mb-6 flex flex-col gap-1.5">
+          <label for="contact-subject" class="text-sm font-semibold text-slate-900">
+            Temat wiadomości <span class="text-red-600" aria-hidden="true">*</span>
+          </label>
+          <input
+            id="contact-subject"
+            name="subject"
+            type="text"
+            required
+            minlength="3"
+            enterkeyhint="next"
+            aria-invalid="false"
+            data-error="contact-subject-error"
+            class="min-h-12 w-full rounded-lg border border-slate-400 bg-white px-3.5 py-2.5 text-base text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+          />
+          <p id="contact-subject-error" class="bowtie-error-msg mt-1 hidden text-sm text-red-700">
+            <span role="img" aria-label="Błąd">!</span> Podaj temat wiadomości (min. 3 znaki).
+          </p>
+        </div>
+
+        <div class="bowtie-field mb-6 flex flex-col gap-1.5">
+          <label for="contact-message" class="text-sm font-semibold text-slate-900">
+            Treść wiadomości <span class="text-red-600" aria-hidden="true">*</span>
+          </label>
+          <textarea
+            id="contact-message"
+            name="message"
+            rows="5"
+            required
+            minlength="10"
+            aria-invalid="false"
+            data-error="contact-message-error"
+            class="w-full rounded-lg border border-slate-400 bg-white px-3.5 py-2.5 text-base text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+          ></textarea>
+          <p id="contact-message-error" class="bowtie-error-msg mt-1 hidden text-sm text-red-700">
+            <span role="img" aria-label="Błąd">!</span> Wpisz treść wiadomości (min. 10 znaków).
+          </p>
+        </div>
+
+        <div class="bowtie-field mb-6 flex flex-col gap-1.5">
+          <div class="flex items-start gap-3">
+            <input
+              id="contact-consent"
+              name="consent"
+              type="checkbox"
+              required
+              aria-invalid="false"
+              data-error="contact-consent-error"
+              class="mt-1 h-5 w-5 shrink-0 accent-primary"
+            />
+            <label for="contact-consent" class="text-sm leading-snug text-slate-700">
+              Wyrażam zgodę na kontakt zwrotny w odpowiedzi na przesłane zapytanie. <span class="text-red-600" aria-hidden="true">*</span>
+            </label>
+          </div>
+          <p id="contact-consent-error" class="bowtie-error-msg mt-1 hidden text-sm text-red-700">
+            <span role="img" aria-label="Błąd">!</span> Zaznacz zgodę przed wysłaniem formularza.
+          </p>
+        </div>
+
+        <button
+          type="submit"
+          class="min-h-12 w-full rounded-lg bg-primary px-6 py-3 text-base font-semibold text-white shadow-sm transition hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:w-auto"
+        >
+          {submitLabel}
+        </button>
+
+        <div
+          id="contact-form-status"
+          role="status"
+          aria-live="polite"
+          class="mt-6 hidden rounded-xl border p-4 text-sm"
+        ></div>
+      </form>
+    </div>
+</BlockWrapper>
+
+<script>
+  const form = document.getElementById('bowtie-contact-form') as HTMLFormElement | null;
+  const statusBox = document.getElementById('contact-form-status');
+
+  if (form && statusBox) {
+    const announcer = document.createElement('div');
+    announcer.setAttribute('aria-live', 'polite');
+    announcer.className = 'visually-hidden';
+    document.body.append(announcer);
+
+    let announceTimer: ReturnType<typeof setTimeout> | undefined;
+    let announcedField: Element | null = null;
+    const flagged = new WeakSet<Element>();
+    const announced = new WeakSet<Element>();
+
+    const linkError = (el: HTMLElement, shown: boolean) => {
+      const errorId = el.dataset.error;
+      if (!errorId) return;
+      const ids = (el.getAttribute('aria-describedby') || '')
+        .split(/\s+/)
+        .filter((id) => id && id !== errorId);
+      if (shown) ids.push(errorId);
+      if (ids.length) el.setAttribute('aria-describedby', ids.join(' '));
+      else el.removeAttribute('aria-describedby');
+    };
+
+    const spokenText = (node: HTMLElement) => {
+      const copy = node.cloneNode(true) as HTMLElement;
+      copy.querySelectorAll('[aria-hidden="true"]').forEach((n) => n.remove());
+      copy
+        .querySelectorAll('[role="img"][aria-label]')
+        .forEach((n) => n.replaceWith(`${n.getAttribute('aria-label')}: `));
+      return (copy.textContent || '').replace(/\s+/g, ' ').trim();
+    };
+
+    const announceError = (el: HTMLInputElement | HTMLTextAreaElement) => {
+      const errorId = el.dataset.error;
+      if (!errorId) return;
+      const errorEl = document.getElementById(errorId);
+      if (!errorEl) return;
+      const label = el.labels?.[0] ? `${spokenText(el.labels[0])}: ` : '';
+      clearTimeout(announceTimer);
+      announcer.textContent = '';
+      announcedField = el;
+      announceTimer = setTimeout(() => {
+        announcer.textContent = label + spokenText(errorEl);
+      }, 500);
+    };
+
+    const supportsUserInvalid = CSS.supports('selector(:user-invalid)');
+
+    const syncAria = (el: EventTarget | null, announce = false) => {
+      if (!(el instanceof HTMLInputElement || el instanceof HTMLTextAreaElement)) return;
+      const isInvalid = supportsUserInvalid
+        ? el.matches(':user-invalid')
+        : el.classList.contains('user-invalid-fallback');
+
+      if (isInvalid) {
+        if (announce && !announced.has(el)) {
+          announceError(el);
+          announced.add(el);
+        }
+        el.setAttribute('aria-invalid', 'true');
+        linkError(el, true);
+        flagged.add(el);
+      } else if (flagged.has(el) || el.getAttribute('aria-invalid') !== 'true') {
+        el.setAttribute('aria-invalid', 'false');
+        linkError(el, false);
+        flagged.delete(el);
+        announced.delete(el);
+        if (announcedField === el) {
+          clearTimeout(announceTimer);
+          announcer.textContent = '';
+        }
+      }
+    };
+
+    form.querySelectorAll('input, textarea').forEach((el) => syncAria(el));
+
+    form.addEventListener(
+      'blur',
+      (e) => {
+        const target = e.target;
+        if (!supportsUserInvalid && (target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement)) {
+          target.classList.toggle('user-invalid-fallback', !target.validity.valid);
+        }
+        syncAria(target, true);
+      },
+      true
+    );
+
+    form.addEventListener('input', (e) => {
+      const target = e.target;
+      if (
+        !supportsUserInvalid &&
+        (target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement) &&
+        target.classList.contains('user-invalid-fallback')
+      ) {
+        target.classList.toggle('user-invalid-fallback', !target.validity.valid);
+      }
+      if (target instanceof HTMLElement && target.hasAttribute('aria-invalid')) {
+        syncAria(target);
+      }
+    });
+
+    form.addEventListener(
+      'change',
+      (e) => {
+        const target = e.target;
+        if (!supportsUserInvalid && target instanceof HTMLInputElement) {
+          target.classList.toggle('user-invalid-fallback', !target.validity.valid);
+        }
+        syncAria(target, true);
+      },
+      true
+    );
+
+    form.addEventListener(
+      'invalid',
+      (e) => {
+        const target = e.target;
+        if (target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement) {
+          if (!supportsUserInvalid) {
+            target.classList.add('user-invalid-fallback');
+          }
+          announced.add(target);
+          syncAria(target);
+        }
+      },
+      true
+    );
+
+    form.addEventListener('submit', async (e) => {
+      const hp = (form.querySelector('#contact-company-hp') as HTMLInputElement | null)?.value || '';
+      if (hp.trim() !== '') {
+        e.preventDefault();
+        return;
+      }
+
+      if (!form.checkValidity()) {
+        e.preventDefault();
+        const firstInvalid = form.querySelector<HTMLElement>(':invalid');
+        firstInvalid?.focus();
+        return;
+      }
+
+      e.preventDefault();
+
+      const data = new FormData(form);
+      const customAction = form.dataset.customAction || '';
+      const targetEmail = form.dataset.targetEmail || 'kontakt@kmucha.pl';
+      const submitBtn = form.querySelector<HTMLButtonElement>('button[type="submit"]');
+
+      if (customAction !== '') {
+        if (submitBtn) submitBtn.disabled = true;
+        try {
+          const response = await fetch(customAction, {
+            method: 'POST',
+            body: data,
+            headers: { Accept: 'application/json' },
+          });
+          if (!response.ok) {
+            throw new Error(`HTTP ${response.status}`);
+          }
+          statusBox.className = 'mt-6 rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-900';
+          statusBox.textContent = 'Wiadomość została wysłana pomyślnie. Dziękujemy za kontakt!';
+          form.reset();
+          form.querySelectorAll('input, textarea').forEach((el) => {
+            el.classList.remove('user-invalid-fallback');
+            syncAria(el);
+          });
+        } catch {
+          statusBox.className = 'mt-6 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-900';
+          statusBox.textContent = `Nie udało się wysłać formularza. Napisz bezpośrednio na adres ${targetEmail}.`;
+        } finally {
+          if (submitBtn) submitBtn.disabled = false;
+        }
+        return;
+      }
+
+      const name = String(data.get('name') || '').trim();
+      const email = String(data.get('email') || '').trim();
+      const subject = String(data.get('subject') || '').trim();
+      const message = String(data.get('message') || '').trim();
+
+      const mailBody = `Imię i nazwisko: ${name}\nE-mail: ${email}\n\n${message}`;
+      const mailtoHref = `mailto:${encodeURIComponent(targetEmail)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(mailBody)}`;
+
+      statusBox.className = 'mt-6 rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-900';
+      statusBox.replaceChildren();
+
+      const msgP = document.createElement('p');
+      msgP.className = 'font-medium';
+      msgP.textContent = `Formularz zweryfikowany poprawnie! Kliknij poniżej, aby otworzyć wiadomość w programie pocztowym i wysłać ją na ${targetEmail}:`;
+
+      const link = document.createElement('a');
+      link.href = mailtoHref;
+      link.className = 'mt-3 inline-flex items-center rounded-lg bg-primary px-4 py-2 font-semibold text-white hover:opacity-90';
+      link.textContent = `Wyślij do ${targetEmail}`;
+
+      statusBox.append(msgP, link);
+    });
+  }
+</script>

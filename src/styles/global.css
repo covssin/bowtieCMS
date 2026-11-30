@@ -15,3 +15,28 @@
     @apply bg-white text-slate-900 antialiased;
   }
 }
+
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+.bowtie-field :is(input, textarea):is(:user-invalid, .user-invalid-fallback) {
+  border-color: #dc2626;
+  background-color: #fef2f2;
+}
+
+.bowtie-field :is(input, textarea):is(:user-invalid, .user-invalid-fallback) ~ .bowtie-error-msg {
+  display: block;
+}
+
+.bowtie-field :is(input, textarea):user-valid {
+  border-color: #16a34a;
+}

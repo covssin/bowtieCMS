@@ -1,0 +1,41 @@
+---
+import type { BlockLayoutResult } from '../../lib/cockpit';
+
+interface Props {
+  layout: BlockLayoutResult;
+  extraClass?: string;
+  containerClass?: string;
+}
+
+const { layout, extraClass = '', containerClass = '' } = Astro.props;
+---
+
+<section
+  class:list={['relative overflow-hidden', layout.sectionClass, extraClass]}
+  style={layout.sectionStyle || undefined}
+>
+  {layout.bgImageUrl && (
+    <img
+      src={layout.bgImageUrl}
+      alt=""
+      aria-hidden="true"
+      class="pointer-events-none absolute inset-0 h-full w-full object-cover"
+      loading="lazy"
+      decoding="async"
+    />
+  )}
+
+  {layout.hasOverlay && (
+    <div
+      aria-hidden="true"
+      class:list={['pointer-events-none absolute inset-0', layout.overlayClass]}
+      style={layout.overlayStyle}
+    />
+  )}
+
+  <div class="relative z-10 w-full">
+    <div class:list={[layout.containerClass, containerClass]}>
+      <slot />
+    </div>
+  </div>
+</section>

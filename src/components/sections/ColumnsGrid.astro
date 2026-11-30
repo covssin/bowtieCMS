@@ -1,0 +1,58 @@
+---
+import BlockWrapper from './BlockWrapper.astro';
+import { getBlockLayoutClasses, type ColumnsSectionData } from '../../lib/cockpit';
+
+interface Props {
+  data: ColumnsSectionData;
+  nested?: boolean;
+  parentDark?: boolean;
+}
+
+const { data, nested = false, parentDark = false } = Astro.props;
+const items = Array.isArray(data.items) ? data.items : [];
+const colsClass = String(data.columnsCount) === '2' ? 'md:grid-cols-2' : 'md:grid-cols-3';
+const layout = getBlockLayoutClasses(data, { bg: 'white', width: 'default', align: 'left' }, { nested, parentDark });
+---
+
+{items.length > 0 && (
+  <BlockWrapper layout={layout}>
+    {data.heading && (
+      <h2
+        class:list={[
+          'mb-8 text-2xl font-bold tracking-tight sm:text-3xl',
+          layout.hasCustomTextColor ? 'text-current' : layout.isDarkSurface ? 'text-white' : 'text-slate-900',
+        ]}
+      >
+        {data.heading}
+      </h2>
+    )}
+
+    <div class:list={['grid gap-6', colsClass]}>
+      {items.map((item) => (
+        <article class="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 text-slate-900 shadow-sm">
+          <div>
+            <h3 class="text-lg font-semibold text-slate-900">
+              {item.title}
+            </h3>
+            {item.text && (
+              <p class="mt-2.5 text-sm leading-relaxed text-slate-600">
+                {item.text}
+              </p>
+            )}
+          </div>
+
+          {item.linkText && item.linkUrl && (
+            <div class="mt-5">
+              <a
+                href={item.linkUrl}
+                class="text-sm font-semibold text-primary hover:underline"
+              >
+                {item.linkText} &rarr;
+              </a>
+            </div>
+          )}
+        </article>
+      ))}
+    </div>
+  </BlockWrapper>
+)}

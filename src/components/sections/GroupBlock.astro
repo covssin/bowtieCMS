@@ -1,0 +1,57 @@
+---
+import BlockWrapper from './BlockWrapper.astro';
+import SectionRenderer from './SectionRenderer.astro';
+import { getBlockLayoutClasses, type GroupSectionData } from '../../lib/cockpit';
+
+interface Props {
+  data: GroupSectionData;
+  nested?: boolean;
+  parentDark?: boolean;
+}
+
+const { data, nested = false, parentDark = false } = Astro.props;
+const childBlocks = Array.isArray(data.blocks) ? data.blocks : [];
+
+const layout = getBlockLayoutClasses(
+  data,
+  { bg: nested ? 'transparent' : 'muted', width: 'default', align: 'left' },
+  { nested, parentDark }
+);
+
+const gapMap: Record<string, string> = {
+  sm: 'gap-3 sm:gap-4',
+  md: 'gap-5 sm:gap-6',
+  lg: 'gap-7 sm:gap-10',
+};
+const gapClass = gapMap[data.gap || 'md'] || gapMap.md;
+
+const modeClass =
+  data.layoutMode === 'grid'
+    ? 'grid grid-cols-1 md:grid-cols-2'
+    : data.layoutMode === 'row'
+      ? 'flex flex-wrap items-stretch [&>*]:min-w-[240px] [&>*]:flex-1'
+      : 'flex flex-col';
+
+const radiusMap: Record<string, string> = {
+  none: 'rounded-none',
+  md: 'rounded-xl',
+  xl: 'rounded-2xl',
+};
+const radiusClass = radiusMap[data.radius || 'md'] || radiusMap.md;
+
+const borderClass = data.bordered
+  ? layout.isDarkSurface
+    ? 'border border-white/20'
+    : 'border border-slate-200'
+  : '';
+---
+
+<BlockWrapper
+  layout={layout}
+  extraClass={nested ? `${radiusClass} ${borderClass}`.trim() : ''}
+  containerClass={!nested ? `${radiusClass} ${borderClass}`.trim() : ''}
+>
+  <div class:list={[modeClass, gapClass]}>
+    <SectionRenderer sections={childBlocks} nested={true} parentDark={layout.isDarkSurface} />
+  </div>
+</BlockWrapper>

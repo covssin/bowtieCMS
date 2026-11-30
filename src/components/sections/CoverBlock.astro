@@ -1,0 +1,48 @@
+---
+import BlockWrapper from './BlockWrapper.astro';
+import SectionRenderer from './SectionRenderer.astro';
+import { getBlockLayoutClasses, type CoverSectionData } from '../../lib/cockpit';
+
+interface Props {
+  data: CoverSectionData;
+  nested?: boolean;
+  parentDark?: boolean;
+}
+
+const { data, nested = false, parentDark = false } = Astro.props;
+const childBlocks = Array.isArray(data.blocks) ? data.blocks : [];
+
+const minHeightMap: Record<string, string> = {
+  sm: 'min-h-[300px]',
+  md: 'min-h-[440px]',
+  lg: 'min-h-[580px]',
+};
+const minHeightClass = minHeightMap[data.minHeight || 'md'] || minHeightMap.md;
+
+const verticalAlignMap: Record<string, string> = {
+  start: 'justify-start',
+  center: 'justify-center',
+  end: 'justify-end',
+};
+const verticalAlignClass = verticalAlignMap[data.verticalAlign || 'center'] || verticalAlignMap.center;
+
+const layout = getBlockLayoutClasses(
+  data,
+  { bg: 'dark', width: 'default', align: 'center' },
+  {
+    nested: false,
+    parentDark,
+    isCover: true,
+    coverImage: data.image,
+    coverOverlayColor: data.overlayColor,
+    coverOverlayOpacity: data.overlayOpacity,
+  }
+);
+---
+
+<BlockWrapper
+  layout={layout}
+  extraClass={`flex flex-col ${minHeightClass} ${verticalAlignClass} ${nested ? 'rounded-2xl' : ''}`.trim()}
+>
+  <SectionRenderer sections={childBlocks} nested={true} parentDark={layout.isDarkSurface} />
+</BlockWrapper>

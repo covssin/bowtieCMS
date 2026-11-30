@@ -1,59 +1,84 @@
 ---
-import { getAssetUrl, type HeroSectionData } from '../../lib/cockpit';
+import BlockWrapper from './BlockWrapper.astro';
+import { getAssetUrl, getBlockLayoutClasses, type HeroSectionData } from '../../lib/cockpit';
 
 interface Props {
   data: HeroSectionData;
+  nested?: boolean;
+  parentDark?: boolean;
 }
 
-const { data } = Astro.props;
+const { data, nested = false, parentDark = false } = Astro.props;
 const imageUrl = getAssetUrl(data.image);
 const imageAlt =
   typeof data.image === 'object' && data.image !== null
     ? data.image.altText || data.image.title || data.heading
     : data.heading;
+
+const layout = getBlockLayoutClasses(
+  data,
+  {
+    bg: 'muted',
+    width: 'default',
+    align: imageUrl ? 'left' : 'center',
+  },
+  { nested, parentDark }
+);
+const imageLeft = data.imagePosition === 'left';
 ---
 
-<section class="bg-slate-50 py-16 sm:py-24">
-  <div
-    class:list={[
-      'mx-auto max-w-6xl px-4 sm:px-6 lg:px-8',
-      imageUrl ? 'grid items-center gap-10 lg:grid-cols-2 lg:gap-14' : 'max-w-3xl text-center',
-    ]}
-  >
-    <div>
-      <h1 class="text-3xl font-bold tracking-tight text-slate-900 sm:text-5xl">
-        {data.heading}
-      </h1>
+<BlockWrapper
+  layout={layout}
+  containerClass={imageUrl ? 'grid items-center gap-10 lg:grid-cols-2 lg:gap-14' : ''}
+>
+  <div class:list={[!imageUrl ? 'mx-auto max-w-3xl' : '', imageUrl && imageLeft ? 'lg:order-2' : '']}>
+    <h1
+      class:list={[
+        'text-3xl font-bold tracking-tight sm:text-5xl',
+        layout.hasCustomTextColor ? 'text-current' : layout.isDarkSurface ? 'text-white' : 'text-slate-900',
+      ]}
+    >
+      {data.heading}
+    </h1>
 
-      {data.subheading && (
-        <p class="mt-5 text-lg leading-relaxed text-slate-600">
-          {data.subheading}
-        </p>
-      )}
+    {data.subheading && (
+      <p
+        class:list={[
+          'mt-5 text-lg leading-relaxed',
+          layout.hasCustomTextColor ? 'text-current opacity-90' : layout.isDarkSurface ? 'text-white/90' : 'text-slate-600',
+        ]}
+      >
+        {data.subheading}
+      </p>
+    )}
 
-      {data.ctaText && data.ctaLink && (
-        <div class="mt-8">
-          <a
-            href={data.ctaLink}
-            class="inline-flex items-center justify-center rounded-lg bg-primary px-6 py-3 text-base font-semibold text-white shadow-sm transition hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-          >
-            {data.ctaText}
-          </a>
-        </div>
-      )}
-    </div>
-
-    {imageUrl && (
-      <div class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
-        <img
-          src={imageUrl}
-          alt={imageAlt}
-          class="h-auto w-full object-cover"
-          loading="eager"
-          decoding="async"
-          fetchpriority="high"
-        />
+    {data.ctaText && data.ctaLink && (
+      <div class="mt-8">
+        <a
+          href={data.ctaLink}
+          class:list={[
+            'inline-flex items-center justify-center rounded-lg px-6 py-3 text-base font-semibold shadow-sm transition hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2',
+            layout.isDarkSurface
+              ? 'bg-white text-slate-900 focus-visible:outline-white'
+              : 'bg-primary text-white focus-visible:outline-primary',
+          ]}
+        >
+          {data.ctaText}
+        </a>
       </div>
     )}
   </div>
-</section>
+
+  {imageUrl && (
+    <div class:list={['overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm', imageLeft ? 'lg:order-1' : '']}>
+      <img
+        src={imageUrl}
+        alt={imageAlt}
+        class="h-auto w-full object-cover"
+        loading="eager"
+        decoding="async"
+        fetchpriority="high"
+      />
+    </div>
+  )}
+</BlockWrapper>

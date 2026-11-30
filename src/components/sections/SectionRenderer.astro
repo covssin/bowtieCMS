@@ -1,22 +1,59 @@
 ---
 import Hero from './Hero.astro';
 import TextBlock from './TextBlock.astro';
-import { normalizeSections, type HeroSectionData, type RawLayoutSection, type TextSectionData } from '../../lib/cockpit';
+import ImageBlock from './ImageBlock.astro';
+import CtaBanner from './CtaBanner.astro';
+import ColumnsGrid from './ColumnsGrid.astro';
+import ContactForm from './ContactForm.astro';
+import GroupBlock from './GroupBlock.astro';
+import CoverBlock from './CoverBlock.astro';
+import {
+  normalizeSections,
+  type ColumnsSectionData,
+  type ContactSectionData,
+  type CoverSectionData,
+  type CtaSectionData,
+  type GroupSectionData,
+  type HeroSectionData,
+  type ImageSectionData,
+  type RawLayoutSection,
+  type TextSectionData,
+} from '../../lib/cockpit';
 
 interface Props {
   sections?: RawLayoutSection[];
+  nested?: boolean;
+  parentDark?: boolean;
 }
 
-const { sections } = Astro.props;
+const { sections, nested = false, parentDark = false } = Astro.props;
 const normalized = normalizeSections(sections);
 ---
 
 {normalized.map((section) => {
   if (section.component === 'hero') {
-    return <Hero data={section.settings as unknown as HeroSectionData} />;
+    return <Hero data={section.settings as unknown as HeroSectionData} nested={nested} parentDark={parentDark} />;
   }
   if (section.component === 'text') {
-    return <TextBlock data={section.settings as unknown as TextSectionData} />;
+    return <TextBlock data={section.settings as unknown as TextSectionData} nested={nested} parentDark={parentDark} />;
+  }
+  if (section.component === 'image') {
+    return <ImageBlock data={section.settings as unknown as ImageSectionData} nested={nested} parentDark={parentDark} />;
+  }
+  if (section.component === 'cta') {
+    return <CtaBanner data={section.settings as unknown as CtaSectionData} nested={nested} parentDark={parentDark} />;
+  }
+  if (section.component === 'columns') {
+    return <ColumnsGrid data={section.settings as unknown as ColumnsSectionData} nested={nested} parentDark={parentDark} />;
+  }
+  if (section.component === 'contact') {
+    return <ContactForm data={section.settings as unknown as ContactSectionData} nested={nested} parentDark={parentDark} />;
+  }
+  if (section.component === 'group') {
+    return <GroupBlock data={section.settings as unknown as GroupSectionData} nested={nested} parentDark={parentDark} />;
+  }
+  if (section.component === 'cover') {
+    return <CoverBlock data={section.settings as unknown as CoverSectionData} nested={nested} parentDark={parentDark} />;
   }
   return null;
 })}
