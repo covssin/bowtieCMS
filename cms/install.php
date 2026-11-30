@@ -9,10 +9,15 @@ declare(strict_types=1);
 
 session_start();
 
+$cmsBasePath = rtrim(str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'] ?? '/cms/install.php')), '/');
+if ($cmsBasePath === '') {
+    $cmsBasePath = '/';
+}
+
 $installedMarker = __DIR__ . '/.installed';
 if (is_file($installedMarker)) {
     http_response_code(403);
-    echo '<!doctype html><html lang="pl"><head><meta charset="utf-8"><title>bowtieCMS</title></head><body><h1>Instalacja zostala juz zakonczona.</h1><p><a href="/cms">Przejdz do panelu CMS</a></p></body></html>';
+    echo '<!doctype html><html lang="pl"><head><meta charset="utf-8"><title>bowtieCMS</title></head><body><h1>Instalacja zostala juz zakonczona.</h1><p><a href="' . h($cmsBasePath) . '">Przejdz do panelu CMS</a></p></body></html>';
     exit;
 }
 
@@ -61,9 +66,12 @@ function ensureStorageDir(string $relativePath): bool
     return isDirWritable($dir);
 }
 
+$hasPdoSqlite = extension_loaded('pdo') && extension_loaded('pdo_sqlite');
+$hasPdoMysql = extension_loaded('pdo') && extension_loaded('pdo_mysql');
+
 $envChecks = [
     'Wersja PHP >= 8.3.0 (wymagana przez Cockpit CMS v2.14.1)' => version_compare(PHP_VERSION, '8.3.0', '>='),
-    'Rozszerzenie PDO + pdo_sqlite' => extension_loaded('pdo') && extension_loaded('pdo_sqlite'),
+    'Rozszerzenie PDO + pdo_sqlite' => $hasPdoSqlite,
     'Rozszerzenie curl' => extension_loaded('curl'),
     'Rozszerzenie fileinfo' => extension_loaded('fileinfo'),
     'Rozszerzenie gd' => extension_loaded('gd'),
@@ -97,11 +105,12 @@ $values = [
     'contact_email' => '',
     'contact_phone' => '',
     'contact_address' => '',
-    'verify_mariadb' => '0',
+    'db_type' => 'sqlite',
     'db_host' => 'localhost',
     'db_port' => '3306',
     'db_name' => '',
     'db_user' => '',
+    'db_prefix' => 'bowtie_',
     'admin_user' => 'admin',
     'admin_email' => '',
     'create_client_user' => '1',
@@ -117,8 +126,11 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST' && $failedChecks === []) {
     }
 
     foreach ($values as $key => $default) {
-        if ($key === 'verify_mariadb' || $key === 'create_client_user') {
+        if ($key === 'create_client_user') {
             $values[$key] = isset($_POST[$key]) ? '1' : '0';
+        } elseif ($key === 'db_type') {
+            $rawType = strtolower(trim((string) ($_POST['db_type'] ?? 'sqlite')));
+            $values['db_type'] = in_array($rawType, ['sqlite', 'mysql'], true) ? $rawType : 'sqlite';
         } else {
             $values[$key] = trim((string) ($_POST[$key] ?? $default));
         }
@@ -147,13 +159,18 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST' && $failedChecks === []) {
         $errors[] = 'Podaj poprawny adres e-mail kontaktowy do stopki.';
     }
 
-    if ($values['verify_mariadb'] === '1') {
+    if ($values['db_type'] === 'mysql') {
+        if (!$hasPdoMysql) {
+            $errors[] = 'Wybrano MySQL/MariaDB, ale serwer PHP nie ma zaladowanego rozszerzenia pdo_mysql.';
+        }
         $dbPort = (int) $values['db_port'];
         if ($values['db_host'] === '' || $values['db_name'] === '' || $values['db_user'] === '') {
-            $errors[] = 'Dane dostepowe do bazy MariaDB (host, nazwa bazy, uzytkownik) sa wymagane po zaznaczeniu weryfikacji MariaDB.';
+            $errors[] = 'Dla bazy MySQL/MariaDB wymagane sa pola: host, nazwa bazy oraz uzytkownik.';
         } elseif ($dbPort < 1 || $dbPort > 65535) {
-            $errors[] = 'Podaj poprawny numer portu bazy danych MariaDB.';
-        } else {
+            $errors[] = 'Podaj poprawny numer portu bazy danych MySQL/MariaDB.';
+        } elseif (!preg_match('/^[A-Za-z0-9_]{0,20}$/', $values['db_prefix'])) {
+            $errors[] = 'Prefiks tabel MySQL/MariaDB moze zawierac maksymalnie 20 znakow (litery, cyfry i _).';
+        } elseif ($hasPdoMysql) {
             try {
                 $dsn = sprintf(
                     'mysql:host=%s;port=%d;dbname=%s;charset=utf8mb4',
@@ -161,12 +178,13 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST' && $failedChecks === []) {
                     $dbPort,
                     $values['db_name']
                 );
-                new PDO($dsn, $values['db_user'], $dbPass, [
+                $testPdo = new PDO($dsn, $values['db_user'], $dbPass, [
                     PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
                     PDO::ATTR_TIMEOUT => 5,
                 ]);
+                $testPdo->query('SELECT 1');
             } catch (Throwable $e) {
-                $errors[] = 'Nie udalo sie polaczyc z baza MariaDB: ' . $e->getMessage();
+                $errors[] = 'Nie udalo sie polaczyc z baza MySQL/MariaDB: ' . $e->getMessage();
             }
         }
     }
@@ -264,6 +282,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST' && $failedChecks === []) {
             'i18n' => 'pl',
             'bowtie' => [
                 'api_key' => $generatedApiKey,
+                'db_type' => $values['db_type'],
                 'github_repo' => $values['github_repo'],
                 'github_pat' => $githubPat,
                 'site_meta' => [
@@ -278,12 +297,28 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST' && $failedChecks === []) {
             ],
         ];
 
-        if ($values['verify_mariadb'] === '1') {
+        if ($values['db_type'] === 'mysql') {
+            $dbPort = (int) $values['db_port'];
+            $configData['database'] = [
+                'server' => sprintf('mysql://%s:%d/%s', $values['db_host'], $dbPort, $values['db_name']),
+                'options' => [
+                    'db' => $values['db_name'],
+                    'dbname' => $values['db_name'],
+                    'host' => $values['db_host'],
+                    'port' => $dbPort,
+                    'username' => $values['db_user'],
+                    'password' => $dbPass,
+                    'prefix' => $values['db_prefix'],
+                    'charset' => 'utf8mb4',
+                ],
+                'driverOptions' => [],
+            ];
             $configData['bowtie']['mariadb'] = [
                 'host' => $values['db_host'],
-                'port' => (int) $values['db_port'],
+                'port' => $dbPort,
                 'dbname' => $values['db_name'],
                 'user' => $values['db_user'],
+                'prefix' => $values['db_prefix'],
             ];
         }
 
@@ -423,6 +458,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST' && $failedChecks === []) {
                     @unlink(__FILE__);
                 }
             } catch (Throwable $e) {
+                @unlink($configDir . '/config.php');
                 $errors[] = 'Blad podczas inicjalizacji Cockpit CMS: ' . $e->getMessage();
             }
         }
@@ -459,9 +495,15 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST' && $failedChecks === []) {
     .success { background: #f0fdf4; border: 1px solid #bbf7d0; color: #166534; padding: 1.25rem; border-radius: 10px; }
     .code { display: block; margin: .75rem 0; padding: .85rem; background: #0f172a; color: #f8fafc; border-radius: 8px; font-family: monospace; white-space: pre-wrap; word-break: break-all; font-size: .84rem; }
     .btn { display: inline-block; margin-top: 1rem; padding: .7rem 1.2rem; border-radius: 8px; background: var(--primary); color: #fff; text-decoration: none; font-weight: 600; }
+    .db-choices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .85rem; margin-bottom: .75rem; }
+    .db-choice { position: relative; display: block; border: 2px solid #e2e8f0; border-radius: 10px; padding: .9rem 1rem; cursor: pointer; background: #fff; transition: border-color .15s, background .15s; }
+    .db-choice:has(input:checked) { border-color: var(--primary); background: #f0f6fb; }
+    .db-choice input[type="radio"] { margin-right: .45rem; accent-color: var(--primary); }
+    .db-choice strong { display: inline; font-size: .95rem; }
+    .db-choice p { margin: .35rem 0 0; font-size: .8rem; color: var(--muted); font-weight: 400; }
     button { margin-top: 1.75rem; width: 100%; padding: .85rem 1.25rem; border: 0; border-radius: 10px; background: var(--primary); color: #fff; font-size: 1rem; font-weight: 600; cursor: pointer; }
     button:hover { filter: brightness(0.95); }
-    @media (max-width: 640px) { .grid { grid-template-columns: 1fr; } }
+    @media (max-width: 640px) { .grid, .db-choices { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
@@ -484,11 +526,11 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST' && $failedChecks === []) {
           <h2>Instalacja zakonczona pomyslnie</h2>
           <p>Utworzono <code>cms/config/config.php</code>, konto administratora, role <code>klient</code>, klucz API oraz startowa podstrone <code>home</code>. Plik <code>install.php</code> zostal automatycznie usuniety.</p>
           <p><strong>Gotowa konfiguracja <code>.env</code> do lokalnych testow Astro (lub sekretow GitHub Actions):</strong></p>
-          <pre class="code">COCKPIT_API_URL=<?= h($values['domain']) ?>/cms/api
+          <pre class="code">COCKPIT_API_URL=<?= h($values['domain']) ?><?= h(rtrim($cmsBasePath, '/')) ?>/api
 COCKPIT_API_KEY=<?= h($generatedApiKey) ?>
-COCKPIT_ASSET_URL=<?= h($values['domain']) ?>/cms/storage/uploads
-BOWTIE_META_URL=<?= h($values['domain']) ?>/cms/site-meta.php</pre>
-          <a class="btn" href="/cms">Otworz panel Cockpit CMS</a>
+COCKPIT_ASSET_URL=<?= h($values['domain']) ?><?= h(rtrim($cmsBasePath, '/')) ?>/storage/uploads
+BOWTIE_META_URL=<?= h($values['domain']) ?><?= h(rtrim($cmsBasePath, '/')) ?>/site-meta.php</pre>
+          <a class="btn" href="<?= h($cmsBasePath) ?>">Otworz panel Cockpit CMS</a>
         </div>
       <?php else: ?>
         <?php if ($errors !== []): ?>
@@ -584,38 +626,60 @@ BOWTIE_META_URL=<?= h($values['domain']) ?>/cms/site-meta.php</pre>
             </div>
           </div>
 
-          <h2>5. MariaDB (opcjonalnie na hostingu testowym)</h2>
-          <p class="hint">Cockpit CMS v2.14.1 korzysta natywnie z wbudowanej bazy SQLite/MongoLite (zero konfiguracji). Ponizsza sekcja pozwala dodatkowo przetestowac polaczenie PDO z MariaDB.</p>
-          <div class="grid">
-            <div class="full">
-              <label class="inline">
-                <input type="checkbox" name="verify_mariadb" value="1" <?= $values['verify_mariadb'] === '1' ? 'checked' : '' ?> onchange="document.getElementById('mariadb-fields').style.display=this.checked?'grid':'none'">
-                Zweryfikuj polaczenie z baza MariaDB
-              </label>
-            </div>
+          <h2>5. Wybor bazy danych CMS</h2>
+          <p class="hint">Wybierz, gdzie maja byc przechowywane wszystkie tresci, uzytkownicy, role i konfiguracja panelu.</p>
+          <div class="db-choices">
+            <label class="db-choice">
+              <input type="radio" name="db_type" value="sqlite" <?= $values['db_type'] === 'sqlite' ? 'checked' : '' ?> onchange="toggleDbType(this.value)">
+              <strong>Baza w plikach projektu (SQLite)</strong>
+              <p>Pliki <code>cms/storage/data/*.sqlite</code> w katalogu projektu — dziala od razu bez konfiguracji zewnetrznego serwera.</p>
+            </label>
+            <label class="db-choice">
+              <input type="radio" name="db_type" value="mysql" <?= $values['db_type'] === 'mysql' ? 'checked' : '' ?> <?= $hasPdoMysql ? '' : 'disabled' ?> onchange="toggleDbType(this.value)">
+              <strong>Baza MySQL / MariaDB na hostingu</strong>
+              <p>
+                <?= $hasPdoMysql
+                  ? 'Zapisuje kolekcje, uzytkownikow i zasoby bezposrednio w bazie MySQL/MariaDB na Twoim hostingu.'
+                  : 'Niedostepne: brak rozszerzenia PHP pdo_mysql na tym serwerze.' ?>
+              </p>
+            </label>
           </div>
-          <div id="mariadb-fields" class="grid" style="margin-top:.75rem;<?= $values['verify_mariadb'] === '1' ? '' : 'display:none;' ?>">
+          <div id="mysql-fields" class="grid" style="margin-top:.75rem;<?= $values['db_type'] === 'mysql' ? '' : 'display:none;' ?>">
             <div>
-              <label for="db_host">Host</label>
-              <input id="db_host" name="db_host" type="text" value="<?= h($values['db_host']) ?>">
+              <label for="db_host">Host MySQL / MariaDB *</label>
+              <input id="db_host" name="db_host" type="text" data-mysql-req="1" <?= $values['db_type'] === 'mysql' ? 'required' : '' ?> value="<?= h($values['db_host']) ?>">
             </div>
             <div>
-              <label for="db_port">Port</label>
-              <input id="db_port" name="db_port" type="number" value="<?= h($values['db_port']) ?>">
+              <label for="db_port">Port *</label>
+              <input id="db_port" name="db_port" type="number" data-mysql-req="1" <?= $values['db_type'] === 'mysql' ? 'required' : '' ?> value="<?= h($values['db_port']) ?>">
             </div>
             <div>
-              <label for="db_name">Nazwa bazy</label>
-              <input id="db_name" name="db_name" type="text" value="<?= h($values['db_name']) ?>">
+              <label for="db_name">Nazwa bazy danych *</label>
+              <input id="db_name" name="db_name" type="text" data-mysql-req="1" <?= $values['db_type'] === 'mysql' ? 'required' : '' ?> value="<?= h($values['db_name']) ?>" placeholder="np. nazwa_bazy">
             </div>
             <div>
-              <label for="db_user">Uzytkownik bazy</label>
-              <input id="db_user" name="db_user" type="text" value="<?= h($values['db_user']) ?>">
+              <label for="db_user">Uzytkownik bazy *</label>
+              <input id="db_user" name="db_user" type="text" data-mysql-req="1" <?= $values['db_type'] === 'mysql' ? 'required' : '' ?> value="<?= h($values['db_user']) ?>" placeholder="np. user_bazy">
             </div>
-            <div class="full">
+            <div>
               <label for="db_pass">Haslo bazy</label>
               <input id="db_pass" name="db_pass" type="password" autocomplete="new-password">
             </div>
+            <div>
+              <label for="db_prefix">Prefiks tabel (opcjonalnie)</label>
+              <input id="db_prefix" name="db_prefix" type="text" pattern="^[A-Za-z0-9_]{0,20}$" value="<?= h($values['db_prefix']) ?>" placeholder="bowtie_">
+            </div>
           </div>
+          <script>
+            function toggleDbType(val) {
+              var box = document.getElementById('mysql-fields');
+              var isMysql = val === 'mysql';
+              if (box) box.style.display = isMysql ? 'grid' : 'none';
+              document.querySelectorAll('[data-mysql-req]').forEach(function (el) {
+                el.required = isMysql;
+              });
+            }
+          </script>
 
           <h2>6. Integracja GitHub Actions (opcjonalnie w trybie testowym)</h2>
           <p class="hint">Mozesz zostawic puste na czas testow CMS i uzupelnic pozniej w <code>cms/config/config.php</code>.</p>

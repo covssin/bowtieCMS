@@ -5,7 +5,7 @@ namespace MongoHybrid;
 class ResultSet extends \ArrayObject {
 
     /** Driver */
-    protected Mongo|MongoLite $driver;
+    protected Mongo|MongoLite|MySQL $driver;
 
     /** @var array - Collection docs cache */
     protected array $cache = [];
@@ -15,7 +15,7 @@ class ResultSet extends \ArrayObject {
      * @param $driver
      * @param iterable $documents
      */
-    public function __construct(Mongo|MongoLite $driver, array &$documents) {
+    public function __construct(Mongo|MongoLite|MySQL $driver, array &$documents) {
 
         $this->driver = $driver;
         $this->cache  = [];

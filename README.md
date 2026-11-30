@@ -8,9 +8,11 @@ Lekki starter **Astro 5 + Tailwind CSS v4 + Cockpit CMS v2.14.1** przeznaczony d
 
 ### Wymagania hostingu testowego
 * **PHP >= 8.3.0** (wymagane przez wbudowany Cockpit CMS v2.14.1)
-* Rozszerzenia PHP: `pdo`, `pdo_sqlite`, `curl`, `fileinfo`, `gd`, `openssl`, `json`, `zip`
+* Rozszerzenia PHP: `pdo`, `pdo_sqlite`, `pdo_mysql` (jeśli wybierasz MySQL/MariaDB), `curl`, `fileinfo`, `gd`, `openssl`, `json`, `zip`
 * Serwer **Apache** z włączonym `mod_rewrite` (`.htaccess`)
-* Opcjonalnie: baza **MariaDB** (do testu połączenia PDO; sam Cockpit CMS v2 działa od razu na wbudowanej bazie SQLite/MongoLite w `cms/storage/data/`)
+* **Baza danych (do wyboru podczas instalacji):**
+  * **Pliki projektu (SQLite / MongoLite)** w `cms/storage/data/` — zero konfiguracji,
+  * **MySQL / MariaDB na hostingu** — wszystkie kolekcje, użytkownicy, role i zasoby CMS zapisywane są przez wbudowany sterownik `MongoHybrid\MySQL` bezpośrednio w bazie na hostingu.
 
 ### Krok 1: Wgranie plików CMS na hosting
 Wgraj cały katalog `cms/` do katalogu głównego domeny testowej (np. `public_html/cms/`).
@@ -31,7 +33,8 @@ Upewnij się, że katalogi robocze mają prawa zapisu (`0755` lub `0775`):
    * **Nazwa firmy, domena, opcjonalne logo (SVG/PNG/WebP), kolor HEX i dane kontaktowe do stopki**
    * **Konto administratora** (pełny dostęp do Cockpit CMS)
    * **Konto testowe klienta** (domyślnie zaznaczone — tworzy konto z ograniczoną rolą `klient`, która widzi tylko *Treści → Podstrony* oraz *Zasoby*)
-   * **MariaDB** oraz **GitHub Actions** — na potrzeby testów CMS na hostingu testowym są **opcjonalne** (możesz je zostawić odznaczone/puste i uzupełnić później).
+   * **Wybór bazy danych CMS** — wybierz między bazą w plikach projektu (`SQLite`) a zewnętrzną bazą **MySQL / MariaDB** na hostingu (host, port, nazwa bazy, użytkownik, hasło i prefiks tabel)
+   * **GitHub Actions** — na potrzeby testów CMS na hostingu testowym jest **opcjonalne** (możesz je zostawić puste i uzupełnić później).
 3. Zatwierdź formularz. Kreator automatycznie:
    * zapisze `cms/config/config.php`,
    * utworzy konto administratora, rolę `klient`, rolę read-only `bowtie_api`, klucz API oraz startową podstronę `home`,

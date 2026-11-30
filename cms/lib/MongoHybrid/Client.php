@@ -4,7 +4,7 @@ namespace MongoHybrid;
 
 class Client {
 
-    protected Mongo|MongoLite $driver;
+    protected Mongo|MongoLite|MySQL $driver;
     public ?string $type = null;
 
     public function __construct(string $server, array $options = [], array $driverOptions = []) {
@@ -21,6 +21,11 @@ class Client {
                 $this->driver = new MongoLite($server, $options);
                 $this->type = 'mongolite';
                 break;
+            case 'mysql':
+            case 'mariadb':
+                $this->driver = new MySQL($server, $options, $driverOptions);
+                $this->type = 'mysql';
+                break;
             default:
                 throw new \Exception("Unsupported scheme: {$scheme}");
         }
@@ -34,8 +39,8 @@ class Client {
         return $this->driver->renameCollection($name, $newname, $db);
     }
 
-    public function save(string $collection, array &$data): mixed {
-        return $this->driver->save($collection, $data);
+    public function save(string $collection, array &$data, bool $create = false): mixed {
+        return $this->driver->save($collection, $data, $create);
     }
 
     public function insert(string $collection, array &$doc): mixed {
