@@ -1,0 +1,326 @@
+---
+import {
+  formatCopyrightText,
+  getFrontendStrings,
+  getLocalePrefix,
+  getTranslationConfig,
+  normalizeSlug,
+  resolveThemeDesign,
+  sanitizeInlineHtml,
+  type LocaleSwitchItem,
+  type NavLinkItem,
+  type SiteMeta,
+  type ThemeBuilderWidget,
+} from '../lib/cockpit';
+
+interface Props {
+  widget: ThemeBuilderWidget;
+  siteMeta: SiteMeta;
+  navItems: NavLinkItem[];
+  currentSlug?: string;
+  isDark?: boolean;
+  zone: 'header' | 'footer';
+  locale?: string;
+  alternateLocales?: LocaleSwitchItem[];
+}
+
+const {
+  widget,
+  siteMeta,
+  navItems,
+  currentSlug = '',
+  isDark = false,
+  zone,
+  locale,
+  alternateLocales = [],
+} = Astro.props;
+const trCfg = getTranslationConfig(siteMeta);
+const activeLocale = locale || trCfg.defaultLocale;
+const homeHref = getLocalePrefix(activeLocale, trCfg.defaultLocale) || '/';
+const ui = getFrontendStrings(activeLocale);
+const s = widget.settings ?? {};
+const design = resolveThemeDesign(siteMeta);
+const logoUrl = design.identity.logoUrl;
+const blogSlug = normalizeSlug(siteMeta.blog?.slug) || 'blog';
+const normalizedCurrent = normalizeSlug(currentSlug) || 'home';
+
+const isNavItemActive = (itemSlug: string) =>
+  normalizedCurrent === itemSlug || (itemSlug === blogSlug && normalizedCurrent.startsWith(`${blogSlug}/`));
+
+const navGapClass = s.gap === 'sm' ? 'gap-4' : s.gap === 'lg' ? 'gap-8' : 'gap-6';
+const navStyle = typeof s.style === 'string' ? s.style : 'underline';
+
+const btnVariant = typeof s.variant === 'string' ? s.variant : 'primary';
+const btnClass =
+  btnVariant === 'outline'
+    ? isDark
+      ? 'border border-white/60 text-white hover:bg-white/10'
+      : 'border border-slate-300 text-slate-800 hover:border-primary hover:text-primary'
+    : btnVariant === 'dark'
+      ? 'bg-slate-900 text-white hover:bg-slate-800'
+      : btnVariant === 'light'
+        ? 'bg-white text-slate-900 hover:bg-slate-100'
+        : 'bg-primary text-white hover:opacity-90';
+
+const mutedTextClass = isDark ? 'text-white/80 hover:text-white' : 'text-slate-600 hover:text-primary';
+const headingClass = isDark ? 'text-white' : 'text-slate-900';
+
+const email = siteMeta.contact?.email || '';
+const phone = siteMeta.contact?.phone || '';
+const address = siteMeta.contact?.address || '';
+const logoHeight = Number(s.logoHeight) > 0 ? Math.max(20, Math.min(80, Number(s.logoHeight))) : 36;
+
+const customMenuLinks =
+  s.source === 'custom' && Array.isArray(s.customLinks)
+    ? (s.customLinks as Array<{ label?: string; url?: string }>)
+        .filter((l) => l && typeof l.label === 'string' && typeof l.url === 'string' && l.label.trim() && l.url.trim())
+        .map((l) => ({ label: l.label!.trim(), href: l.url!.trim() }))
+    : navItems.map((i) => ({ label: i.title, href: i.href }));
+
+const socialLinks = Array.isArray(s.links)
+  ? (s.links as Array<{ network?: string; label?: string; url?: string }>).filter(
+      (l) => l && typeof l.url === 'string' && l.url.trim() !== ''
+    )
+  : [];
+
+const htmlOutput = sanitizeInlineHtml(s.content);
+---
+
+{widget.type === 'logo' && (
+  <a
+    href={homeHref}
+    class:list={[
+      'flex items-center gap-3 no-underline focus:outline-none focus-visible:ring-2 focus-visible:ring-primary',
+      headingClass,
+    ]}
+  >
+    {s.showLogo !== false && (
+      logoUrl ? (
+        <img
+          src={logoUrl}
+          alt={siteMeta.company_name}
+          style={`height: ${logoHeight}px;`}
+          class="w-auto max-w-[190px] object-contain"
+          loading="eager"
+          decoding="async"
+        />
+      ) : (
+        <span class="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-primary text-sm font-bold text-white">
+          {siteMeta.company_name.slice(0, 2).toUpperCase()}
+        </span>
+      )
+    )}
+    {s.showTitle !== false && (
+      <span class="text-lg font-semibold tracking-tight">{siteMeta.company_name}</span>
+    )}
+  </a>
+)}
+
+{widget.type === 'nav' && navItems.length > 0 && (
+  <>
+    <nav aria-label={ui.mainNavLabel} class:list={['hidden items-center md:flex', navGapClass]}>
+      {navItems.map((item) => {
+        const isActive = isNavItemActive(item.slug);
+        return (
+          <a
+            href={item.href}
+            aria-current={isActive ? 'page' : undefined}
+            class:list={[
+              'whitespace-nowrap text-sm font-medium transition-colors',
+              navStyle === 'pills'
+                ? isActive
+                  ? 'rounded-full bg-primary px-3.5 py-1.5 text-white'
+                  : `rounded-full px-3 py-1.5 ${mutedTextClass}`
+                : navStyle === 'plain'
+                  ? isActive
+                    ? isDark ? 'font-semibold text-white' : 'font-semibold text-primary'
+                    : mutedTextClass
+                  : isActive
+                    ? isDark
+                      ? 'text-white underline decoration-2 underline-offset-8'
+                      : 'text-primary underline decoration-2 underline-offset-8'
+                    : mutedTextClass,
+            ]}
+          >
+            {item.title}
+          </a>
+        );
+      })}
+    </nav>
+
+    <button
+      type="button"
+      class:list={[
+        'inline-flex items-center justify-center rounded-lg border p-2 md:hidden',
+        isDark ? 'border-white/30 text-white hover:bg-white/10' : 'border-slate-300 text-slate-700 hover:bg-slate-100',
+      ]}
+      aria-expanded="false"
+      aria-controls="mobile-nav"
+      aria-label={ui.openMenu}
+      data-mobile-menu-toggle
+    >
+      <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+      </svg>
+    </button>
+  </>
+)}
+
+{widget.type === 'button' && (
+  <div class={zone === 'footer' ? 'space-y-2' : ''}>
+    {zone === 'footer' && typeof s.heading === 'string' && s.heading.trim() !== '' && (
+      <p class:list={['text-sm font-semibold', headingClass]}>{s.heading}</p>
+    )}
+    <a
+      href={typeof s.url === 'string' && s.url.trim() !== '' ? s.url.trim() : '/kontakt'}
+      target={s.newTab ? '_blank' : undefined}
+      rel={s.newTab ? 'noopener noreferrer' : undefined}
+      class:list={['inline-flex items-center justify-center whitespace-nowrap rounded-lg px-4 py-2 text-sm font-semibold transition', btnClass]}
+    >
+      {typeof s.text === 'string' && s.text.trim() !== '' ? s.text.trim() : 'Skontaktuj się'}
+    </a>
+  </div>
+)}
+
+{widget.type === 'contact' && (email || phone || address) && (
+  <div class={zone === 'footer' ? 'space-y-1.5 text-sm' : 'flex flex-wrap items-center gap-4 text-xs sm:text-sm'}>
+    {zone === 'footer' && typeof s.heading === 'string' && s.heading.trim() !== '' && (
+      <p class:list={['mb-2 text-sm font-semibold', headingClass]}>{s.heading}</p>
+    )}
+    {s.showEmail !== false && email && (
+      <a href={`mailto:${email}`} class:list={['block transition-colors', mutedTextClass]}>
+        {email}
+      </a>
+    )}
+    {s.showPhone !== false && phone && (
+      <a href={`tel:${phone.replace(/\s+/g, '')}`} class:list={['block transition-colors', mutedTextClass]}>
+        {phone}
+      </a>
+    )}
+    {s.showAddress && address && (
+      <span class:list={['block', isDark ? 'text-white/75' : 'text-slate-600']}>{address}</span>
+    )}
+  </div>
+)}
+
+{widget.type === 'html' && (htmlOutput !== '' || (typeof s.heading === 'string' && s.heading.trim() !== '')) && (
+  <div class="space-y-1.5 text-sm">
+    {typeof s.heading === 'string' && s.heading.trim() !== '' && (
+      <p class:list={['text-sm font-semibold', headingClass]}>{s.heading}</p>
+    )}
+    {htmlOutput !== '' && (
+      <div class:list={['leading-relaxed', isDark ? 'text-white/85' : 'text-slate-700']} set:html={htmlOutput} />
+    )}
+  </div>
+)}
+
+{widget.type === 'social' && socialLinks.length > 0 && (
+  <div class={zone === 'footer' ? 'space-y-2' : ''}>
+    {zone === 'footer' && typeof s.heading === 'string' && s.heading.trim() !== '' && (
+      <p class:list={['text-sm font-semibold', headingClass]}>{s.heading}</p>
+    )}
+    <div class="flex flex-wrap items-center gap-2">
+      {socialLinks.map((lnk) => (
+        <a
+          href={lnk.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          class:list={[
+            'inline-flex items-center rounded-full border px-3 py-1 text-xs font-medium transition',
+            isDark
+              ? 'border-white/25 text-white/90 hover:border-white hover:text-white'
+              : 'border-slate-300 text-slate-700 hover:border-primary hover:text-primary',
+          ]}
+        >
+          {lnk.label || lnk.network || 'Link'}
+        </a>
+      ))}
+    </div>
+  </div>
+)}
+
+{widget.type === 'brand' && (
+  <div class="space-y-2">
+    {s.showLogo && logoUrl && (
+      <img src={logoUrl} alt={siteMeta.company_name} class="h-8 w-auto object-contain" loading="lazy" decoding="async" />
+    )}
+    {s.showName !== false && (
+      <p class:list={['text-base font-semibold', headingClass]}>{siteMeta.company_name}</p>
+    )}
+    {typeof s.description === 'string' && s.description.trim() !== '' && (
+      <p class:list={['max-w-sm text-sm leading-relaxed', isDark ? 'text-white/75' : 'text-slate-600']}>
+        {s.description.trim()}
+      </p>
+    )}
+    {s.showAddress !== false && address && (
+      <p class:list={['text-sm', isDark ? 'text-white/70' : 'text-slate-600']}>{address}</p>
+    )}
+  </div>
+)}
+
+{widget.type === 'menu' && customMenuLinks.length > 0 && (
+  <div class="space-y-2">
+    {typeof s.heading === 'string' && s.heading.trim() !== '' && (
+      <p class:list={['text-sm font-semibold', headingClass]}>{s.heading}</p>
+    )}
+    <ul class="space-y-1.5 text-sm">
+      {customMenuLinks.map((lnk) => (
+        <li>
+          <a href={lnk.href} class:list={['transition-colors', mutedTextClass]}>
+            {lnk.label}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+)}
+
+{widget.type === 'copyright' && (
+  <p class:list={['text-xs', isDark ? 'text-white/70' : 'text-slate-500']}>
+    {formatCopyrightText(s.text, siteMeta.company_name)}
+  </p>
+)}
+
+{widget.type === 'theme_toggle' && design.colors.darkMode.enabled && (
+  <button
+    type="button"
+    data-site-theme-toggle="1"
+    aria-label="Przełącz tryb jasny / ciemny"
+    title="Przełącz tryb jasny / ciemny"
+    class:list={[
+      'inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-medium transition cursor-pointer',
+      isDark
+        ? 'border-white/25 text-white hover:bg-white/10'
+        : 'border-slate-300 text-slate-700 hover:border-primary hover:text-primary',
+    ]}
+  >
+    <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+      <circle cx="12" cy="12" r="4" />
+      <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+    </svg>
+    {s.showLabel && <span>Motyw</span>}
+  </button>
+)}
+
+{widget.type === 'lang_switcher' && alternateLocales.length > 1 && (
+  <nav aria-label={ui.languageLabel} class="inline-flex items-center rounded-full border p-0.5 text-xs font-semibold" style={isDark ? 'border-color: rgba(255,255,255,0.25);' : 'border-color: rgba(148,163,184,0.45);'}>
+    {alternateLocales.map((alt) => (
+      <a
+        href={alt.href}
+        hreflang={alt.code}
+        aria-current={alt.active ? 'page' : undefined}
+        title={alt.name}
+        class:list={[
+          'rounded-full px-2.5 py-0.5 uppercase transition-colors no-underline',
+          alt.active
+            ? 'bg-primary text-white'
+            : isDark
+              ? 'text-white/80 hover:text-white'
+              : 'text-slate-600 hover:text-primary',
+        ]}
+      >
+        {alt.code}
+      </a>
+    ))}
+  </nav>
+)}

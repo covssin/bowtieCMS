@@ -22,6 +22,13 @@ return [
       'content/pages/update' => true,
       'content/pages/publish' => true,
       'content/pages/delete' => false,
+      'content/posts/read' => true,
+      'content/posts/create' => true,
+      'content/posts/update' => true,
+      'content/posts/publish' => true,
+      'content/posts/delete' => false,
+      'blog/settings' => true,
+      'theme/builder' => true,
     ],
   ],
 ];

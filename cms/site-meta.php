@@ -52,15 +52,79 @@ if ($providedKey === '' || !hash_equals((string) $bowtie['api_key'], $providedKe
 
 $meta = is_array($bowtie['site_meta'] ?? null) ? $bowtie['site_meta'] : [];
 
+$blogAddonDir = __DIR__ . '/addons/Blog';
+$blogSettingsFile = __DIR__ . '/storage/data/blog.settings.php';
+$blogSaved = is_file($blogSettingsFile) ? @include($blogSettingsFile) : [];
+if (!is_array($blogSaved)) {
+    $blogSaved = [];
+}
+$blogSlug = preg_replace('/[^a-z0-9-]+/', '-', strtolower(trim((string) ($blogSaved['slug'] ?? 'blog'))));
+$blogSlug = trim((string) $blogSlug, '-') ?: 'blog';
+
+$themeLayoutFile = __DIR__ . '/storage/data/theme.layout.php';
+$themeLayout = is_file($themeLayoutFile) ? @include($themeLayoutFile) : null;
+$themeDesign = (is_array($themeLayout) && is_array($themeLayout['design'] ?? null)) ? $themeLayout['design'] : [];
+
+$translationsSettingsFile = __DIR__ . '/storage/data/translations.settings.php';
+$translationsSaved = is_file($translationsSettingsFile) ? @include($translationsSettingsFile) : [];
+if (!is_array($translationsSaved)) {
+    $translationsSaved = [];
+}
+$trDefaultLocale = strtolower(preg_replace('/[^a-z0-9-]/i', '', (string) ($translationsSaved['default_locale'] ?? 'pl'))) ?: 'pl';
+$trDefaultName = trim(strip_tags((string) ($translationsSaved['default_name'] ?? 'Polski'))) ?: strtoupper($trDefaultLocale);
+$trLanguages = [];
+$trRawLangs = is_array($translationsSaved['languages'] ?? null)
+    ? $translationsSaved['languages']
+    : [['code' => 'en', 'name' => 'English', 'enabled' => true]];
+foreach ($trRawLangs as $entry) {
+    if (!is_array($entry) || (isset($entry['enabled']) && !$entry['enabled'])) {
+        continue;
+    }
+    $code = strtolower(preg_replace('/[^a-z0-9-]/i', '', (string) ($entry['code'] ?? '')));
+    if ($code === '' || $code === $trDefaultLocale || $code === 'default') {
+        continue;
+    }
+    $name = trim(strip_tags((string) ($entry['name'] ?? ''))) ?: strtoupper($code);
+    $trLanguages[] = ['code' => $code, 'name' => $name];
+}
+
+$effectivePrimary = (string) ($themeDesign['colors']['light']['primary'] ?? $meta['primary_color'] ?? '#467099');
+if (!preg_match('/^#[0-9A-Fa-f]{6}$/', $effectivePrimary)) {
+    $effectivePrimary = '#467099';
+}
+
+$effectiveLogo = (string) ($meta['logo'] ?? '');
+if (!empty($themeDesign['identity']['logo']['path'])) {
+    $effectiveLogo = (string) $themeDesign['identity']['logo']['path'];
+} elseif (!empty($themeDesign['identity']['logo']) && is_string($themeDesign['identity']['logo'])) {
+    $effectiveLogo = (string) $themeDesign['identity']['logo'];
+} elseif (!empty($themeDesign['identity']['logoUrl'])) {
+    $effectiveLogo = (string) $themeDesign['identity']['logoUrl'];
+}
+
 $response = [
     'company_name' => (string) ($meta['company_name'] ?? 'bowtieCMS'),
     'domain' => (string) ($meta['domain'] ?? ''),
-    'logo' => (string) ($meta['logo'] ?? ''),
-    'primary_color' => (string) ($meta['primary_color'] ?? '#467099'),
+    'logo' => $effectiveLogo,
+    'primary_color' => $effectivePrimary,
     'contact' => [
         'email' => (string) ($meta['contact_email'] ?? ''),
         'phone' => (string) ($meta['contact_phone'] ?? ''),
         'address' => (string) ($meta['contact_address'] ?? ''),
+    ],
+    'blog' => [
+        'enabled' => is_dir($blogAddonDir),
+        'type_name' => trim((string) ($blogSaved['type_name'] ?? '')) ?: 'Wpisy blogowe',
+        'singular_name' => trim((string) ($blogSaved['singular_name'] ?? '')) ?: 'Wpis',
+        'slug' => $blogSlug,
+        'show_in_nav' => (bool) ($blogSaved['show_in_nav'] ?? true),
+        'words_per_minute' => max(100, min(400, (int) ($blogSaved['words_per_minute'] ?? 200))),
+    ],
+    'theme_layout' => is_array($themeLayout) ? $themeLayout : null,
+    'translations' => [
+        'default_locale' => $trDefaultLocale,
+        'default_name' => $trDefaultName,
+        'languages' => $trLanguages,
     ],
 ];
 

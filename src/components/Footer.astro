@@ -1,42 +1,110 @@
 ---
-import type { SiteMeta } from '../lib/cockpit';
+import ThemeWidget from './ThemeWidget.astro';
+import {
+  buildSiteNavLinks,
+  hasThemeRowWidgets,
+  resolveThemeRowPresentation,
+  type LocaleSwitchItem,
+  type PageEntry,
+  type SiteMeta,
+  type ThemeBuilderRow,
+} from '../lib/cockpit';
 
 interface Props {
   siteMeta: SiteMeta;
+  pages?: PageEntry[];
+  locale?: string;
+  alternateLocales?: LocaleSwitchItem[];
 }
 
-const { siteMeta } = Astro.props;
-const currentYear = new Date().getFullYear();
-const { email, phone, address } = siteMeta.contact ?? {};
-const hasContact = Boolean(email || phone || address);
+const { siteMeta, pages = [], locale, alternateLocales = [] } = Astro.props;
+const navItems = buildSiteNavLinks(siteMeta, pages, locale);
+const primaryColor = siteMeta.primary_color || '#467099';
+const footerConfig = siteMeta.theme_layout?.footer;
+
+const fallbackMainRow: ThemeBuilderRow = {
+  enabled: true,
+  bg: 'muted',
+  bgColor: '#f8fafc',
+  textColor: 'auto',
+  padding: 'md',
+  width: 'default',
+  bordered: true,
+  slots: {
+    left: [{ id: 'ftr-brand-default', type: 'brand', settings: { showLogo: false, showName: true, description: '', showAddress: true } }],
+    center: [],
+    right: [{ id: 'ftr-contact-default', type: 'contact', settings: { heading: '', showEmail: true, showPhone: true, showAddress: false } }],
+  },
+};
+
+const fallbackBottomRow: ThemeBuilderRow = {
+  enabled: true,
+  bg: 'muted',
+  bgColor: '#f8fafc',
+  textColor: 'auto',
+  padding: 'sm',
+  width: 'default',
+  bordered: true,
+  slots: {
+    left: [{ id: 'ftr-copy-default', type: 'copyright', settings: { text: '© {year} {company}. Wszelkie prawa zastrzeżone.' } }],
+    center: [],
+    right: [],
+  },
+};
+
+const configuredRows = (['top', 'main', 'bottom'] as const)
+  .map((key) => ({
+    key,
+    row: footerConfig?.rows?.[key] ?? null,
+  }))
+  .filter((entry): entry is { key: 'top' | 'main' | 'bottom'; row: ThemeBuilderRow } => hasThemeRowWidgets(entry.row));
+
+const rowsToRender = footerConfig
+  ? configuredRows
+  : [
+      { key: 'main' as const, row: fallbackMainRow },
+      { key: 'bottom' as const, row: fallbackBottomRow },
+    ];
 ---
 
-<footer class="border-t border-slate-200 bg-slate-50 text-slate-600">
-  <div class="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8">
-    <div class="flex flex-col justify-between gap-6 md:flex-row md:items-start">
-      <div>
-        <p class="text-base font-semibold text-slate-900">{siteMeta.company_name}</p>
-        {address && <p class="mt-1 text-sm text-slate-600">{address}</p>}
-      </div>
+<footer>
+  {rowsToRender.map(({ row }) => {
+    const pres = resolveThemeRowPresentation(row, primaryColor, 'footer');
+    const slotList = (['left', 'center', 'right'] as const).filter(
+      (sKey) => Array.isArray(row.slots[sKey]) && row.slots[sKey].length > 0
+    );
+    const gridColsClass =
+      slotList.length === 3
+        ? 'grid gap-8 md:grid-cols-3'
+        : slotList.length === 2
+          ? 'grid gap-8 md:grid-cols-2'
+          : 'grid gap-6 grid-cols-1';
 
-      {hasContact && (
-        <div class="flex flex-col gap-1.5 text-sm md:text-right">
-          {email && (
-            <a href={`mailto:${email}`} class="text-slate-700 hover:text-primary">
-              {email}
-            </a>
-          )}
-          {phone && (
-            <a href={`tel:${phone.replace(/\s+/g, '')}`} class="text-slate-700 hover:text-primary">
-              {phone}
-            </a>
-          )}
+    return (
+      <div class={pres.rowClass} style={pres.rowStyle || undefined}>
+        <div class:list={[pres.containerClass, gridColsClass]}>
+          {slotList.map((sKey, idx) => (
+            <div
+              class:list={[
+                'space-y-4',
+                slotList.length === 2 && idx === 1 ? 'md:text-right md:flex md:flex-col md:items-end' : '',
+              ]}
+            >
+              {row.slots[sKey].map((widget) => (
+                <ThemeWidget
+                  widget={widget}
+                  siteMeta={siteMeta}
+                  navItems={navItems}
+                  isDark={pres.isDark}
+                  zone="footer"
+                  locale={locale}
+                  alternateLocales={alternateLocales}
+                />
+              ))}
+            </div>
+          ))}
         </div>
-      )}
-    </div>
-
-    <div class="mt-8 border-t border-slate-200 pt-6 text-xs text-slate-500">
-      <p>&copy; {currentYear} {siteMeta.company_name}. Wszelkie prawa zastrzeżone.</p>
-    </div>
-  </div>
+      </div>
+    );
+  })}
 </footer>

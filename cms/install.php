@@ -379,9 +379,10 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST' && $failedChecks === []) {
                     $apiRole = [
                         'appid' => 'bowtie_api',
                         'name' => 'bowtieCMS API (Read-only)',
-                        'info' => 'Tylko odczyt opublikowanych podstron dla builda Astro SSG',
+                        'info' => 'Tylko odczyt opublikowanych podstron i wpisow dla builda Astro SSG',
                         'permissions' => [
                             'content/pages/read' => true,
+                            'content/posts/read' => true,
                         ],
                         'expressions' => [],
                         '_created' => $now,

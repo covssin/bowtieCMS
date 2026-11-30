@@ -1,0 +1,145 @@
+---
+import PageView from '../components/views/PageView.astro';
+import BlogIndexView from '../components/views/BlogIndexView.astro';
+import BlogPostView from '../components/views/BlogPostView.astro';
+import {
+  DEFAULT_BLOG_SETTINGS,
+  fetchBlogPosts,
+  fetchCollection,
+  fetchSiteMeta,
+  getTranslationConfig,
+  normalizeSlug,
+  resolveEntryLocalizedSlug,
+  type PageEntry,
+  type PostEntry,
+  type SiteMeta,
+} from '../lib/cockpit';
+
+export async function getStaticPaths() {
+  const [siteMeta, pages, posts] = await Promise.all([
+    fetchSiteMeta(),
+    fetchCollection<PageEntry>('pages'),
+    fetchBlogPosts(),
+  ]);
+
+  const { defaultLocale, languages } = getTranslationConfig(siteMeta);
+  const blogMeta = siteMeta.blog ?? DEFAULT_BLOG_SETTINGS;
+  const blogSlug = normalizeSlug(blogMeta.slug) || 'blog';
+  const hasBlog = blogMeta.enabled || posts.length > 0;
+  const langCodes = new Set(languages.map((l) => l.code));
+
+  type RouteEntry = {
+    params: { slug: string };
+    props: {
+      kind: 'page' | 'blog-index' | 'blog-post';
+      locale: string;
+      siteMeta: SiteMeta;
+      pages: PageEntry[];
+      posts: PostEntry[];
+      rawPage?: PageEntry;
+      rawPost?: PostEntry;
+      blogSlug: string;
+      postSlug?: string;
+      isHome?: boolean;
+    };
+  };
+
+  const routes: RouteEntry[] = [];
+  const usedPaths = new Set<string>();
+  const homePage = pages.find((p) => normalizeSlug(p.slug) === 'home');
+
+  const pushRoute = (entry: RouteEntry) => {
+    if (usedPaths.has(entry.params.slug)) return;
+    usedPaths.add(entry.params.slug);
+    routes.push(entry);
+  };
+
+  // 1. Domyslny jezyk (bez prefiksu)
+  for (const page of pages) {
+    const slug = normalizeSlug(page.slug);
+    if (!slug || slug === 'home' || slug === blogSlug || langCodes.has(slug)) continue;
+    pushRoute({
+      params: { slug },
+      props: { kind: 'page', locale: defaultLocale, siteMeta, pages, posts, rawPage: page, blogSlug },
+    });
+  }
+
+  if (hasBlog) {
+    pushRoute({
+      params: { slug: blogSlug },
+      props: { kind: 'blog-index', locale: defaultLocale, siteMeta, pages, posts, blogSlug },
+    });
+    for (const post of posts) {
+      const postSlug = normalizeSlug(post.slug);
+      if (!postSlug) continue;
+      pushRoute({
+        params: { slug: `${blogSlug}/${postSlug}` },
+        props: { kind: 'blog-post', locale: defaultLocale, siteMeta, pages, posts, rawPost: post, blogSlug, postSlug },
+      });
+    }
+  }
+
+  // 2. Wlaczone dodatkowe jezyki (np. en -> /en, /en/offer, /en/blog, /en/blog/slug)
+  for (const lang of languages) {
+    pushRoute({
+      params: { slug: lang.code },
+      props: { kind: 'page', locale: lang.code, siteMeta, pages, posts, rawPage: homePage, blogSlug, isHome: true },
+    });
+
+    for (const page of pages) {
+      const baseSlug = normalizeSlug(page.slug);
+      if (!baseSlug || baseSlug === 'home') continue;
+      const locSlug = resolveEntryLocalizedSlug(page, lang.code, defaultLocale);
+      if (!locSlug || locSlug === 'home' || locSlug === blogSlug) continue;
+      pushRoute({
+        params: { slug: `${lang.code}/${locSlug}` },
+        props: { kind: 'page', locale: lang.code, siteMeta, pages, posts, rawPage: page, blogSlug },
+      });
+    }
+
+    if (hasBlog) {
+      pushRoute({
+        params: { slug: `${lang.code}/${blogSlug}` },
+        props: { kind: 'blog-index', locale: lang.code, siteMeta, pages, posts, blogSlug },
+      });
+      for (const post of posts) {
+        const postSlug = resolveEntryLocalizedSlug(post, lang.code, defaultLocale);
+        if (!postSlug) continue;
+        pushRoute({
+          params: { slug: `${lang.code}/${blogSlug}/${postSlug}` },
+          props: { kind: 'blog-post', locale: lang.code, siteMeta, pages, posts, rawPost: post, blogSlug, postSlug },
+        });
+      }
+    }
+  }
+
+  return routes;
+}
+
+interface Props {
+  kind: 'page' | 'blog-index' | 'blog-post';
+  locale: string;
+  siteMeta: SiteMeta;
+  pages: PageEntry[];
+  posts: PostEntry[];
+  rawPage?: PageEntry;
+  rawPost?: PostEntry;
+  blogSlug: string;
+  postSlug?: string;
+  isHome?: boolean;
+}
+
+const { kind, locale, siteMeta, pages, posts, rawPage, rawPost, blogSlug, postSlug = '', isHome = false } = Astro.props;
+---
+
+{kind === 'page' && (
+  <PageView siteMeta={siteMeta} pages={pages} rawPage={rawPage} locale={locale} isHome={isHome} />
+)}
+
+{kind === 'blog-index' && (
+  <BlogIndexView siteMeta={siteMeta} pages={pages} posts={posts} blogSlug={blogSlug} locale={locale} />
+)}
+
+{kind === 'blog-post' && rawPost && (
+  <BlogPostView siteMeta={siteMeta} pages={pages} rawPost={rawPost} blogSlug={blogSlug} postSlug={postSlug} locale={locale} />
+)}

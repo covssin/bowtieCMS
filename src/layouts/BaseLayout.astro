@@ -1,7 +1,16 @@
 ---
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import type { PageEntry, SiteMeta } from '../lib/cockpit';
+import {
+  buildGoogleFontsUrl,
+  formatFontFamilyCss,
+  getFrontendStrings,
+  getTranslationConfig,
+  resolveThemeDesign,
+  type LocaleSwitchItem,
+  type PageEntry,
+  type SiteMeta,
+} from '../lib/cockpit';
 import '../styles/global.css';
 
 interface Props {
@@ -11,6 +20,8 @@ interface Props {
   pages?: PageEntry[];
   currentSlug?: string;
   canonicalPath?: string;
+  locale?: string;
+  alternateLocales?: LocaleSwitchItem[];
 }
 
 const {
@@ -20,26 +31,111 @@ const {
   pages = [],
   currentSlug = '',
   canonicalPath = '/',
+  locale,
+  alternateLocales = [],
 } = Astro.props;
+const trCfg = getTranslationConfig(siteMeta);
+const activeLocale = locale || trCfg.defaultLocale;
+const ui = getFrontendStrings(activeLocale);
 
-const primaryColor = /^#[0-9A-Fa-f]{6}$/.test(siteMeta.primary_color)
-  ? siteMeta.primary_color
-  : '#467099';
+const design = resolveThemeDesign(siteMeta);
+const light = design.colors.light;
+const dark = design.colors.darkMode;
+const typo = design.typography;
+const faviconUrl = design.identity.faviconUrl;
+const resolvedFavicon = faviconUrl || '/favicon.svg';
+const googleFontsUrl = buildGoogleFontsUrl(typo);
+
+const bodyFontCss = formatFontFamilyCss(typo.body.font);
+const headingCss = (level: 'h1' | 'h2' | 'h3' | 'h4' | 'h5') => {
+  const item = typo[level];
+  return [
+    `--${level}-font: ${formatFontFamilyCss(item.font, typo.body.font)};`,
+    `--${level}-size: ${item.size}px;`,
+    `--${level}-lh: ${item.lineHeight};`,
+    `--${level}-weight: ${item.weight};`,
+  ].join(' ');
+};
+
+const themeCssVars = `
+:root {
+  --color-primary: ${light.primary};
+  --color-secondary: ${light.secondary};
+  --site-bg: ${light.background};
+  --site-surface: ${light.surface};
+  --site-text: ${light.text};
+  --site-muted: ${light.muted};
+  --font-body: ${bodyFontCss};
+  --body-size: ${typo.body.size}px;
+  --body-lh: ${typo.body.lineHeight};
+  --body-weight: ${typo.body.weight};
+  ${headingCss('h1')}
+  ${headingCss('h2')}
+  ${headingCss('h3')}
+  ${headingCss('h4')}
+  ${headingCss('h5')}
+}
+${dark.enabled ? `
+html[data-site-theme="dark"] {
+  --color-primary: ${dark.primary};
+  --color-secondary: ${dark.secondary};
+  --site-bg: ${dark.background};
+  --site-surface: ${dark.surface};
+  --site-text: ${dark.text};
+  --site-muted: ${dark.muted};
+}
+` : ''}
+`.trim();
+
+const effectiveSiteMeta: SiteMeta = {
+  ...siteMeta,
+  primary_color: light.primary,
+  logo: design.identity.logoUrl || siteMeta.logo,
+};
 
 const fullTitle = title ? `${title} | ${siteMeta.company_name}` : siteMeta.company_name;
 const canonicalUrl = siteMeta.domain
   ? new URL(canonicalPath, siteMeta.domain).toString()
   : null;
+const initialAttrTheme = dark.enabled && dark.defaultMode === 'dark' ? 'dark' : 'light';
 ---
 
 <!doctype html>
-<html lang="pl" style={`--color-primary: ${primaryColor};`}>
+<html lang={activeLocale} data-site-theme={initialAttrTheme}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     {description && <meta name="description" content={description} />}
     {canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
+    {alternateLocales.length > 1 && alternateLocales.map((alt) => (
+      <link rel="alternate" hreflang={alt.code} href={siteMeta.domain ? new URL(alt.href, siteMeta.domain).toString() : alt.href} />
+    ))}
+    <link rel="icon" type={resolvedFavicon.endsWith('.svg') ? 'image/svg+xml' : undefined} href={resolvedFavicon} />
+    {faviconUrl && <link rel="apple-touch-icon" href={faviconUrl} />}
+    {googleFontsUrl && (
+      <>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link rel="stylesheet" href={googleFontsUrl} />
+      </>
+    )}
+    <style is:inline set:html={themeCssVars}></style>
+    {dark.enabled && (
+      <script is:inline define:vars={{ defaultMode: dark.defaultMode }}>
+        (function(){
+          try {
+            var stored = localStorage.getItem('bowtie_site_theme');
+            var resolved = (stored === 'light' || stored === 'dark')
+              ? stored
+              : (defaultMode === 'system'
+                ? (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+                : defaultMode);
+            document.documentElement.setAttribute('data-site-theme', resolved === 'dark' ? 'dark' : 'light');
+          } catch (e) {}
+        })();
+      </script>
+    )}
     <meta property="og:title" content={fullTitle} />
     {description && <meta property="og:description" content={description} />}
     <meta property="og:type" content="website" />
@@ -49,15 +145,39 @@ const canonicalUrl = siteMeta.domain
       href="#main-content"
       class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-md focus:bg-primary focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
     >
-      Przejdź do treści
+      {ui.skipToContent}
     </a>
 
-    <Header siteMeta={siteMeta} pages={pages} currentSlug={currentSlug} />
+    <Header
+      siteMeta={effectiveSiteMeta}
+      pages={pages}
+      currentSlug={currentSlug}
+      locale={activeLocale}
+      alternateLocales={alternateLocales}
+    />
 
     <main id="main-content" class="flex-1">
       <slot />
     </main>
 
-    <Footer siteMeta={siteMeta} />
+    <Footer
+      siteMeta={effectiveSiteMeta}
+      pages={pages}
+      locale={activeLocale}
+      alternateLocales={alternateLocales}
+    />
+
+    {dark.enabled && (
+      <script is:inline>
+        document.addEventListener('click', function (ev) {
+          var btn = ev.target && ev.target.closest ? ev.target.closest('[data-site-theme-toggle]') : null;
+          if (!btn) return;
+          var cur = document.documentElement.getAttribute('data-site-theme') === 'dark' ? 'dark' : 'light';
+          var next = cur === 'dark' ? 'light' : 'dark';
+          document.documentElement.setAttribute('data-site-theme', next);
+          try { localStorage.setItem('bowtie_site_theme', next); } catch (e) {}
+        });
+      </script>
+    )}
   </body>
 </html>

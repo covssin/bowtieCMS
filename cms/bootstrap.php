@@ -356,10 +356,28 @@ class Cockpit {
         } else {
 
             $cacheFile = "{$config['paths']['#cache']}/modules.cache.php";
+            $addonDirs = [];
+            foreach ($modulesPaths as $mPath) {
+                $normPath = rtrim(str_replace('\\', '/', (string) $mPath), '/');
+                if (str_ends_with($normPath, '/addons') && is_dir($normPath)) {
+                    foreach (glob($normPath . '/*', GLOB_ONLYDIR) ?: [] as $dirItem) {
+                        $addonDirs[] = $dirItem;
+                    }
+                }
+            }
+            sort($addonDirs);
+            $addonsSig = md5(implode('|', $addonDirs));
+
+            if (file_exists($cacheFile)) {
+                $existingCache = @include($cacheFile);
+                if (!is_array($existingCache) || ($existingCache['addons_sig'] ?? '') !== $addonsSig) {
+                    @unlink($cacheFile);
+                }
+            }
 
             if (!file_exists($cacheFile)) {
 
-                $export  = ['version' => APP_VERSION, 'env' => $envDir, 'dirs' => [], 'autoload' => true];
+                $export  = ['version' => APP_VERSION, 'env' => $envDir, 'addons_sig' => $addonsSig, 'dirs' => [], 'autoload' => true];
 
                 foreach ($modulesPaths as &$dir) {
 

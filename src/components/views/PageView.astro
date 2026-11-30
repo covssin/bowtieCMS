@@ -1,0 +1,64 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SectionRenderer from '../sections/SectionRenderer.astro';
+import {
+  buildAlternateLocales,
+  getFrontendStrings,
+  getLocalePrefix,
+  getTranslationConfig,
+  localizePage,
+  normalizeSlug,
+  type PageEntry,
+  type SiteMeta,
+} from '../../lib/cockpit';
+
+interface Props {
+  siteMeta: SiteMeta;
+  pages: PageEntry[];
+  rawPage?: PageEntry;
+  locale: string;
+  isHome?: boolean;
+}
+
+const { siteMeta, pages, rawPage, locale, isHome = false } = Astro.props;
+const { defaultLocale } = getTranslationConfig(siteMeta);
+const prefix = getLocalePrefix(locale, defaultLocale);
+const ui = getFrontendStrings(locale);
+
+const localizedPage = rawPage ? localizePage(rawPage, locale, defaultLocale) : null;
+const slug = isHome ? 'home' : normalizeSlug(localizedPage?.slug);
+const canonicalPath = isHome ? (prefix || '/') : `${prefix}/${slug}`;
+const alternateLocales = buildAlternateLocales(
+  siteMeta,
+  isHome ? { kind: 'home' } : { kind: 'page', page: rawPage },
+  locale
+);
+const pageTitle = localizedPage?.title || (isHome ? ui.homeFallback : slug);
+const pageDescription = localizedPage?.seoDescription || '';
+---
+
+<BaseLayout
+  title={pageTitle}
+  description={pageDescription}
+  siteMeta={siteMeta}
+  pages={pages}
+  currentSlug={slug}
+  canonicalPath={canonicalPath}
+  locale={locale}
+  alternateLocales={alternateLocales}
+>
+  {localizedPage && Array.isArray(localizedPage.sections) && localizedPage.sections.length > 0 ? (
+    <SectionRenderer sections={localizedPage.sections} />
+  ) : (
+    <section class="py-20">
+      <div class="mx-auto max-w-3xl px-4 text-center sm:px-6 lg:px-8">
+        <h1 class="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
+          {siteMeta.company_name}
+        </h1>
+        <p class="mt-4 text-base text-slate-600">
+          {ui.emptyHomeNotice}
+        </p>
+      </div>
+    </section>
+  )}
+</BaseLayout>

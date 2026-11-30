@@ -1,96 +1,164 @@
 ---
-import { getAssetUrl, normalizeSlug, type PageEntry, type SiteMeta } from '../lib/cockpit';
+import ThemeWidget from './ThemeWidget.astro';
+import {
+  buildSiteNavLinks,
+  DEFAULT_BLOG_SETTINGS,
+  getFrontendStrings,
+  getTranslationConfig,
+  hasThemeRowWidgets,
+  normalizeSlug,
+  resolveThemeRowPresentation,
+  type LocaleSwitchItem,
+  type PageEntry,
+  type SiteMeta,
+  type ThemeBuilderRow,
+} from '../lib/cockpit';
 
 interface Props {
   siteMeta: SiteMeta;
   pages?: PageEntry[];
   currentSlug?: string;
+  locale?: string;
+  alternateLocales?: LocaleSwitchItem[];
 }
 
-const { siteMeta, pages = [], currentSlug = '' } = Astro.props;
-const logoUrl = getAssetUrl(siteMeta.logo);
-
-const navItems = pages
-  .map((page) => {
-    const slug = normalizeSlug(page.slug);
-    return {
-      title: page.title || (slug === 'home' ? 'Strona główna' : slug),
-      slug,
-      href: slug === 'home' ? '/' : `/${slug}`,
-    };
-  })
-  .filter((item) => item.slug !== '')
-  .sort((a, b) => (a.slug === 'home' ? -1 : b.slug === 'home' ? 1 : 0));
-
+const {
+  siteMeta,
+  pages = [],
+  currentSlug = '',
+  locale,
+  alternateLocales = [],
+} = Astro.props;
+const trCfg = getTranslationConfig(siteMeta);
+const activeLocale = locale || trCfg.defaultLocale;
+const ui = getFrontendStrings(activeLocale);
+const navItems = buildSiteNavLinks(siteMeta, pages, activeLocale);
+const blogSlug = normalizeSlug(siteMeta.blog?.slug ?? DEFAULT_BLOG_SETTINGS.slug) || 'blog';
 const normalizedCurrent = normalizeSlug(currentSlug) || 'home';
+const isNavItemActive = (itemSlug: string) =>
+  normalizedCurrent === itemSlug || (itemSlug === blogSlug && normalizedCurrent.startsWith(`${blogSlug}/`));
+
+const headerConfig = siteMeta.theme_layout?.header;
+const isSticky = headerConfig ? Boolean(headerConfig.sticky) : true;
+const primaryColor = siteMeta.primary_color || '#467099';
+
+const fallbackMainRow: ThemeBuilderRow = {
+  enabled: true,
+  bg: 'white',
+  bgColor: '#ffffff',
+  textColor: 'auto',
+  padding: 'md',
+  width: 'default',
+  bordered: true,
+  slots: {
+    left: [{ id: 'hdr-logo-default', type: 'logo', settings: { showLogo: true, showTitle: true, logoHeight: 36 } }],
+    center: [],
+    right: [{ id: 'hdr-nav-default', type: 'nav', settings: { style: 'underline', gap: 'md' } }],
+  },
+};
+
+const activeRows = (['top', 'main', 'bottom'] as const)
+  .map((key) => ({
+    key,
+    row: headerConfig?.rows?.[key] ?? (key === 'main' ? fallbackMainRow : null),
+  }))
+  .filter((entry): entry is { key: 'top' | 'main' | 'bottom'; row: ThemeBuilderRow } => hasThemeRowWidgets(entry.row));
+
+const rowsToRender = activeRows.length > 0 ? activeRows : [{ key: 'main' as const, row: fallbackMainRow }];
+const hasExplicitLangWidget = rowsToRender.some(({ row }) =>
+  [...(row.slots.left || []), ...(row.slots.center || []), ...(row.slots.right || [])].some((w) => w.type === 'lang_switcher')
+);
+const autoLangRowKey = !hasExplicitLangWidget && alternateLocales.length > 1
+  ? (rowsToRender.find((r) => r.key === 'main')?.key ?? rowsToRender[rowsToRender.length - 1]?.key)
+  : null;
 ---
 
-<header class="sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur">
-  <div class="mx-auto flex max-w-6xl items-center justify-between gap-6 px-4 py-4 sm:px-6 lg:px-8">
-    <a href="/" class="flex items-center gap-3 text-slate-900 no-underline focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
-      {logoUrl ? (
-        <img
-          src={logoUrl}
-          alt={siteMeta.company_name}
-          class="h-9 w-auto max-w-[180px] object-contain"
-          loading="eager"
-          decoding="async"
-        />
-      ) : (
-        <span class="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-primary text-sm font-bold text-white">
-          {siteMeta.company_name.slice(0, 2).toUpperCase()}
-        </span>
-      )}
-      <span class="text-lg font-semibold tracking-tight">{siteMeta.company_name}</span>
-    </a>
-
-    {navItems.length > 0 && (
-      <>
-        <nav aria-label="Główna nawigacja" class="hidden items-center gap-6 md:flex">
-          {navItems.map((item) => {
-            const isActive = item.slug === normalizedCurrent;
-            return (
-              <a
-                href={item.href}
-                aria-current={isActive ? 'page' : undefined}
-                class:list={[
-                  'text-sm font-medium transition-colors',
-                  isActive
-                    ? 'text-primary underline decoration-2 underline-offset-8'
-                    : 'text-slate-600 hover:text-primary',
-                ]}
-              >
-                {item.title}
-              </a>
-            );
-          })}
-        </nav>
-
-        <button
-          type="button"
-          class="inline-flex items-center justify-center rounded-lg border border-slate-300 p-2 text-slate-700 hover:bg-slate-100 md:hidden"
-          aria-expanded="false"
-          aria-controls="mobile-nav"
-          aria-label="Otwórz menu"
-          data-mobile-menu-toggle
+<header class:list={[isSticky ? 'sticky top-0 z-40' : 'relative z-40', 'backdrop-blur']}>
+  {rowsToRender.map(({ key: rowKey, row }) => {
+    const pres = resolveThemeRowPresentation(row, primaryColor, 'header');
+    const hasCenter = row.slots.center && row.slots.center.length > 0;
+    return (
+      <div class={pres.rowClass} style={pres.rowStyle || undefined}>
+        <div
+          class:list={[
+            pres.containerClass,
+            hasCenter
+              ? 'flex flex-wrap items-center justify-between gap-4 md:grid md:grid-cols-[1fr_auto_1fr] md:items-center md:gap-6'
+              : 'flex flex-wrap items-center justify-between gap-4 md:gap-6',
+          ]}
         >
-          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
-          </svg>
-        </button>
-      </>
-    )}
-  </div>
+          <div class="flex flex-wrap items-center gap-4">
+            {(row.slots.left || []).map((widget) => (
+              <ThemeWidget
+                widget={widget}
+                siteMeta={siteMeta}
+                navItems={navItems}
+                currentSlug={currentSlug}
+                isDark={pres.isDark}
+                zone="header"
+                locale={activeLocale}
+                alternateLocales={alternateLocales}
+              />
+            ))}
+          </div>
+
+          {hasCenter && (
+            <div class="flex flex-wrap items-center justify-center gap-4">
+              {row.slots.center.map((widget) => (
+                <ThemeWidget
+                  widget={widget}
+                  siteMeta={siteMeta}
+                  navItems={navItems}
+                  currentSlug={currentSlug}
+                  isDark={pres.isDark}
+                  zone="header"
+                  locale={activeLocale}
+                  alternateLocales={alternateLocales}
+                />
+              ))}
+            </div>
+          )}
+
+          <div class="flex flex-wrap items-center justify-end gap-4">
+            {(row.slots.right || []).map((widget) => (
+              <ThemeWidget
+                widget={widget}
+                siteMeta={siteMeta}
+                navItems={navItems}
+                currentSlug={currentSlug}
+                isDark={pres.isDark}
+                zone="header"
+                locale={activeLocale}
+                alternateLocales={alternateLocales}
+              />
+            ))}
+            {autoLangRowKey === rowKey && (
+              <ThemeWidget
+                widget={{ id: 'auto-lang-switcher', type: 'lang_switcher', settings: {} }}
+                siteMeta={siteMeta}
+                navItems={navItems}
+                currentSlug={currentSlug}
+                isDark={pres.isDark}
+                zone="header"
+                locale={activeLocale}
+                alternateLocales={alternateLocales}
+              />
+            )}
+          </div>
+        </div>
+      </div>
+    );
+  })}
 
   {navItems.length > 0 && (
     <nav
       id="mobile-nav"
-      aria-label="Nawigacja mobilna"
-      class="hidden border-t border-slate-200 bg-white px-4 py-3 md:hidden"
+      aria-label={ui.mobileNavLabel}
+      class="hidden border-b border-slate-200 bg-white px-4 py-3 md:hidden"
     >
       <ul class="flex flex-col gap-2">
         {navItems.map((item) => {
-          const isActive = item.slug === normalizedCurrent;
+          const isActive = isNavItemActive(item.slug);
           return (
             <li>
               <a
@@ -107,6 +175,22 @@ const normalizedCurrent = normalizeSlug(currentSlug) || 'home';
           );
         })}
       </ul>
+      {alternateLocales.length > 1 && (
+        <div class="mt-3 flex flex-wrap items-center gap-2 border-t border-slate-200 pt-3">
+          {alternateLocales.map((alt) => (
+            <a
+              href={alt.href}
+              hreflang={alt.code}
+              class:list={[
+                'rounded-full px-3 py-1 text-xs font-semibold uppercase',
+                alt.active ? 'bg-primary text-white' : 'bg-slate-100 text-slate-700',
+              ]}
+            >
+              {alt.code}
+            </a>
+          ))}
+        </div>
+      )}
     </nav>
   )}
 </header>
