@@ -1,0 +1,11 @@
+{
+    "company_name": "bowtieCMS",
+    "domain": "https://bowtie-cms.vercel.app",
+    "logo": "",
+    "primary_color": "#467099",
+    "contact": {
+        "email": "kontakt@bowtiecms.example",
+        "phone": "+48 500 000 000",
+        "address": "Kraków, Polska"
+    }
+}

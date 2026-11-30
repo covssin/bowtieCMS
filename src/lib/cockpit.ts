@@ -1,3 +1,6 @@
+import demoPages from '../data/demo-pages.json';
+import demoSiteMeta from '../data/demo-site-meta.json';
+
 export interface SiteContact {
   email?: string;
   phone?: string;
@@ -228,8 +231,7 @@ export async function fetchSiteMeta(): Promise<SiteMeta> {
   const requestPromise = (async () => {
     const metaUrl = getEnv('BOWTIE_META_URL');
     if (metaUrl === '') {
-      console.warn('[bowtieCMS] Brak zmiennej BOWTIE_META_URL — uzywam domyslnych metadanych.');
-      return DEFAULT_SITE_META;
+      return demoSiteMeta as SiteMeta;
     }
 
     try {
@@ -289,7 +291,10 @@ export async function fetchCollection<T = Record<string, unknown>>(
   const requestPromise = (async () => {
     const apiUrl = getEnv('COCKPIT_API_URL').replace(/\/+$/, '');
     if (apiUrl === '') {
-      console.warn(`[bowtieCMS] Brak zmiennej COCKPIT_API_URL — pomijam pobieranie kolekcji "${model}".`);
+      if (model === 'pages') {
+        const rows = demoPages as unknown as T[];
+        return typeof options?.limit === 'number' ? rows.slice(0, options.limit) : rows;
+      }
       return [];
     }
 
@@ -371,7 +376,11 @@ export function getAssetUrl(asset: CockpitAsset | string | null | undefined): st
 
   const baseUrl = getEnv('COCKPIT_ASSET_URL').replace(/\/+$/, '');
   if (baseUrl === '') {
-    return rawPath.startsWith('/') ? rawPath : `/${rawPath}`;
+    const clean = rawPath.replace(/^\/+/, '');
+    if (clean.startsWith('storage/uploads/')) {
+      return `/${clean}`;
+    }
+    return `/storage/uploads/${clean}`;
   }
 
   let normalizedPath = rawPath.replace(/^\/+/, '');
