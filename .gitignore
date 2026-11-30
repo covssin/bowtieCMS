@@ -22,3 +22,14 @@ cms/storage/tmp/*
 cms/storage/tmp/thumbs/*
 cms/storage/uploads/*
 !cms/storage/uploads/.gitkeep
+
+# Demo content DB and generated sample images on bowtiecms-demo branch
+!cms/storage/data/app.sqlite
+!cms/storage/data/content.sqlite
+!cms/storage/uploads/2026/
+cms/storage/uploads/2026/*
+!cms/storage/uploads/2026/11/
+cms/storage/uploads/2026/11/*
+!cms/storage/uploads/2026/11/30/
+cms/storage/uploads/2026/11/30/*
+!cms/storage/uploads/2026/11/30/bowtie-*.jpg
