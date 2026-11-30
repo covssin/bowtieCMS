@@ -367,6 +367,139 @@ return [
               ],
             ],
           ],
+          'pricing' => [
+            'label' => 'Cennik / Pakiety cenowe',
+            'info' => 'Porównanie planów lub pakietów usług z wyróżnioną opcją i listą korzyści',
+            'icon' => 'system:assets/icons/table.svg',
+            'fields' => [
+              [
+                'name' => 'heading',
+                'label' => 'Nagłówek cennika',
+                'type' => 'text',
+              ],
+              [
+                'name' => 'subheading',
+                'label' => 'Krótki opis nad pakietami',
+                'type' => 'textarea',
+                'opts' => ['rows' => 2],
+              ],
+              [
+                'name' => 'plans',
+                'label' => 'Pakiety',
+                'type' => 'set',
+                'multiple' => true,
+                'opts' => [
+                  'display' => '{{ data.name || "Pakiet" }} ({{ data.price || "0 zł" }})',
+                  'fields' => [
+                    ['name' => 'name', 'label' => 'Nazwa pakietu', 'type' => 'text', 'required' => true],
+                    ['name' => 'price', 'label' => 'Cena', 'type' => 'text', 'required' => true],
+                    ['name' => 'period', 'label' => 'Okres / dopisek', 'type' => 'text'],
+                    ['name' => 'description', 'label' => 'Krótki opis', 'type' => 'textarea', 'opts' => ['rows' => 2]],
+                    ['name' => 'features', 'label' => 'Lista funkcji (1 pozycja w linii)', 'type' => 'textarea', 'opts' => ['rows' => 4]],
+                    ['name' => 'ctaText', 'label' => 'Tekst przycisku', 'type' => 'text'],
+                    ['name' => 'ctaLink', 'label' => 'Link przycisku', 'type' => 'text'],
+                    ['name' => 'highlighted', 'label' => 'Wyróżniony pakiet', 'type' => 'boolean'],
+                  ],
+                ],
+              ],
+            ],
+          ],
+          'stats' => [
+            'label' => 'Liczby / Statystyki (KPI)',
+            'info' => 'Wyróżniony pasek wskaźników z dużymi liczbami i podpisami',
+            'icon' => 'system:assets/icons/number.svg',
+            'fields' => [
+              [
+                'name' => 'heading',
+                'label' => 'Nagłówek sekcji (opcjonalnie)',
+                'type' => 'text',
+              ],
+              [
+                'name' => 'items',
+                'label' => 'Wskaźniki',
+                'type' => 'set',
+                'multiple' => true,
+                'opts' => [
+                  'display' => '{{ data.value || "100%" }} — {{ data.label || "Wskaźnik" }}',
+                  'fields' => [
+                    ['name' => 'value', 'label' => 'Wartość / Liczba', 'type' => 'text', 'required' => true],
+                    ['name' => 'label', 'label' => 'Etykieta', 'type' => 'text', 'required' => true],
+                    ['name' => 'detail', 'label' => 'Krótki opis (opcj.)', 'type' => 'text'],
+                  ],
+                ],
+              ],
+            ],
+          ],
+          'testimonials' => [
+            'label' => 'Opinie / Referencje',
+            'info' => 'Karty z cytatami klientów, oceną i nazwą firmy',
+            'icon' => 'system:assets/icons/users.svg',
+            'fields' => [
+              [
+                'name' => 'heading',
+                'label' => 'Nagłówek sekcji',
+                'type' => 'text',
+              ],
+              [
+                'name' => 'items',
+                'label' => 'Opinie',
+                'type' => 'set',
+                'multiple' => true,
+                'opts' => [
+                  'display' => '{{ data.author || "Klient" }}',
+                  'fields' => [
+                    ['name' => 'quote', 'label' => 'Treść opinii', 'type' => 'textarea', 'opts' => ['rows' => 3], 'required' => true],
+                    ['name' => 'author', 'label' => 'Autor', 'type' => 'text', 'required' => true],
+                    ['name' => 'role', 'label' => 'Rola / Firma', 'type' => 'text'],
+                    [
+                      'name' => 'rating',
+                      'label' => 'Ocena (1-5)',
+                      'type' => 'select',
+                      'opts' => [
+                        'default' => '5',
+                        'options' => [
+                          ['value' => '5', 'label' => '5 gwiazdek'],
+                          ['value' => '4', 'label' => '4 gwiazdki'],
+                          ['value' => '3', 'label' => '3 gwiazdki'],
+                        ],
+                      ],
+                    ],
+                  ],
+                ],
+              ],
+            ],
+          ],
+          'faq' => [
+            'label' => 'FAQ (Pytania i odpowiedzi)',
+            'info' => 'Rozwijana lista najczęstszych pytań i odpowiedzi (akordeon)',
+            'icon' => 'system:assets/icons/info.svg',
+            'fields' => [
+              [
+                'name' => 'heading',
+                'label' => 'Nagłówek FAQ',
+                'type' => 'text',
+              ],
+              [
+                'name' => 'subheading',
+                'label' => 'Krótki opis (opcjonalnie)',
+                'type' => 'textarea',
+                'opts' => ['rows' => 2],
+              ],
+              [
+                'name' => 'items',
+                'label' => 'Pytania i odpowiedzi',
+                'type' => 'set',
+                'multiple' => true,
+                'opts' => [
+                  'display' => '{{ data.question || "Pytanie" }}',
+                  'fields' => [
+                    ['name' => 'question', 'label' => 'Pytanie', 'type' => 'text', 'required' => true],
+                    ['name' => 'answer', 'label' => 'Odpowiedź', 'type' => 'textarea', 'opts' => ['rows' => 3], 'required' => true],
+                  ],
+                ],
+              ],
+            ],
+          ],
         ],
       ],
     ],

@@ -367,6 +367,64 @@ export default {
                         }
                     })
                 ];
+            } else if (key === 'pricing' && (!Array.isArray(settings.plans) || !settings.plans.length)) {
+                settings.heading = this.tr('Przejrzyste pakiety wdrożenia', 'Transparent pricing plans');
+                settings.subheading = this.tr('Model licencyjny i wsparcia projektowego w trakcie klarowania — wybierz wariant dopasowany do skali serwisu.', 'Choose a plan tailored to your website scale.');
+                settings.plans = [
+                    {
+                        name: this.tr('Start / Open-Source', 'Start / Open-Source'),
+                        price: '0 zł',
+                        period: this.tr('na własnym hostingu', 'self-hosted'),
+                        description: this.tr('Kompletny silnik Astro 5 + Cockpit CMS v2 do własnych wdrożeń.', 'Complete Astro 5 + Cockpit engine.'),
+                        features: "100% statyczny HTML/CSS\nEdytor WYSIWYG i zagnieżdżanie bloków\nBaza w plikach SQLite lub MySQL/MariaDB",
+                        ctaText: this.tr('Pobierz z GitHub', 'Get started'),
+                        ctaLink: '/kontakt',
+                        highlighted: false
+                    },
+                    {
+                        name: this.tr('Studio / Wdrożenie', 'Studio / Pro'),
+                        price: 'od 1 900 zł',
+                        period: this.tr('jednorazowo / wdrożenie', 'one-time setup'),
+                        description: this.tr('Indywidualny projekt UI, konfiguracja hostingu, CI/CD i wdrożenie pod markę.', 'Custom UI, hosting & CI/CD setup.'),
+                        features: "Projekt graficzny i sekcje dedykowane\nKonfiguracja MySQL/MariaDB i webhooków\nSzkolenie z obsługi panelu\nWsparcie powdrożeniowe",
+                        ctaText: this.tr('Zapytaj o wycenę', 'Request quote'),
+                        ctaLink: '/kontakt',
+                        highlighted: true
+                    },
+                    {
+                        name: this.tr('Moduły / Partner', 'Modules / Partner'),
+                        price: this.tr('Wycena indyw.', 'Custom'),
+                        period: this.tr('planowane rozszerzenia', 'planned add-ons'),
+                        description: this.tr('Dedykowane moduły e-commerce, bramki płatności i rozbudowane integracje.', 'Custom payment & blog modules.'),
+                        features: "Bramki płatności (Stripe, Przelewy24)\nModuł bloga / aktualności\nDedykowane panele klienta i API",
+                        ctaText: this.tr('Porozmawiajmy', 'Let\'s talk'),
+                        ctaLink: '/kontakt',
+                        highlighted: false
+                    }
+                ];
+            } else if (key === 'stats' && (!Array.isArray(settings.items) || !settings.items.length)) {
+                settings.heading = this.tr('Liczby, które robią różnicę', 'Metrics that matter');
+                settings.items = [
+                    { value: '100/100', label: 'Google Lighthouse', detail: this.tr('Statyczny HTML bez narzutu PHP na froncie', 'Static HTML output') },
+                    { value: '< 50 ms', label: this.tr('Czas odpowiedzi (TTFB)', 'Time to First Byte'), detail: this.tr('Brak zapytań do bazy przy odwiedzinach', 'Zero runtime DB queries') },
+                    { value: '2 tryby', label: this.tr('SQLite lub MySQL', 'SQLite or MySQL'), detail: this.tr('Wybór silnika bazy przy pierwszej instalacji', 'Choice during Kickstart') },
+                    { value: '0', label: this.tr('Podatności wtyczek', 'Plugin vulnerabilities'), detail: this.tr('Czysty frontend bez ciężkiego runtime', 'Zero bloated frontend plugins') }
+                ];
+            } else if (key === 'testimonials' && (!Array.isArray(settings.items) || !settings.items.length)) {
+                settings.heading = this.tr('Co mówią o podejściu bowtieCMS?', 'What teams appreciate about bowtieCMS');
+                settings.items = [
+                    { quote: this.tr('Po przejściu na statyczny build Astro z edytorem blokowym strony otwierają się natychmiast, a panel dla redaktora pozostał bajecznie prosty.', 'Pages load instantly while editors enjoy a super clean Gutenberg workflow.'), author: 'Krzysztof Mucha', role: this.tr('Twórca bowtieCMS, Kraków', 'Creator of bowtieCMS'), rating: '5' },
+                    { quote: this.tr('Możliwość instalacji zarówno na zwykłych plikach SQLite, jak i w bazie MySQL hostingu oszczędza godziny konfiguracji u klientów.', 'Supporting both file-based SQLite and hosting MySQL saves hours of client setup.'), author: 'Zespół Wdrożeniowy', role: this.tr('Architektura Jamstack', 'Jamstack Architecture'), rating: '5' },
+                    { quote: this.tr('Zagnieżdżane bloki Grupa i Okładka z edycją kolorów i nakładek pozwalają układać dowolne landingi bez dotykania kodu.', 'Nested Group & Cover blocks with live overlay controls let us build landing pages effortlessly.'), author: 'Studio Produktowe', role: this.tr('Design & Frontend', 'Design & Frontend'), rating: '5' }
+                ];
+            } else if (key === 'faq' && (!Array.isArray(settings.items) || !settings.items.length)) {
+                settings.heading = this.tr('Najczęściej zadawane pytania (FAQ)', 'Frequently asked questions');
+                settings.subheading = this.tr('Dowiedz się więcej o architekturze, bezpieczeństwie i rozwoju modułowym bowtieCMS.', 'Learn more about architecture, security and modules.');
+                settings.items = [
+                    { question: this.tr('Czy bowtieCMS wymaga płatnych motywów lub ciężkich wtyczek?', 'Does bowtieCMS require paid themes or heavy plugins?'), answer: this.tr('Nie. Frontend powstaje w Astro 5 i Tailwind CSS v4 jako lekki statyczny kod, a edycja treści i bloków wbudowana jest w lekki panel Cockpit CMS v2.', 'No. Frontend compiles cleanly to Astro 5 + Tailwind v4 static pages.') },
+                    { question: this.tr('Jaką bazę danych mogę wybrać podczas instalacji?', 'Which databases are supported?'), answer: this.tr('Podczas pierwszego uruchomienia kreatora Kickstart wybierasz bazę w plikach projektu (SQLite) albo bazę MySQL/MariaDB na swoim hostingu.', 'Choose between file-based SQLite or MySQL/MariaDB on your hosting.') },
+                    { question: this.tr('Czy system jest przygotowany na przyszłe moduły (płatności, blog)?', 'Can bowtieCMS be extended with future modules?'), answer: this.tr('Tak. Cockpit posiada architekturę addons/ z własnymi trasami API i widokami w panelu, a Astro pozwala w dowolnym momencie dodać trasy bloga lub podpiąć endpointy płatności w PHP.', 'Yes, Cockpit supports modular addons under cms/addons/ alongside Astro routes.') }
+                ];
             }
             return settings;
         },
@@ -691,23 +749,72 @@ export default {
             return `max-width:${map[width] || map.default};margin:0 auto;`;
         },
 
-        addColumnCard(block) {
-            if (!Array.isArray(block.settings.items)) {
-                block.settings.items = [];
+        addRepeaterItem(block, prop, itemTemplate) {
+            if (!block || !block.settings) return;
+            if (!Array.isArray(block.settings[prop])) {
+                block.settings[prop] = [];
             }
-            block.settings.items.push({
+            block.settings[prop].push(cloneDeep(itemTemplate));
+            this.emitUpdate();
+        },
+
+        removeRepeaterItem(block, prop, idx) {
+            if (!block || !block.settings || !Array.isArray(block.settings[prop])) return;
+            block.settings[prop].splice(idx, 1);
+            this.emitUpdate();
+        },
+
+        addColumnCard(block) {
+            this.addRepeaterItem(block, 'items', {
                 title: this.tr('Nowa karta', 'New card'),
                 text: this.tr('Opis nowej karty...', 'Card description...'),
                 linkText: '',
                 linkUrl: ''
             });
-            this.emitUpdate();
         },
 
         removeColumnCard(block, idx) {
-            if (!Array.isArray(block.settings.items)) return;
-            block.settings.items.splice(idx, 1);
-            this.emitUpdate();
+            this.removeRepeaterItem(block, 'items', idx);
+        },
+
+        addSectionItem(block) {
+            if (!block) return;
+            if (block.component === 'pricing') {
+                this.addRepeaterItem(block, 'plans', {
+                    name: this.tr('Nowy pakiet', 'New plan'),
+                    price: '990 zł',
+                    period: '/ projekt',
+                    description: '',
+                    features: "Funkcja 1\nFunkcja 2",
+                    ctaText: this.tr('Wybierz', 'Select'),
+                    ctaLink: '/kontakt',
+                    highlighted: false
+                });
+                return;
+            }
+            if (block.component === 'stats') {
+                this.addRepeaterItem(block, 'items', {
+                    value: '100%',
+                    label: this.tr('Nowa metryka', 'Metric'),
+                    detail: ''
+                });
+                return;
+            }
+            if (block.component === 'testimonials') {
+                this.addRepeaterItem(block, 'items', {
+                    quote: this.tr('Świetne rozwiązanie...', 'Great solution...'),
+                    author: this.tr('Autor', 'Author'),
+                    role: '',
+                    rating: '5'
+                });
+                return;
+            }
+            if (block.component === 'faq') {
+                this.addRepeaterItem(block, 'items', {
+                    question: this.tr('Nowe pytanie?', 'New question?'),
+                    answer: this.tr('Odpowiedź...', 'Answer...')
+                });
+            }
         },
 
         toggleCodeMode() {
@@ -931,6 +1038,60 @@ export default {
                                 </div>
                                 <input type="text" class="kiss-input kiss-input-small kiss-margin-xsmall-bottom kiss-width-1-1" v-model="c.linkText" @input="emitUpdate" :placeholder="tr('Tekst linku (opcj.)', 'Link text (opt.)')" />
                                 <input type="text" class="kiss-input kiss-input-small kiss-width-1-1" v-model="c.linkUrl" @input="emitUpdate" :placeholder="tr('URL linku (np. /kontakt)', 'Link URL')" />
+                            </div>
+                        </div>
+
+                        <div v-if="selectedBlock.component === 'pricing'" class="kiss-margin-top">
+                            <div class="kiss-flex kiss-flex-middle kiss-margin-small-bottom">
+                                <strong class="kiss-size-xsmall kiss-flex-1">{{ tr('Pakiety cenowe', 'Pricing plans') }}</strong>
+                                <button type="button" class="kiss-button kiss-button-small kiss-button-primary" @click="addSectionItem(selectedBlock)">
+                                    <icon>add</icon>
+                                </button>
+                            </div>
+                            <div v-for="(p, pIdx) in (selectedBlock.settings.plans || [])" :key="pIdx" class="kiss-padding-small kiss-margin-xsmall-bottom" style="border:1px solid rgba(128,128,128,.2);border-radius:6px;">
+                                <div class="kiss-flex kiss-flex-middle kiss-margin-xsmall-bottom" gap="small">
+                                    <input type="text" class="kiss-input kiss-input-small kiss-flex-1" v-model="p.name" @input="emitUpdate" :placeholder="tr('Nazwa', 'Name')" />
+                                    <button type="button" class="kiss-button kiss-button-small kiss-color-danger" @click="removeRepeaterItem(selectedBlock, 'plans', pIdx)"><icon>delete</icon></button>
+                                </div>
+                                <div class="kiss-flex kiss-margin-xsmall-bottom" gap="small">
+                                    <input type="text" class="kiss-input kiss-input-small kiss-flex-1" v-model="p.price" @input="emitUpdate" :placeholder="tr('Cena', 'Price')" />
+                                    <input type="text" class="kiss-input kiss-input-small kiss-flex-1" v-model="p.period" @input="emitUpdate" :placeholder="tr('Okres', 'Period')" />
+                                </div>
+                                <label class="kiss-flex kiss-flex-middle kiss-size-xsmall kiss-margin-xsmall-bottom" gap="xsmall">
+                                    <input type="checkbox" v-model="p.highlighted" @change="emitUpdate" />
+                                    <span>{{ tr('Wyróżniony (Polecany)', 'Highlighted') }}</span>
+                                </label>
+                                <textarea class="kiss-textarea kiss-input kiss-width-1-1 kiss-size-xsmall" v-model="p.features" @input="emitUpdate" rows="3" :placeholder="tr('Lista funkcji (1 w linii)', 'Features (1 per line)')"></textarea>
+                            </div>
+                        </div>
+
+                        <div v-if="selectedBlock.component === 'stats' || selectedBlock.component === 'testimonials' || selectedBlock.component === 'faq'" class="kiss-margin-top">
+                            <div class="kiss-flex kiss-flex-middle kiss-margin-small-bottom">
+                                <strong class="kiss-size-xsmall kiss-flex-1">{{ tr('Elementy sekcji', 'Section items') }}</strong>
+                                <button
+                                    type="button"
+                                    class="kiss-button kiss-button-small kiss-button-primary"
+                                    @click="addSectionItem(selectedBlock)"
+                                >
+                                    <icon>add</icon>
+                                </button>
+                            </div>
+                            <div v-for="(it, itIdx) in (selectedBlock.settings.items || [])" :key="itIdx" class="kiss-padding-small kiss-margin-xsmall-bottom" style="border:1px solid rgba(128,128,128,.2);border-radius:6px;">
+                                <div class="kiss-flex kiss-flex-middle kiss-margin-xsmall-bottom" gap="small">
+                                    <span class="kiss-size-xsmall kiss-text-bold kiss-flex-1 kiss-text-truncate">{{ it.question || it.author || it.value || ('#' + (itIdx + 1)) }}</span>
+                                    <button type="button" class="kiss-button kiss-button-small kiss-color-danger" @click="removeRepeaterItem(selectedBlock, 'items', itIdx)"><icon>delete</icon></button>
+                                </div>
+                                <template v-if="selectedBlock.component === 'stats'">
+                                    <input type="text" class="kiss-input kiss-input-small kiss-margin-xsmall-bottom kiss-width-1-1" v-model="it.value" @input="emitUpdate" :placeholder="tr('Wartość', 'Value')" />
+                                    <input type="text" class="kiss-input kiss-input-small kiss-width-1-1" v-model="it.label" @input="emitUpdate" :placeholder="tr('Etykieta', 'Label')" />
+                                </template>
+                                <template v-else-if="selectedBlock.component === 'testimonials'">
+                                    <input type="text" class="kiss-input kiss-input-small kiss-margin-xsmall-bottom kiss-width-1-1" v-model="it.author" @input="emitUpdate" :placeholder="tr('Autor', 'Author')" />
+                                    <input type="text" class="kiss-input kiss-input-small kiss-width-1-1" v-model="it.role" @input="emitUpdate" :placeholder="tr('Rola / Firma', 'Role')" />
+                                </template>
+                                <template v-else>
+                                    <input type="text" class="kiss-input kiss-input-small kiss-width-1-1" v-model="it.question" @input="emitUpdate" :placeholder="tr('Pytanie', 'Question')" />
+                                </template>
                             </div>
                         </div>
                     </div>

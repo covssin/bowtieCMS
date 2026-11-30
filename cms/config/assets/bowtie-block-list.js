@@ -85,6 +85,15 @@ export default {
             if (componentKey) {
                 this.bowtieEditor.addBlock(componentKey);
             }
+        },
+
+        parseFeatureLines(raw) {
+            return String(raw || '').split(/\r?\n/).map((s) => s.trim()).filter(Boolean);
+        },
+
+        renderStars(rating) {
+            const n = Math.max(1, Math.min(5, parseInt(rating || '5', 10) || 5));
+            return '★'.repeat(n) + '☆'.repeat(5 - n);
         }
     },
 
@@ -343,6 +352,111 @@ export default {
                                     <div class="bowtie-mock-field">{{ tr('Temat wiadomości *', 'Subject *') }}</div>
                                     <div class="bowtie-mock-area">{{ tr('Treść wiadomości *', 'Message *') }}</div>
                                     <span class="bowtie-mock-btn" :style="{ background: bowtieEditor.primaryColor }">{{ block.settings.submitText || tr('Wyślij wiadomość', 'Send message') }}</span>
+                                </div>
+                            </div>
+
+                            <!-- 7. CENNIK / PAKIETY CENOWE -->
+                            <div v-else-if="block.component === 'pricing'" class="bowtie-preview-pricing">
+                                <input
+                                    type="text"
+                                    class="bowtie-inline-h2"
+                                    v-model="block.settings.heading"
+                                    @input="bowtieEditor.emitUpdate"
+                                    :placeholder="tr('Nagłówek cennika...', 'Pricing heading...')"
+                                />
+                                <textarea
+                                    v-if="block.settings.subheading || bowtieEditor.selectedUid === block._uid"
+                                    class="bowtie-inline-lead"
+                                    v-model="block.settings.subheading"
+                                    @input="bowtieEditor.emitUpdate"
+                                    rows="2"
+                                    style="margin-bottom:1.1rem;"
+                                    :placeholder="tr('Krótki opis nad cennikiem...', 'Subheading...')"
+                                ></textarea>
+                                <div class="bowtie-pricing-grid" :style="{ gridTemplateColumns: 'repeat(' + Math.min(3, Math.max(1, (block.settings.plans || []).length)) + ', minmax(0, 1fr))' }">
+                                    <div class="bowtie-pricing-card" :class="{'is-featured': !!plan.highlighted}" v-for="(plan, pIdx) in (block.settings.plans || [])" :key="pIdx">
+                                        <div>
+                                            <span class="bowtie-pricing-badge" v-if="plan.highlighted">{{ tr('Polecany', 'Recommended') }}</span>
+                                            <input type="text" class="bowtie-inline-card-title" v-model="plan.name" @input="bowtieEditor.emitUpdate" :placeholder="tr('Nazwa pakietu', 'Plan name')" />
+                                            <input type="text" class="bowtie-pricing-price" v-model="plan.price" @input="bowtieEditor.emitUpdate" placeholder="0 zł" />
+                                            <input type="text" class="bowtie-inline-card-text" v-model="plan.period" @input="bowtieEditor.emitUpdate" :placeholder="tr('Okres / dopisek', 'Period')" style="font-size:0.78rem;margin-bottom:0.4rem;" />
+                                            <textarea class="bowtie-inline-card-text" v-model="plan.description" @input="bowtieEditor.emitUpdate" rows="2" :placeholder="tr('Opis pakietu...', 'Description...')"></textarea>
+                                            <ul class="bowtie-pricing-features" v-if="parseFeatureLines(plan.features).length">
+                                                <li v-for="(feat, fIdx) in parseFeatureLines(plan.features)" :key="fIdx">✓ {{ feat }}</li>
+                                            </ul>
+                                        </div>
+                                        <div style="margin-top:0.85rem;">
+                                            <span class="bowtie-mock-btn" :style="{ background: plan.highlighted ? bowtieEditor.primaryColor : '#0f172a', width: '100%', textAlign: 'center' }">
+                                                {{ plan.ctaText || tr('Wybierz pakiet', 'Choose plan') }}
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- 8. LICZBY / STATYSTYKI -->
+                            <div v-else-if="block.component === 'stats'" class="bowtie-preview-stats">
+                                <input
+                                    v-if="block.settings.heading || bowtieEditor.selectedUid === block._uid"
+                                    type="text"
+                                    class="bowtie-inline-h2"
+                                    v-model="block.settings.heading"
+                                    @input="bowtieEditor.emitUpdate"
+                                    :placeholder="tr('Nagłówek statystyk (opcjonalnie)...', 'Stats heading...')"
+                                    style="margin-bottom:1rem;"
+                                />
+                                <div class="bowtie-stats-grid" :style="{ gridTemplateColumns: 'repeat(' + Math.min(4, Math.max(1, (block.settings.items || []).length)) + ', minmax(0, 1fr))' }">
+                                    <div class="bowtie-stat-card" v-for="(st, sIdx) in (block.settings.items || [])" :key="sIdx">
+                                        <input type="text" class="bowtie-stat-value" v-model="st.value" @input="bowtieEditor.emitUpdate" placeholder="100%" />
+                                        <input type="text" class="bowtie-inline-card-title" v-model="st.label" @input="bowtieEditor.emitUpdate" style="text-align:center!important;font-size:0.92rem;" :placeholder="tr('Etykieta', 'Label')" />
+                                        <input type="text" class="bowtie-inline-card-text" v-model="st.detail" @input="bowtieEditor.emitUpdate" style="text-align:center!important;font-size:0.8rem;" :placeholder="tr('Opis...', 'Detail...')" />
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- 9. OPINIE / REFERENCJE -->
+                            <div v-else-if="block.component === 'testimonials'" class="bowtie-preview-testimonials">
+                                <input
+                                    type="text"
+                                    class="bowtie-inline-h2"
+                                    v-model="block.settings.heading"
+                                    @input="bowtieEditor.emitUpdate"
+                                    :placeholder="tr('Nagłówek opinii...', 'Testimonials heading...')"
+                                    style="margin-bottom:1rem;"
+                                />
+                                <div class="bowtie-testimonials-grid" :style="{ gridTemplateColumns: 'repeat(' + Math.min(3, Math.max(1, (block.settings.items || []).length)) + ', minmax(0, 1fr))' }">
+                                    <div class="bowtie-testimonial-card" v-for="(tm, tIdx) in (block.settings.items || [])" :key="tIdx">
+                                        <div class="bowtie-testimonial-stars">{{ renderStars(tm.rating) }}</div>
+                                        <textarea class="bowtie-inline-card-text" v-model="tm.quote" @input="bowtieEditor.emitUpdate" rows="3" :placeholder="tr('Cytat...', 'Quote...')"></textarea>
+                                        <input type="text" class="bowtie-inline-card-title" v-model="tm.author" @input="bowtieEditor.emitUpdate" style="margin-top:0.5rem;margin-bottom:0.1rem;font-size:0.92rem;" :placeholder="tr('Autor', 'Author')" />
+                                        <input type="text" class="bowtie-inline-card-text" v-model="tm.role" @input="bowtieEditor.emitUpdate" style="font-size:0.8rem;" :placeholder="tr('Rola / Firma', 'Role')" />
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- 10. FAQ (PYTANIA I ODPOWIEDZI) -->
+                            <div v-else-if="block.component === 'faq'" class="bowtie-preview-faq">
+                                <input
+                                    type="text"
+                                    class="bowtie-inline-h2"
+                                    v-model="block.settings.heading"
+                                    @input="bowtieEditor.emitUpdate"
+                                    :placeholder="tr('Nagłówek FAQ...', 'FAQ heading...')"
+                                />
+                                <textarea
+                                    v-if="block.settings.subheading || bowtieEditor.selectedUid === block._uid"
+                                    class="bowtie-inline-lead"
+                                    v-model="block.settings.subheading"
+                                    @input="bowtieEditor.emitUpdate"
+                                    rows="2"
+                                    style="margin-bottom:1rem;"
+                                    :placeholder="tr('Krótki opis...', 'Subheading...')"
+                                ></textarea>
+                                <div class="bowtie-faq-list">
+                                    <div class="bowtie-faq-item" v-for="(fq, fIdx) in (block.settings.items || [])" :key="fIdx">
+                                        <input type="text" class="bowtie-inline-card-title" v-model="fq.question" @input="bowtieEditor.emitUpdate" :placeholder="tr('Pytanie...', 'Question...')" />
+                                        <textarea class="bowtie-inline-card-text" v-model="fq.answer" @input="bowtieEditor.emitUpdate" rows="2" :placeholder="tr('Odpowiedź...', 'Answer...')"></textarea>
+                                    </div>
                                 </div>
                             </div>
 

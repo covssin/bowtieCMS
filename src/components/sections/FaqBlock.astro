@@ -1,0 +1,60 @@
+---
+import BlockWrapper from './BlockWrapper.astro';
+import { getBlockLayoutClasses, type FaqSectionData } from '../../lib/cockpit';
+
+interface Props {
+  data: FaqSectionData;
+  nested?: boolean;
+  parentDark?: boolean;
+}
+
+const { data, nested = false, parentDark = false } = Astro.props;
+const items = Array.isArray(data.items) ? data.items : [];
+const layout = getBlockLayoutClasses(data, { bg: 'white', width: 'narrow', align: 'left' }, { nested, parentDark });
+---
+
+{items.length > 0 && (
+  <BlockWrapper layout={layout}>
+    {(data.heading || data.subheading) && (
+      <div class="mb-8">
+        {data.heading && (
+          <h2
+            class:list={[
+              'text-2xl font-bold tracking-tight sm:text-3xl',
+              layout.hasCustomTextColor ? 'text-current' : layout.isDarkSurface ? 'text-white' : 'text-slate-900',
+            ]}
+          >
+            {data.heading}
+          </h2>
+        )}
+        {data.subheading && (
+          <p
+            class:list={[
+              'mt-3 text-base leading-relaxed',
+              layout.hasCustomTextColor ? 'text-current opacity-85' : layout.isDarkSurface ? 'text-white/85' : 'text-slate-600',
+            ]}
+          >
+            {data.subheading}
+          </p>
+        )}
+      </div>
+    )}
+
+    <div class="space-y-3 text-left">
+      {items.map((item, idx) => (
+        <details
+          open={idx === 0}
+          class="group rounded-xl border border-slate-200 bg-white px-5 py-4 text-slate-900 shadow-xs"
+        >
+          <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold text-slate-900">
+            <span>{item.question}</span>
+            <span class="shrink-0 text-slate-400 transition-transform group-open:rotate-180" aria-hidden="true">▾</span>
+          </summary>
+          <p class="mt-3 text-sm leading-relaxed text-slate-600">
+            {item.answer}
+          </p>
+        </details>
+      ))}
+    </div>
+  </BlockWrapper>
+)}

@@ -1130,7 +1130,126 @@ kiss-row:has(.bowtie-gutenberg-editor) > div:last-child > kiss-card:not(.bowtie-
   .bowtie-preview-hero.has-image,
   .bowtie-preview-contact,
   .bowtie-cols-grid,
+  .bowtie-pricing-grid,
+  .bowtie-stats-grid,
+  .bowtie-testimonials-grid,
   .bowtie-nested-blocks.layout-grid > div {
     grid-template-columns: 1fr !important;
   }
+}
+
+/* Visually rich blocks: Pricing, Stats, Testimonials, FAQ */
+.bowtie-pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+  align-items: stretch;
+  text-align: left;
+}
+
+.bowtie-pricing-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: #ffffff;
+  color: #0f172a;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 1.35rem;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+}
+
+.bowtie-pricing-card.is-featured {
+  border: 2px solid var(--bowtie-primary, #467099);
+  box-shadow: 0 12px 28px rgba(70, 112, 153, 0.16);
+}
+
+.bowtie-pricing-badge {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  background: var(--bowtie-primary, #467099);
+  color: #ffffff;
+  margin-bottom: 0.5rem;
+}
+
+.bowtie-pricing-price {
+  font-size: 1.85rem;
+  font-weight: 800;
+  color: #0f172a !important;
+  line-height: 1.15;
+  padding: 2px 4px !important;
+}
+
+.bowtie-pricing-features {
+  margin: 0.75rem 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.85rem;
+  color: #334155;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.bowtie-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.bowtie-stat-card {
+  background: rgba(255, 255, 255, 0.92);
+  color: #0f172a;
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  border-radius: 12px;
+  padding: 1.1rem 1rem;
+  text-align: center;
+}
+
+.bowtie-stat-value {
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: var(--bowtie-primary, #467099) !important;
+  text-align: center !important;
+}
+
+.bowtie-testimonials-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.15rem;
+  text-align: left;
+}
+
+.bowtie-testimonial-card {
+  background: #ffffff;
+  color: #0f172a;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 1.25rem;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+}
+
+.bowtie-testimonial-stars {
+  color: #f59e0b;
+  font-size: 0.9rem;
+  letter-spacing: 1px;
+  margin-bottom: 0.4rem;
+}
+
+.bowtie-faq-list {
+  display: grid;
+  gap: 0.7rem;
+  text-align: left;
+}
+
+.bowtie-faq-item {
+  background: #ffffff;
+  color: #0f172a;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 0.85rem 1rem;
 }

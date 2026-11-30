@@ -1,0 +1,70 @@
+---
+import BlockWrapper from './BlockWrapper.astro';
+import { getBlockLayoutClasses, type StatsSectionData } from '../../lib/cockpit';
+
+interface Props {
+  data: StatsSectionData;
+  nested?: boolean;
+  parentDark?: boolean;
+}
+
+const { data, nested = false, parentDark = false } = Astro.props;
+const items = Array.isArray(data.items) ? data.items : [];
+const layout = getBlockLayoutClasses(data, { bg: 'white', width: 'default', align: 'center' }, { nested, parentDark });
+const colsClass = items.length <= 2 ? 'sm:grid-cols-2 max-w-3xl mx-auto' : items.length === 3 ? 'md:grid-cols-3' : 'sm:grid-cols-2 lg:grid-cols-4';
+---
+
+{items.length > 0 && (
+  <BlockWrapper layout={layout}>
+    {data.heading && (
+      <h2
+        class:list={[
+          'mb-8 text-2xl font-bold tracking-tight sm:text-3xl',
+          layout.hasCustomTextColor ? 'text-current' : layout.isDarkSurface ? 'text-white' : 'text-slate-900',
+        ]}
+      >
+        {data.heading}
+      </h2>
+    )}
+
+    <dl class:list={['grid gap-5', colsClass]}>
+      {items.map((item) => (
+        <div
+          class:list={[
+            'rounded-2xl p-6 text-center',
+            layout.isDarkSurface
+              ? 'border border-white/15 bg-white/10 backdrop-blur-xs'
+              : 'border border-slate-200 bg-slate-50/90',
+          ]}
+        >
+          <dd
+            class:list={[
+              'text-3xl font-extrabold tracking-tight sm:text-4xl',
+              layout.isDarkSurface ? 'text-white' : 'text-primary',
+            ]}
+          >
+            {item.value}
+          </dd>
+          <dt
+            class:list={[
+              'mt-2 text-sm font-semibold',
+              layout.hasCustomTextColor ? 'text-current' : layout.isDarkSurface ? 'text-white' : 'text-slate-900',
+            ]}
+          >
+            {item.label}
+          </dt>
+          {item.detail && (
+            <p
+              class:list={[
+                'mt-1.5 text-xs leading-relaxed',
+                layout.hasCustomTextColor ? 'text-current opacity-80' : layout.isDarkSurface ? 'text-white/75' : 'text-slate-600',
+              ]}
+            >
+              {item.detail}
+            </p>
+          )}
+        </div>
+      ))}
+    </dl>
+  </BlockWrapper>
+)}

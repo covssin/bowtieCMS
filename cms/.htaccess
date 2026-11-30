@@ -25,8 +25,8 @@ AddDefaultCharset UTF-8
     RewriteRule (?:bootstrap\.php|composer\.json|composer\.lock|package\.json|package-lock\.json)$ - [F,L]
     # Block direct access to PHP files in config, modules, addons, and lib folders
     RewriteRule (?:config|modules|addons|lib)/(.*)\.php$ - [F,L]
-    # Block direct access to internal storage directories (keep storage/uploads accessible)
-    RewriteRule ^storage/(?:data|content|system|cache|tmp|logs)(?:/|$) - [F,L]
+    # Block direct access to internal storage directories (keep storage/uploads and storage/tmp/thumbs accessible)
+    RewriteRule ^storage/(?:data|content|system|cache|logs|tmp(?!/thumbs(?:/|$)))(?:/|$) - [F,L]
 
     # map spaces :{space} to .spaces/{space}
     RewriteRule ^:(.+)/storage/(.*)$ .spaces/$1/storage/$2 [L]

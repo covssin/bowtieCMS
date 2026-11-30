@@ -7,16 +7,24 @@ import ColumnsGrid from './ColumnsGrid.astro';
 import ContactForm from './ContactForm.astro';
 import GroupBlock from './GroupBlock.astro';
 import CoverBlock from './CoverBlock.astro';
+import PricingBlock from './PricingBlock.astro';
+import StatsBlock from './StatsBlock.astro';
+import TestimonialsBlock from './TestimonialsBlock.astro';
+import FaqBlock from './FaqBlock.astro';
 import {
   normalizeSections,
   type ColumnsSectionData,
   type ContactSectionData,
   type CoverSectionData,
   type CtaSectionData,
+  type FaqSectionData,
   type GroupSectionData,
   type HeroSectionData,
   type ImageSectionData,
+  type PricingSectionData,
   type RawLayoutSection,
+  type StatsSectionData,
+  type TestimonialsSectionData,
   type TextSectionData,
 } from '../../lib/cockpit';
 
@@ -54,6 +62,18 @@ const normalized = normalizeSections(sections);
   }
   if (section.component === 'cover') {
     return <CoverBlock data={section.settings as unknown as CoverSectionData} nested={nested} parentDark={parentDark} />;
+  }
+  if (section.component === 'pricing') {
+    return <PricingBlock data={section.settings as unknown as PricingSectionData} nested={nested} parentDark={parentDark} />;
+  }
+  if (section.component === 'stats') {
+    return <StatsBlock data={section.settings as unknown as StatsSectionData} nested={nested} parentDark={parentDark} />;
+  }
+  if (section.component === 'testimonials') {
+    return <TestimonialsBlock data={section.settings as unknown as TestimonialsSectionData} nested={nested} parentDark={parentDark} />;
+  }
+  if (section.component === 'faq') {
+    return <FaqBlock data={section.settings as unknown as FaqSectionData} nested={nested} parentDark={parentDark} />;
   }
   return null;
 })}

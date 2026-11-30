@@ -256,6 +256,33 @@ if (isset($app) && is_object($app) && method_exists($app, 'on')) {
         }
     });
 
+    $app->on('app.filestorage.init', function (&$storages) {
+        if (PHP_SAPI === 'cli' || empty($_SERVER['HTTP_HOST'])) {
+            return;
+        }
+        $isHttps = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')
+            || (($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https');
+        $origin = ($isHttps ? 'https' : 'http') . '://' . $_SERVER['HTTP_HOST'];
+        $map = [
+            '#app' => '#app:',
+            '#root' => '#root:',
+            'root' => '#root:',
+            'tmp' => '#tmp:',
+            'cache' => '#cache:',
+            '#uploads' => '#uploads:',
+            'uploads' => '#uploads:',
+        ];
+        foreach ($map as $key => $pathAlias) {
+            if (!isset($storages[$key])) {
+                continue;
+            }
+            $rel = $this->pathToUrl($pathAlias, false);
+            if (is_string($rel) && $rel !== '') {
+                $storages[$key]['url'] = rtrim($origin, '/') . '/' . ltrim(rtrim($rel, '/'), '/');
+            }
+        }
+    });
+
     $app->on('app.admin.init', function () use ($cmsRoot) {
         // Automatycznie odswiez cache modeli tresci, gdy plik *.model.php zostal zaktualizowany
         $modelsDir = $cmsRoot . '/storage/content';

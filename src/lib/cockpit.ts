@@ -101,6 +101,57 @@ export interface CoverSectionData extends BlockStyleOptions {
   blocks?: RawLayoutSection[];
 }
 
+export interface PricingPlanItem {
+  name: string;
+  price: string;
+  period?: string;
+  description?: string;
+  features?: string | string[];
+  ctaText?: string;
+  ctaLink?: string;
+  highlighted?: boolean;
+}
+
+export interface PricingSectionData extends BlockStyleOptions {
+  heading?: string;
+  subheading?: string;
+  plans?: PricingPlanItem[];
+}
+
+export interface StatItem {
+  value: string;
+  label: string;
+  detail?: string;
+}
+
+export interface StatsSectionData extends BlockStyleOptions {
+  heading?: string;
+  items?: StatItem[];
+}
+
+export interface TestimonialItem {
+  quote: string;
+  author: string;
+  role?: string;
+  rating?: string | number;
+}
+
+export interface TestimonialsSectionData extends BlockStyleOptions {
+  heading?: string;
+  items?: TestimonialItem[];
+}
+
+export interface FaqItem {
+  question: string;
+  answer: string;
+}
+
+export interface FaqSectionData extends BlockStyleOptions {
+  heading?: string;
+  subheading?: string;
+  items?: FaqItem[];
+}
+
 export interface RawLayoutSection {
   component: string;
   settings?: Record<string, unknown>;
@@ -116,6 +167,10 @@ export type PageSection =
   | { component: 'contact'; settings: ContactSectionData }
   | { component: 'group'; settings: GroupSectionData }
   | { component: 'cover'; settings: CoverSectionData }
+  | { component: 'pricing'; settings: PricingSectionData }
+  | { component: 'stats'; settings: StatsSectionData }
+  | { component: 'testimonials'; settings: TestimonialsSectionData }
+  | { component: 'faq'; settings: FaqSectionData }
   | { component: string; settings: Record<string, unknown> };
 
 export interface PageEntry {
