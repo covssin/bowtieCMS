@@ -7,5 +7,278 @@
         "email": "kontakt@bowtiecms.example",
         "phone": "+48 500 000 000",
         "address": "Kraków, Polska"
+    },
+    "blog": {
+        "enabled": true,
+        "type_name": "Wpisy blogowe",
+        "singular_name": "Wpis",
+        "slug": "blog",
+        "show_in_nav": true,
+        "words_per_minute": 200
+    },
+    "theme_layout": {
+        "header": {
+            "sticky": true,
+            "rows": {
+                "top": {
+                    "enabled": true,
+                    "bg": "primary",
+                    "bgColor": "#0f172a",
+                    "textColor": "auto",
+                    "padding": "sm",
+                    "width": "default",
+                    "bordered": false,
+                    "slots": {
+                        "left": [
+                            {
+                                "id": "hdr-contact-p1",
+                                "type": "contact",
+                                "settings": {
+                                    "heading": "",
+                                    "showEmail": true,
+                                    "showPhone": true,
+                                    "showAddress": false
+                                }
+                            }
+                        ],
+                        "center": [],
+                        "right": [
+                            {
+                                "id": "hdr-social-p1",
+                                "type": "social",
+                                "settings": {
+                                    "heading": "",
+                                    "links": [
+                                        {
+                                            "network": "github",
+                                            "label": "GitHub",
+                                            "url": "https://github.com"
+                                        }
+                                    ]
+                                }
+                            },
+                            {
+                                "id": "hea-theme_toggle-j5p3h",
+                                "type": "theme_toggle",
+                                "settings": {
+                                    "showLabel": false
+                                }
+                            }
+                        ]
+                    }
+                },
+                "main": {
+                    "enabled": true,
+                    "bg": "dark",
+                    "bgColor": "#ff0000",
+                    "textColor": "auto",
+                    "padding": "md",
+                    "width": "default",
+                    "bordered": true,
+                    "slots": {
+                        "left": [
+                            {
+                                "id": "hdr-logo-default",
+                                "type": "logo",
+                                "settings": {
+                                    "showLogo": true,
+                                    "showTitle": true,
+                                    "logoHeight": 36
+                                }
+                            }
+                        ],
+                        "center": [
+                            {
+                                "id": "hdr-nav-default",
+                                "type": "nav",
+                                "settings": {
+                                    "style": "underline",
+                                    "gap": "md"
+                                }
+                            }
+                        ],
+                        "right": [
+                            {
+                                "id": "hdr-btn-p1",
+                                "type": "button",
+                                "settings": {
+                                    "heading": "",
+                                    "text": "Skontaktuj się",
+                                    "url": "/kontakt",
+                                    "variant": "primary",
+                                    "newTab": false
+                                }
+                            }
+                        ]
+                    }
+                },
+                "bottom": {
+                    "enabled": true,
+                    "bg": "muted",
+                    "bgColor": "#f8fafc",
+                    "textColor": "auto",
+                    "padding": "sm",
+                    "width": "default",
+                    "bordered": true,
+                    "slots": {
+                        "left": [],
+                        "center": [],
+                        "right": []
+                    }
+                }
+            }
+        },
+        "footer": {
+            "rows": {
+                "top": {
+                    "enabled": true,
+                    "bg": "white",
+                    "bgColor": "#ffffff",
+                    "textColor": "auto",
+                    "padding": "md",
+                    "width": "default",
+                    "bordered": true,
+                    "slots": {
+                        "left": [],
+                        "center": [],
+                        "right": []
+                    }
+                },
+                "main": {
+                    "enabled": true,
+                    "bg": "dark",
+                    "bgColor": "#f8fafc",
+                    "textColor": "auto",
+                    "padding": "md",
+                    "width": "default",
+                    "bordered": true,
+                    "slots": {
+                        "left": [
+                            {
+                                "id": "ftr-brand-default",
+                                "type": "brand",
+                                "settings": {
+                                    "showLogo": false,
+                                    "showName": true,
+                                    "description": "",
+                                    "showAddress": true
+                                }
+                            }
+                        ],
+                        "center": [],
+                        "right": [
+                            {
+                                "id": "ftr-contact-default",
+                                "type": "contact",
+                                "settings": {
+                                    "heading": "",
+                                    "showEmail": true,
+                                    "showPhone": true,
+                                    "showAddress": false
+                                }
+                            }
+                        ]
+                    }
+                },
+                "bottom": {
+                    "enabled": true,
+                    "bg": "dark",
+                    "bgColor": "#f8fafc",
+                    "textColor": "auto",
+                    "padding": "sm",
+                    "width": "default",
+                    "bordered": true,
+                    "slots": {
+                        "left": [
+                            {
+                                "id": "ftr-copy-default",
+                                "type": "copyright",
+                                "settings": {
+                                    "text": "© {year} {company}. Wszelkie prawa zastrzeżone."
+                                }
+                            }
+                        ],
+                        "center": [],
+                        "right": []
+                    }
+                }
+            }
+        },
+        "design": {
+            "identity": {
+                "logo": null,
+                "logoUrl": "",
+                "favicon": null,
+                "faviconUrl": ""
+            },
+            "colors": {
+                "light": {
+                    "primary": "#467099",
+                    "secondary": "#0f766e",
+                    "background": "#ffffff",
+                    "surface": "#f8fafc",
+                    "text": "#0f172a",
+                    "muted": "#475569"
+                },
+                "darkMode": {
+                    "enabled": true,
+                    "defaultMode": "light",
+                    "primary": "#60a5fa",
+                    "secondary": "#2dd4bf",
+                    "background": "#0b1120",
+                    "surface": "#111827",
+                    "text": "#f8fafc",
+                    "muted": "#94a3b8"
+                }
+            },
+            "typography": {
+                "body": {
+                    "font": "Plus Jakarta Sans",
+                    "size": 16,
+                    "lineHeight": 1.65,
+                    "weight": "400"
+                },
+                "h1": {
+                    "font": "Space Grotesk",
+                    "size": 42,
+                    "lineHeight": 1.15,
+                    "weight": "700"
+                },
+                "h2": {
+                    "font": "inherit",
+                    "size": 32,
+                    "lineHeight": 1.2,
+                    "weight": "700"
+                },
+                "h3": {
+                    "font": "inherit",
+                    "size": 24,
+                    "lineHeight": 1.25,
+                    "weight": "700"
+                },
+                "h4": {
+                    "font": "inherit",
+                    "size": 20,
+                    "lineHeight": 1.35,
+                    "weight": "600"
+                },
+                "h5": {
+                    "font": "inherit",
+                    "size": 18,
+                    "lineHeight": 1.4,
+                    "weight": "600"
+                }
+            }
+        }
+    },
+    "translations": {
+        "default_locale": "pl",
+        "default_name": "Polski",
+        "languages": [
+            {
+                "code": "en",
+                "name": "English"
+            }
+        ]
     }
 }

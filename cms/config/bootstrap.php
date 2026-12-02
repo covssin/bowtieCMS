@@ -410,6 +410,9 @@ if (isset($app) && is_object($app) && method_exists($app, 'on')) {
     });
 
     $app->on('app.layout.init', function () use ($cmsRoot) {
+        if (is_file($cmsRoot . '/config/favicon.svg')) {
+            $this->helper('theme')->favicon('#config:favicon.svg');
+        }
         $primaryColor = '#467099';
         $cfgFile = $cmsRoot . '/config/config.php';
         if (is_file($cfgFile)) {
@@ -575,80 +578,13 @@ HTML;
         $this->blocks['app.layout.head'][] = '<script>document.documentElement.lang=' . json_encode($activeLocale) . ';</script>';
     });
 
-    // Panel boczny strony w stylu WordPressa (Tytul, Slug, Opis meta pod Stanem publikacji)
+    // Panel boczny strony (Tytul, Slug, Opis meta pod Stanem publikacji + obsluga tlumaczen)
     $app->on('content.collection.item.aside', function ($model) {
         if (!is_array($model) || ($model['name'] ?? '') !== 'pages') {
             return;
         }
-        $isPl = str_starts_with((string) $this->helper('i18n')->locale, 'pl');
-        $tCardTitle = $isPl ? 'Ustawienia strony i SEO' : 'Page & SEO settings';
-        $tTitle = $isPl ? 'Tytuł podstrony (SEO / Nagłówek)' : 'Page title (SEO / Heading)';
-        $tSlug = $isPl ? 'Adres URL (slug)' : 'Permalink (slug)';
-        $tSlugGen = $isPl ? 'Z tytułu' : 'From title';
-        $tMeta = $isPl ? 'Opis meta (SEO Description)' : 'Meta description (SEO)';
         ?>
-        <kiss-card class="kiss-margin kiss-padding bowtie-wp-page-panel" theme="contrast bordered" style="order:2;">
-            <div class="kiss-text-caption kiss-size-xsmall kiss-text-bold kiss-margin-small-bottom" style="display:flex;align-items:center;gap:6px;">
-                <icon style="font-size:16px;">article</icon>
-                <span><?= htmlspecialchars($tCardTitle, ENT_QUOTES, 'UTF-8') ?></span>
-            </div>
-
-            <div class="kiss-margin-small">
-                <label class="kiss-size-xsmall kiss-text-bold kiss-display-block kiss-margin-xsmall-bottom">
-                    <?= htmlspecialchars($tTitle, ENT_QUOTES, 'UTF-8') ?> <span class="kiss-color-danger">*</span>
-                </label>
-                <input
-                    type="text"
-                    class="kiss-input kiss-input-small kiss-width-1-1"
-                    v-model="item.title"
-                    placeholder="np. Oferta lub Strona główna"
-                    required
-                />
-            </div>
-
-            <div class="kiss-margin-small">
-                <div class="kiss-flex kiss-flex-middle kiss-margin-xsmall-bottom">
-                    <label class="kiss-size-xsmall kiss-text-bold kiss-flex-1">
-                        <?= htmlspecialchars($tSlug, ENT_QUOTES, 'UTF-8') ?> <span class="kiss-color-danger">*</span>
-                    </label>
-                    <button
-                        type="button"
-                        class="kiss-button kiss-button-small"
-                        style="padding:1px 6px;font-size:10px;line-height:1.4;"
-                        @click="item.slug = (item.title || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ł/g, 'l').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '')"
-                    >
-                        <?= htmlspecialchars($tSlugGen, ENT_QUOTES, 'UTF-8') ?>
-                    </button>
-                </div>
-                <input
-                    type="text"
-                    class="kiss-input kiss-input-small kiss-width-1-1 kiss-text-monospace"
-                    v-model="item.slug"
-                    placeholder="np. oferta"
-                    required
-                />
-                <div class="kiss-size-xsmall kiss-color-muted kiss-margin-xsmall-top kiss-text-truncate">
-                    URL: <code style="font-size:11px;">{{ item.slug === 'home' ? '/' : '/' + (item.slug || '') }}</code>
-                </div>
-            </div>
-
-            <div class="kiss-margin-xsmall">
-                <label class="kiss-size-xsmall kiss-text-bold kiss-display-block kiss-margin-xsmall-bottom">
-                    <?= htmlspecialchars($tMeta, ENT_QUOTES, 'UTF-8') ?>
-                </label>
-                <textarea
-                    class="kiss-textarea kiss-input kiss-width-1-1 kiss-size-small"
-                    v-model="item.seoDescription"
-                    rows="3"
-                    maxlength="160"
-                    placeholder="Krótki opis widoczny w wynikach Google (max 160 znaków)"
-                    style="min-height:74px;resize:vertical;"
-                ></textarea>
-                <div class="kiss-size-xsmall kiss-color-muted kiss-margin-xsmall-top">
-                    {{ (item.seoDescription || '').length }} / 160
-                </div>
-            </div>
-        </kiss-card>
+        <bowtie-meta-panel :item="item" model-name="pages"></bowtie-meta-panel>
         <?php
     });
 

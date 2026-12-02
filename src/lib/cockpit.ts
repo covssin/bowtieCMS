@@ -1,4 +1,5 @@
 import demoPages from '../data/demo-pages.json';
+import demoPosts from '../data/demo-posts.json';
 import demoSiteMeta from '../data/demo-site-meta.json';
 
 export interface SiteContact {
@@ -7,13 +8,138 @@ export interface SiteContact {
   address?: string;
 }
 
+export interface BlogSettings {
+  enabled: boolean;
+  type_name: string;
+  singular_name: string;
+  slug: string;
+  show_in_nav: boolean;
+  words_per_minute: number;
+}
+
+export interface ThemeBuilderWidget {
+  id: string;
+  type: 'logo' | 'nav' | 'button' | 'contact' | 'html' | 'social' | 'brand' | 'menu' | 'copyright' | 'theme_toggle' | 'lang_switcher';
+  settings: Record<string, unknown>;
+}
+
+export interface ThemeColorPalette {
+  primary: string;
+  secondary: string;
+  background: string;
+  surface: string;
+  text: string;
+  muted: string;
+}
+
+export interface ThemeTypographyItem {
+  font: string;
+  size: number;
+  lineHeight: number;
+  weight: string;
+}
+
+export interface ThemeDesignSettings {
+  identity?: {
+    logo?: CockpitAsset | string | null;
+    logoUrl?: string;
+    favicon?: CockpitAsset | string | null;
+    faviconUrl?: string;
+  };
+  colors?: {
+    light?: Partial<ThemeColorPalette>;
+    darkMode?: Partial<ThemeColorPalette> & {
+      enabled?: boolean;
+      defaultMode?: 'light' | 'dark' | 'system';
+    };
+  };
+  typography?: {
+    body?: Partial<ThemeTypographyItem>;
+    h1?: Partial<ThemeTypographyItem>;
+    h2?: Partial<ThemeTypographyItem>;
+    h3?: Partial<ThemeTypographyItem>;
+    h4?: Partial<ThemeTypographyItem>;
+    h5?: Partial<ThemeTypographyItem>;
+  };
+}
+
+export interface ThemeBuilderRow {
+  enabled: boolean;
+  bg: 'white' | 'muted' | 'primary' | 'dark' | 'custom';
+  bgColor?: string;
+  textColor?: 'auto' | 'light' | 'dark' | string;
+  padding?: 'sm' | 'md' | 'lg';
+  width?: 'default' | 'wide' | 'full';
+  bordered?: boolean;
+  slots: {
+    left: ThemeBuilderWidget[];
+    center: ThemeBuilderWidget[];
+    right: ThemeBuilderWidget[];
+  };
+}
+
+export interface ThemeBuilderLayout {
+  header: {
+    sticky: boolean;
+    rows: {
+      top: ThemeBuilderRow;
+      main: ThemeBuilderRow;
+      bottom: ThemeBuilderRow;
+    };
+  };
+  footer: {
+    rows: {
+      top: ThemeBuilderRow;
+      main: ThemeBuilderRow;
+      bottom: ThemeBuilderRow;
+    };
+  };
+  design?: ThemeDesignSettings | null;
+}
+
+export interface SiteLanguage {
+  code: string;
+  name: string;
+}
+
+export interface SiteTranslationSettings {
+  default_locale: string;
+  default_name: string;
+  languages: SiteLanguage[];
+}
+
+export interface LocaleSwitchItem {
+  code: string;
+  name: string;
+  href: string;
+  active: boolean;
+}
+
 export interface SiteMeta {
   company_name: string;
   domain: string;
   logo: string;
   primary_color: string;
   contact: SiteContact;
+  blog?: BlogSettings;
+  theme_layout?: ThemeBuilderLayout | null;
+  translations?: SiteTranslationSettings;
 }
+
+export const DEFAULT_BLOG_SETTINGS: BlogSettings = {
+  enabled: false,
+  type_name: 'Wpisy blogowe',
+  singular_name: 'Wpis',
+  slug: 'blog',
+  show_in_nav: true,
+  words_per_minute: 200,
+};
+
+export const DEFAULT_TRANSLATION_SETTINGS: SiteTranslationSettings = {
+  default_locale: 'pl',
+  default_name: 'Polski',
+  languages: [{ code: 'en', name: 'English' }],
+};
 
 export interface CockpitAsset {
   _id?: string;
@@ -182,6 +308,21 @@ export interface PageEntry {
   slug: string;
   seoDescription?: string;
   sections?: RawLayoutSection[];
+  [key: string]: unknown;
+}
+
+export interface PostEntry {
+  _id?: string;
+  title: string;
+  slug: string;
+  featuredImage?: CockpitAsset | string | null;
+  publishedAt?: string;
+  readingTime?: string;
+  seoDescription?: string;
+  sections?: RawLayoutSection[];
+  _created?: number;
+  _modified?: number;
+  [key: string]: unknown;
 }
 
 const DEFAULT_SITE_META: SiteMeta = {
@@ -194,6 +335,8 @@ const DEFAULT_SITE_META: SiteMeta = {
     phone: '',
     address: '',
   },
+  blog: { ...DEFAULT_BLOG_SETTINGS },
+  translations: { ...DEFAULT_TRANSLATION_SETTINGS },
 };
 
 function getEnv(name: keyof ImportMetaEnv): string {
@@ -220,6 +363,49 @@ const isProdBuild = Boolean(import.meta.env.PROD);
 let cachedSiteMeta: Promise<SiteMeta> | null = null;
 const collectionCache = new Map<string, Promise<unknown[]>>();
 
+export function normalizeTranslationSettings(raw?: Partial<SiteTranslationSettings> | null): SiteTranslationSettings {
+  const defaultLocale = (raw?.default_locale ?? DEFAULT_TRANSLATION_SETTINGS.default_locale)
+    .toLowerCase()
+    .replace(/[^a-z0-9-]/g, '') || 'pl';
+  const defaultName = raw?.default_name?.trim() || defaultLocale.toUpperCase();
+  const rawLangs = Array.isArray(raw?.languages) ? raw!.languages : DEFAULT_TRANSLATION_SETTINGS.languages;
+  const seen = new Set<string>([defaultLocale, 'default']);
+  const languages: SiteLanguage[] = [];
+  for (const item of rawLangs) {
+    if (!item || typeof item.code !== 'string') continue;
+    const code = item.code.toLowerCase().replace(/[^a-z0-9-]/g, '');
+    if (!code || seen.has(code)) continue;
+    seen.add(code);
+    languages.push({
+      code,
+      name: (typeof item.name === 'string' && item.name.trim()) ? item.name.trim() : code.toUpperCase(),
+    });
+  }
+  return {
+    default_locale: defaultLocale,
+    default_name: defaultName,
+    languages,
+  };
+}
+
+export function normalizeBlogSettings(raw?: Partial<BlogSettings> | null): BlogSettings {
+  const cleanSlug = (raw?.slug ?? DEFAULT_BLOG_SETTINGS.slug)
+    .toLowerCase()
+    .trim()
+    .replace(/[^a-z0-9-]+/g, '-')
+    .replace(/^-+|-+$/g, '') || DEFAULT_BLOG_SETTINGS.slug;
+  const wpm = Number(raw?.words_per_minute);
+
+  return {
+    enabled: Boolean(raw?.enabled),
+    type_name: raw?.type_name?.trim() || DEFAULT_BLOG_SETTINGS.type_name,
+    singular_name: raw?.singular_name?.trim() || DEFAULT_BLOG_SETTINGS.singular_name,
+    slug: cleanSlug,
+    show_in_nav: raw?.show_in_nav !== undefined ? Boolean(raw.show_in_nav) : true,
+    words_per_minute: Number.isFinite(wpm) && wpm >= 100 && wpm <= 400 ? Math.round(wpm) : DEFAULT_BLOG_SETTINGS.words_per_minute,
+  };
+}
+
 /**
  * Pobiera metadane witryny wygenerowane podczas instalacji Kickstart (site-meta.php).
  */
@@ -231,35 +417,82 @@ export async function fetchSiteMeta(): Promise<SiteMeta> {
   const requestPromise = (async () => {
     const metaUrl = getEnv('BOWTIE_META_URL');
     if (metaUrl === '') {
-      return demoSiteMeta as SiteMeta;
-    }
-
-    try {
-      const response = await fetch(metaUrl, { headers: buildAuthHeaders() });
-      if (!response.ok) {
-        console.warn(`[bowtieCMS] Blad pobierania site-meta (${response.status}).`);
-        return DEFAULT_SITE_META;
-      }
-
-      const data = (await response.json()) as Partial<SiteMeta>;
-      const rawColor = typeof data.primary_color === 'string' ? data.primary_color.trim() : '';
-      const validColor = /^#[0-9A-Fa-f]{6}$/.test(rawColor) ? rawColor : DEFAULT_SITE_META.primary_color;
-
+      const raw = demoSiteMeta as Partial<SiteMeta>;
       return {
-        company_name: data.company_name?.trim() || DEFAULT_SITE_META.company_name,
-        domain: data.domain?.trim() || '',
-        logo: data.logo?.trim() || '',
-        primary_color: validColor,
-        contact: {
-          email: data.contact?.email?.trim() || '',
-          phone: data.contact?.phone?.trim() || '',
-          address: data.contact?.address?.trim() || '',
-        },
+        company_name: raw.company_name?.trim() || DEFAULT_SITE_META.company_name,
+        domain: raw.domain?.trim() || '',
+        logo: raw.logo?.trim() || '',
+        primary_color: raw.primary_color?.trim() || DEFAULT_SITE_META.primary_color,
+        contact: raw.contact ?? DEFAULT_SITE_META.contact,
+        blog: raw.blog ? normalizeBlogSettings(raw.blog) : { ...DEFAULT_BLOG_SETTINGS, enabled: true },
+        theme_layout: (raw.theme_layout as ThemeBuilderLayout | null | undefined) ?? null,
+        translations: raw.translations ? normalizeTranslationSettings(raw.translations) : { ...DEFAULT_TRANSLATION_SETTINGS },
       };
-    } catch (error) {
-      console.warn('[bowtieCMS] Wyjatek podczas pobierania site-meta:', error);
-      return DEFAULT_SITE_META;
     }
+    let result: SiteMeta = { ...DEFAULT_SITE_META, blog: { ...DEFAULT_BLOG_SETTINGS } };
+
+    if (metaUrl !== '') {
+      try {
+        const response = await fetch(metaUrl, { headers: buildAuthHeaders() });
+        if (!response.ok) {
+          console.warn(`[bowtieCMS] Blad pobierania site-meta (${response.status}).`);
+        } else {
+          const data = (await response.json()) as Partial<SiteMeta>;
+          const rawColor = typeof data.primary_color === 'string' ? data.primary_color.trim() : '';
+          const validColor = /^#[0-9A-Fa-f]{6}$/.test(rawColor) ? rawColor : DEFAULT_SITE_META.primary_color;
+
+          result = {
+            company_name: data.company_name?.trim() || DEFAULT_SITE_META.company_name,
+            domain: data.domain?.trim() || '',
+            logo: data.logo?.trim() || '',
+            primary_color: validColor,
+            contact: {
+              email: data.contact?.email?.trim() || '',
+              phone: data.contact?.phone?.trim() || '',
+              address: data.contact?.address?.trim() || '',
+            },
+            blog: data.blog ? normalizeBlogSettings(data.blog) : undefined,
+            theme_layout: data.theme_layout ?? null,
+            translations: data.translations ? normalizeTranslationSettings(data.translations) : { ...DEFAULT_TRANSLATION_SETTINGS },
+          };
+        }
+      } catch (error) {
+        console.warn('[bowtieCMS] Wyjatek podczas pobierania site-meta:', error);
+      }
+    } else {
+      console.warn('[bowtieCMS] Brak zmiennej BOWTIE_META_URL — uzywam domyslnych metadanych.');
+    }
+
+    const apiUrl = getEnv('COCKPIT_API_URL').replace(/\/+$/, '');
+    if (!result.blog) {
+      if (apiUrl !== '') {
+        try {
+          const blogResp = await fetch(`${apiUrl}/blog/settings`, { headers: buildAuthHeaders() });
+          if (blogResp.ok) {
+            const blogData = (await blogResp.json()) as Partial<BlogSettings>;
+            result.blog = normalizeBlogSettings({ ...blogData, enabled: true });
+          }
+        } catch {
+          // Addon Blog nieaktywny lub niedostepny
+        }
+      }
+      if (!result.blog) {
+        result.blog = { ...DEFAULT_BLOG_SETTINGS };
+      }
+    }
+
+    if (!result.theme_layout && apiUrl !== '') {
+      try {
+        const themeResp = await fetch(`${apiUrl}/theme/layout`, { headers: buildAuthHeaders() });
+        if (themeResp.ok) {
+          result.theme_layout = (await themeResp.json()) as ThemeBuilderLayout;
+        }
+      } catch {
+        // Addon ThemeBuilder nieaktywny lub niedostepny
+      }
+    }
+
+    return result;
   })();
 
   if (isProdBuild) {
@@ -293,6 +526,10 @@ export async function fetchCollection<T = Record<string, unknown>>(
     if (apiUrl === '') {
       if (model === 'pages') {
         const rows = demoPages as unknown as T[];
+        return typeof options?.limit === 'number' ? rows.slice(0, options.limit) : rows;
+      }
+      if (model === 'posts') {
+        const rows = demoPosts as unknown as T[];
         return typeof options?.limit === 'number' ? rows.slice(0, options.limit) : rows;
       }
       return [];
@@ -440,7 +677,7 @@ export interface BlockLayoutResult {
 }
 
 /**
- * Mapuje ustawienia wygladu z inspektora Gutenberga (kolory, tlo, obraz, nakladka) na klasy i style CSS.
+ * Mapuje ustawienia wygladu z inspektora blokow (kolory, tlo, obraz, nakladka) na klasy i style CSS.
  */
 export function getBlockLayoutClasses(
   settings: BlockStyleOptions,
@@ -583,4 +820,554 @@ export function getBlockLayoutClasses(
     sectionStyle: styleParts.join('; '),
     containerClass,
   };
+}
+
+function stripHtmlTags(raw: string): string {
+  return raw.replace(/<[^>]*>/g, ' ').replace(/&[a-z0-9#]+;/gi, ' ');
+}
+
+function collectWordsFromUnknown(value: unknown): number {
+  if (typeof value === 'string') {
+    const clean = stripHtmlTags(value).trim();
+    return clean ? clean.split(/\s+/).filter(Boolean).length : 0;
+  }
+  if (Array.isArray(value)) {
+    let total = 0;
+    for (const entry of value) {
+      total += collectWordsFromUnknown(entry);
+    }
+    return total;
+  }
+  if (value && typeof value === 'object') {
+    const obj = value as Record<string, unknown>;
+    let total = 0;
+    for (const [k, v] of Object.entries(obj)) {
+      if (['bgVariant', 'bgColor', 'textColor', 'bgOverlayColor', 'align', 'padding', 'width', 'ctaLink', 'buttonLink', 'linkUrl', 'path', 'mime', '_id', 'layoutMode', 'gap', 'radius'].includes(k)) {
+        continue;
+      }
+      total += collectWordsFromUnknown(v);
+    }
+    return total;
+  }
+  return 0;
+}
+
+/**
+ * Zlicza orientacyjną liczbę minut potrzebną na przeczytanie bloków wpisu.
+ */
+export function computeReadingMinutes(sections: RawLayoutSection[] | undefined, wordsPerMinute = 200): number {
+  if (!Array.isArray(sections) || sections.length === 0) {
+    return 1;
+  }
+  const words = collectWordsFromUnknown(sections);
+  const wpm = Math.max(100, Math.min(400, Number(wordsPerMinute) || 200));
+  return Math.max(1, Math.ceil(words / wpm));
+}
+
+/**
+ * Zwraca znormalizowaną konfigurację języków witryny.
+ */
+export function getTranslationConfig(siteMeta: SiteMeta): {
+  defaultLocale: string;
+  defaultName: string;
+  languages: SiteLanguage[];
+  allLocales: SiteLanguage[];
+} {
+  const tr = siteMeta.translations ? normalizeTranslationSettings(siteMeta.translations) : DEFAULT_TRANSLATION_SETTINGS;
+  return {
+    defaultLocale: tr.default_locale,
+    defaultName: tr.default_name,
+    languages: tr.languages,
+    allLocales: [{ code: tr.default_locale, name: tr.default_name }, ...tr.languages],
+  };
+}
+
+export function getLocalePrefix(locale: string, defaultLocale: string): string {
+  return locale && locale !== defaultLocale ? `/${locale}` : '';
+}
+
+export function localizeField<T = unknown>(
+  entry: Record<string, unknown> | undefined | null,
+  field: string,
+  locale: string,
+  defaultLocale: string
+): T | undefined {
+  if (!entry) return undefined;
+  if (locale && locale !== defaultLocale) {
+    const localized = entry[`${field}_${locale}`];
+    if (Array.isArray(localized) && localized.length > 0) {
+      return localized as T;
+    }
+    if (typeof localized === 'string' && localized.trim() !== '') {
+      return localized as T;
+    }
+  }
+  return entry[field] as T | undefined;
+}
+
+export function resolveEntryLocalizedSlug(
+  entry: Record<string, unknown>,
+  locale: string,
+  defaultLocale: string
+): string {
+  const baseSlug = normalizeSlug(typeof entry.slug === 'string' ? entry.slug : '');
+  if (baseSlug === 'home') {
+    return 'home';
+  }
+  if (locale && locale !== defaultLocale) {
+    const locSlug = normalizeSlug(typeof entry[`slug_${locale}`] === 'string' ? (entry[`slug_${locale}`] as string) : '');
+    if (locSlug !== '') {
+      return locSlug;
+    }
+  }
+  return baseSlug;
+}
+
+export function localizePage(page: PageEntry, locale: string, defaultLocale: string): PageEntry {
+  return {
+    ...page,
+    title: localizeField<string>(page, 'title', locale, defaultLocale) ?? page.title,
+    slug: resolveEntryLocalizedSlug(page, locale, defaultLocale),
+    seoDescription: localizeField<string>(page, 'seoDescription', locale, defaultLocale) ?? page.seoDescription,
+    sections: localizeField<RawLayoutSection[]>(page, 'sections', locale, defaultLocale) ?? page.sections,
+  };
+}
+
+export function localizePost(post: PostEntry, locale: string, defaultLocale: string): PostEntry {
+  return {
+    ...post,
+    title: localizeField<string>(post, 'title', locale, defaultLocale) ?? post.title,
+    slug: resolveEntryLocalizedSlug(post, locale, defaultLocale),
+    readingTime: localizeField<string>(post, 'readingTime', locale, defaultLocale) ?? post.readingTime,
+    seoDescription: localizeField<string>(post, 'seoDescription', locale, defaultLocale) ?? post.seoDescription,
+    sections: localizeField<RawLayoutSection[]>(post, 'sections', locale, defaultLocale) ?? post.sections,
+  };
+}
+
+export interface FrontendLocaleStrings {
+  skipToContent: string;
+  openMenu: string;
+  mainNavLabel: string;
+  mobileNavLabel: string;
+  languageLabel: string;
+  homeFallback: string;
+  emptyHomeNotice: string;
+  blogSubtitle: string;
+  blogEmptyTitle: string;
+  blogEmptyHint: string;
+  readMore: string;
+  allInCategory: string;
+  emptyPostNotice: string;
+  breadcrumbLabel: string;
+  minReadUnit: string;
+}
+
+export function getFrontendStrings(locale: string): FrontendLocaleStrings {
+  const code = (locale || 'pl').toLowerCase().split('-')[0];
+  const dict: Record<string, FrontendLocaleStrings> = {
+    pl: {
+      skipToContent: 'Przejdź do treści',
+      openMenu: 'Otwórz menu',
+      mainNavLabel: 'Główna nawigacja',
+      mobileNavLabel: 'Nawigacja mobilna',
+      languageLabel: 'Wybór języka',
+      homeFallback: 'Strona główna',
+      emptyHomeNotice: 'Witryna jest gotowa. Dodaj w panelu CMS wpis w kolekcji Podstrony ze slugiem home, aby opublikować treść strony głównej.',
+      blogSubtitle: 'Najnowsze publikacje, poradniki i materiały przygotowane w edytorze blokowym bowtieCMS.',
+      blogEmptyTitle: 'Brak opublikowanych wpisów.',
+      blogEmptyHint: 'Dodaj pierwszy wpis w panelu CMS, aby wyświetlić go na tej liście.',
+      readMore: 'Czytaj więcej',
+      allInCategory: 'Wszystkie w kategorii',
+      emptyPostNotice: 'Ten wpis nie ma jeszcze dodanych bloków treści.',
+      breadcrumbLabel: 'Ścieżka nawigacji',
+      minReadUnit: 'min czytania',
+    },
+    en: {
+      skipToContent: 'Skip to content',
+      openMenu: 'Open menu',
+      mainNavLabel: 'Main navigation',
+      mobileNavLabel: 'Mobile navigation',
+      languageLabel: 'Language selector',
+      homeFallback: 'Home',
+      emptyHomeNotice: 'Website is ready. Add a page entry with slug "home" in CMS to publish your homepage content.',
+      blogSubtitle: 'Latest articles, guides, and stories crafted with bowtieCMS visual block editor.',
+      blogEmptyTitle: 'No published posts yet.',
+      blogEmptyHint: 'Add your first post in CMS to display it here.',
+      readMore: 'Read more',
+      allInCategory: 'All in',
+      emptyPostNotice: 'This post has no content blocks yet.',
+      breadcrumbLabel: 'Breadcrumbs',
+      minReadUnit: 'min read',
+    },
+    de: {
+      skipToContent: 'Zum Inhalt springen',
+      openMenu: 'Menü öffnen',
+      mainNavLabel: 'Hauptnavigation',
+      mobileNavLabel: 'Mobile Navigation',
+      languageLabel: 'Sprachauswahl',
+      homeFallback: 'Startseite',
+      emptyHomeNotice: 'Die Website ist bereit. Erstellen Sie im CMS eine Seite mit dem Slug "home".',
+      blogSubtitle: 'Aktuelle Beiträge, Leitfäden und Inhalte aus dem bowtieCMS-Block-Editor.',
+      blogEmptyTitle: 'Noch keine veröffentlichten Beiträge.',
+      blogEmptyHint: 'Erstellen Sie den ersten Beitrag im CMS.',
+      readMore: 'Weiterlesen',
+      allInCategory: 'Alle Beiträge',
+      emptyPostNotice: 'Dieser Beitrag enthält noch keine Inhaltsblöcke.',
+      breadcrumbLabel: 'Brotkrumenpfad',
+      minReadUnit: 'Min. Lesezeit',
+    },
+  };
+  return dict[code] ?? dict.en;
+}
+
+/**
+ * Zwraca sformatowaną etykietę czasu czytania (z ręcznym nadpisaniem lub automatycznym wyliczeniem).
+ */
+export function formatReadingTime(post: PostEntry, wordsPerMinute = 200, locale = 'pl'): string {
+  const custom = typeof post.readingTime === 'string' ? post.readingTime.trim() : '';
+  const unit = getFrontendStrings(locale).minReadUnit;
+  if (custom !== '') {
+    if (/^\d+$/.test(custom)) {
+      return `${custom} ${unit}`;
+    }
+    return custom;
+  }
+  const minutes = computeReadingMinutes(post.sections, wordsPerMinute);
+  return `${minutes} ${unit}`;
+}
+
+/**
+ * Rozwiązuje datę publikacji wpisu (pole publishedAt lub _created) do formatu ISO i czytelnej daty w danym języku.
+ */
+export function resolvePostDate(post: PostEntry, locale = 'pl'): { iso: string; formatted: string; timestamp: number } {
+  let date: Date | null = null;
+  const raw = typeof post.publishedAt === 'string' ? post.publishedAt.trim() : '';
+
+  if (raw !== '') {
+    const parsed = /^\d{4}-\d{2}-\d{2}$/.test(raw) ? new Date(`${raw}T12:00:00Z`) : new Date(raw);
+    if (!Number.isNaN(parsed.getTime())) {
+      date = parsed;
+    }
+  }
+
+  if (!date && typeof post._created === 'number' && Number.isFinite(post._created)) {
+    const ms = post._created > 1e12 ? post._created : post._created * 1000;
+    const parsed = new Date(ms);
+    if (!Number.isNaN(parsed.getTime())) {
+      date = parsed;
+    }
+  }
+
+  if (!date) {
+    date = new Date();
+  }
+
+  const iso = date.toISOString().slice(0, 10);
+  const intlLocale = locale === 'en' ? 'en-US' : locale === 'de' ? 'de-DE' : locale === 'pl' ? 'pl-PL' : locale;
+  let formatted = iso;
+  try {
+    formatted = new Intl.DateTimeFormat(intlLocale, {
+      day: 'numeric',
+      month: 'long',
+      year: 'numeric',
+    }).format(date);
+  } catch {
+    formatted = new Intl.DateTimeFormat('en-US', {
+      day: 'numeric',
+      month: 'long',
+      year: 'numeric',
+    }).format(date);
+  }
+
+  return { iso, formatted, timestamp: date.getTime() };
+}
+
+/**
+ * Pobiera opublikowane wpisy blogowe posortowane od najnowszych.
+ */
+export async function fetchBlogPosts(): Promise<PostEntry[]> {
+  const posts = await fetchCollection<PostEntry>('posts');
+  return posts
+    .filter((post) => normalizeSlug(post.slug) !== '')
+    .sort((a, b) => resolvePostDate(b).timestamp - resolvePostDate(a).timestamp);
+}
+
+export interface NavLinkItem {
+  title: string;
+  slug: string;
+  href: string;
+}
+
+/**
+ * Buduje wspólną listę linków nawigacyjnych (podstrony + opcjonalnie moduł blogowy) dla danego języka.
+ */
+export function buildSiteNavLinks(siteMeta: SiteMeta, pages: PageEntry[] = [], locale?: string): NavLinkItem[] {
+  const { defaultLocale } = getTranslationConfig(siteMeta);
+  const activeLocale = locale || defaultLocale;
+  const prefix = getLocalePrefix(activeLocale, defaultLocale);
+  const blogMeta = siteMeta.blog ?? DEFAULT_BLOG_SETTINGS;
+  const blogSlug = normalizeSlug(blogMeta.slug) || 'blog';
+  const ui = getFrontendStrings(activeLocale);
+
+  const pageNavItems = pages
+    .map((rawPage) => {
+      const page = localizePage(rawPage, activeLocale, defaultLocale);
+      const slug = normalizeSlug(page.slug);
+      return {
+        title: page.title || (slug === 'home' ? ui.homeFallback : slug),
+        slug,
+        href: slug === 'home' ? (prefix || '/') : `${prefix}/${slug}`,
+      };
+    })
+    .filter((item) => item.slug !== '' && !(blogMeta.enabled && item.slug === blogSlug))
+    .sort((a, b) => (a.slug === 'home' ? -1 : b.slug === 'home' ? 1 : 0));
+
+  if (blogMeta.enabled && blogMeta.show_in_nav) {
+    return [
+      ...pageNavItems,
+      {
+        title: blogMeta.type_name || 'Wpisy blogowe',
+        slug: blogSlug,
+        href: `${prefix}/${blogSlug}`,
+      },
+    ];
+  }
+
+  return pageNavItems;
+}
+
+export function buildAlternateLocales(
+  siteMeta: SiteMeta,
+  context: {
+    kind: 'home' | 'page' | 'blog-index' | 'blog-post';
+    page?: PageEntry;
+    post?: PostEntry;
+  },
+  activeLocale: string
+): LocaleSwitchItem[] {
+  const { defaultLocale, allLocales } = getTranslationConfig(siteMeta);
+  const blogSlug = normalizeSlug(siteMeta.blog?.slug ?? DEFAULT_BLOG_SETTINGS.slug) || 'blog';
+
+  return allLocales.map((lang) => {
+    const prefix = getLocalePrefix(lang.code, defaultLocale);
+    let href = prefix || '/';
+
+    if (context.kind === 'page' && context.page) {
+      const slug = resolveEntryLocalizedSlug(context.page, lang.code, defaultLocale);
+      href = slug === 'home' || slug === '' ? (prefix || '/') : `${prefix}/${slug}`;
+    } else if (context.kind === 'blog-index') {
+      href = `${prefix}/${blogSlug}`;
+    } else if (context.kind === 'blog-post' && context.post) {
+      const pSlug = resolveEntryLocalizedSlug(context.post, lang.code, defaultLocale);
+      href = `${prefix}/${blogSlug}/${pSlug}`;
+    }
+
+    return {
+      code: lang.code,
+      name: lang.name,
+      href,
+      active: lang.code === activeLocale,
+    };
+  });
+}
+
+export function hasThemeRowWidgets(row?: ThemeBuilderRow | null): boolean {
+  if (!row || !row.enabled || !row.slots) return false;
+  return Boolean(
+    (row.slots.left && row.slots.left.length > 0) ||
+    (row.slots.center && row.slots.center.length > 0) ||
+    (row.slots.right && row.slots.right.length > 0)
+  );
+}
+
+/**
+ * Oblicza klasy CSS i style wiersza dla Header & Footer Builder.
+ */
+export function resolveThemeRowPresentation(
+  row: ThemeBuilderRow,
+  primaryColor: string,
+  zone: 'header' | 'footer'
+): { rowClass: string; rowStyle: string; containerClass: string; isDark: boolean } {
+  const bg = row.bg || 'white';
+  const bgClassMap: Record<string, string> = {
+    white: 'bg-white',
+    muted: 'bg-slate-50',
+    primary: 'bg-primary',
+    dark: 'bg-slate-900',
+    custom: '',
+  };
+
+  let isDark = false;
+  if (row.textColor === 'light') {
+    isDark = true;
+  } else if (row.textColor === 'dark') {
+    isDark = false;
+  } else if (bg === 'custom' && isValidHexColor(row.bgColor)) {
+    isDark = isHexDark(row.bgColor);
+  } else {
+    isDark = bg === 'primary' || bg === 'dark';
+  }
+
+  const padMap: Record<string, string> = zone === 'header'
+    ? { sm: 'py-2', md: 'py-4', lg: 'py-6' }
+    : { sm: 'py-4', md: 'py-10', lg: 'py-14' };
+
+  const widthMap: Record<string, string> = {
+    default: 'max-w-6xl',
+    wide: 'max-w-7xl',
+    full: 'max-w-none',
+  };
+
+  const borderClass = row.bordered
+    ? (zone === 'header' ? 'border-b' : 'border-t') + (isDark ? ' border-white/15' : ' border-slate-200')
+    : '';
+
+  const styles: string[] = [];
+  if (bg === 'custom' && isValidHexColor(row.bgColor)) {
+    styles.push(`background-color: ${row.bgColor.trim()}`);
+  }
+  if (isValidHexColor(row.textColor)) {
+    styles.push(`color: ${row.textColor.trim()}`);
+  }
+
+  const textClass = isValidHexColor(row.textColor)
+    ? ''
+    : isDark
+      ? 'text-white'
+      : 'text-slate-900';
+
+  return {
+    rowClass: `${bgClassMap[bg] ?? bgClassMap.white} ${textClass} ${borderClass} ${padMap[row.padding || 'md'] ?? padMap.md}`.trim(),
+    rowStyle: styles.join('; '),
+    containerClass: `mx-auto px-4 sm:px-6 lg:px-8 ${widthMap[row.width || 'default'] ?? widthMap.default}`.trim(),
+    isDark,
+  };
+}
+
+export function sanitizeInlineHtml(raw: unknown): string {
+  const html = typeof raw === 'string' ? raw : '';
+  return html
+    .replace(/<(script|style|iframe|object|embed)\b[^>]*>[\s\S]*?<\/\1>/gi, '')
+    .replace(/\s+on[a-z]+\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/gi, '')
+    .replace(/(href|src)\s*=\s*(["'])\s*javascript:[^"']*\2/gi, '$1=$2#$2')
+    .trim();
+}
+
+export function formatCopyrightText(raw: unknown, companyName: string): string {
+  const year = new Date().getFullYear();
+  const tpl = typeof raw === 'string' && raw.trim() !== ''
+    ? raw.trim()
+    : '© {year} {company}. Wszelkie prawa zastrzeżone.';
+  return tpl
+    .replace(/\{year\}/g, String(year))
+    .replace(/\{company\}/g, companyName || 'bowtieCMS');
+}
+
+export interface ResolvedThemeDesign {
+  identity: {
+    logoUrl: string | null;
+    faviconUrl: string | null;
+  };
+  colors: {
+    light: ThemeColorPalette;
+    darkMode: ThemeColorPalette & {
+      enabled: boolean;
+      defaultMode: 'light' | 'dark' | 'system';
+    };
+  };
+  typography: {
+    body: ThemeTypographyItem;
+    h1: ThemeTypographyItem;
+    h2: ThemeTypographyItem;
+    h3: ThemeTypographyItem;
+    h4: ThemeTypographyItem;
+    h5: ThemeTypographyItem;
+  };
+}
+
+export function resolveThemeDesign(siteMeta: SiteMeta): ResolvedThemeDesign {
+  const d = siteMeta.theme_layout?.design;
+  const fallbackPrimary = isValidHexColor(siteMeta.primary_color) ? siteMeta.primary_color : '#467099';
+
+  const pickHex = (val: unknown, fallback: string) =>
+    isValidHexColor(val) ? val.trim() : fallback;
+
+  const logoCandidate = d?.identity?.logo || (d?.identity?.logoUrl ? d.identity.logoUrl : null) || siteMeta.logo || null;
+  const faviconCandidate = d?.identity?.favicon || (d?.identity?.faviconUrl ? d.identity.faviconUrl : null) || null;
+
+  const mergeTypo = (raw: Partial<ThemeTypographyItem> | undefined, def: ThemeTypographyItem): ThemeTypographyItem => {
+    const sz = Number(raw?.size);
+    const lh = Number(raw?.lineHeight);
+    const w = typeof raw?.weight === 'string' && /^(300|400|500|600|700|800)$/.test(raw.weight) ? raw.weight : def.weight;
+    return {
+      font: typeof raw?.font === 'string' && raw.font.trim() !== '' ? raw.font.trim() : def.font,
+      size: Number.isFinite(sz) && sz >= 12 && sz <= 88 ? sz : def.size,
+      lineHeight: Number.isFinite(lh) && lh >= 1.0 && lh <= 2.2 ? lh : def.lineHeight,
+      weight: w,
+    };
+  };
+
+  const rawDefaultMode = d?.colors?.darkMode?.defaultMode;
+  const defaultMode: 'light' | 'dark' | 'system' =
+    rawDefaultMode === 'dark' || rawDefaultMode === 'system' ? rawDefaultMode : 'light';
+
+  return {
+    identity: {
+      logoUrl: getAssetUrl(logoCandidate),
+      faviconUrl: getAssetUrl(faviconCandidate),
+    },
+    colors: {
+      light: {
+        primary: pickHex(d?.colors?.light?.primary, fallbackPrimary),
+        secondary: pickHex(d?.colors?.light?.secondary, '#0f766e'),
+        background: pickHex(d?.colors?.light?.background, '#ffffff'),
+        surface: pickHex(d?.colors?.light?.surface, '#f8fafc'),
+        text: pickHex(d?.colors?.light?.text, '#0f172a'),
+        muted: pickHex(d?.colors?.light?.muted, '#475569'),
+      },
+      darkMode: {
+        enabled: d?.colors?.darkMode?.enabled !== undefined ? Boolean(d.colors.darkMode.enabled) : true,
+        defaultMode,
+        primary: pickHex(d?.colors?.darkMode?.primary, '#60a5fa'),
+        secondary: pickHex(d?.colors?.darkMode?.secondary, '#2dd4bf'),
+        background: pickHex(d?.colors?.darkMode?.background, '#0b1120'),
+        surface: pickHex(d?.colors?.darkMode?.surface, '#111827'),
+        text: pickHex(d?.colors?.darkMode?.text, '#f8fafc'),
+        muted: pickHex(d?.colors?.darkMode?.muted, '#94a3b8'),
+      },
+    },
+    typography: {
+      body: mergeTypo(d?.typography?.body, { font: 'Inter', size: 16, lineHeight: 1.65, weight: '400' }),
+      h1: mergeTypo(d?.typography?.h1, { font: 'inherit', size: 42, lineHeight: 1.15, weight: '700' }),
+      h2: mergeTypo(d?.typography?.h2, { font: 'inherit', size: 32, lineHeight: 1.2, weight: '700' }),
+      h3: mergeTypo(d?.typography?.h3, { font: 'inherit', size: 24, lineHeight: 1.25, weight: '700' }),
+      h4: mergeTypo(d?.typography?.h4, { font: 'inherit', size: 20, lineHeight: 1.35, weight: '600' }),
+      h5: mergeTypo(d?.typography?.h5, { font: 'inherit', size: 18, lineHeight: 1.4, weight: '600' }),
+    },
+  };
+}
+
+export function formatFontFamilyCss(fontName: string, bodyFontFallback?: string): string {
+  const clean = (fontName || '').trim();
+  const resolved = clean === '' || clean === 'inherit' ? (bodyFontFallback || 'Inter') : clean;
+  if (resolved === 'System UI') {
+    return 'system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+  }
+  const safeName = resolved.replace(/["'\\]/g, '');
+  return `"${safeName}", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif`;
+}
+
+export function buildGoogleFontsUrl(typography: ResolvedThemeDesign['typography']): string | null {
+  const used = new Set<string>();
+  for (const key of ['body', 'h1', 'h2', 'h3', 'h4', 'h5'] as const) {
+    const f = typography[key].font;
+    if (f && f !== 'inherit' && f !== 'System UI') {
+      used.add(f);
+    }
+  }
+  if (used.size === 0) return null;
+  const families = Array.from(used)
+    .map((f) => `family=${encodeURIComponent(f)}:wght@300;400;500;600;700;800`)
+    .join('&');
+  return `https://fonts.googleapis.com/css2?${families}&display=swap`;
 }

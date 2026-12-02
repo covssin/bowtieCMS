@@ -4,9 +4,31 @@ function cloneDeep(val) {
     return JSON.parse(JSON.stringify(val));
 }
 
+function getSharedLocaleStore() {
+    if (window.bowtieLocaleStore) {
+        return window.bowtieLocaleStore;
+    }
+    const cfg = window.__bowtieTranslationsCfg || {};
+    const initial = {
+        active: 'default',
+        defaultLocale: cfg.defaultLocale || 'pl',
+        defaultName: cfg.defaultName || 'Polski',
+        languages: Array.isArray(cfg.languages) ? cfg.languages : [],
+        provider: cfg.provider || 'openai',
+        isConfigured: Boolean(cfg.isConfigured),
+        settingsUrl: cfg.settingsUrl || '/translations',
+        translating: false,
+        rev: 0
+    };
+    window.bowtieLocaleStore = (window.Vue && typeof window.Vue.reactive === 'function')
+        ? window.Vue.reactive(initial)
+        : initial;
+    return window.bowtieLocaleStore;
+}
+
 export default {
     _meta: {
-        label: 'Gutenberg Block Editor',
+        label: 'Visual Block Editor',
         info: 'Visual WYSIWYG block editor with live preview, nesting & inspector',
         icon: 'system:assets/icons/list-items.svg',
         render(value) {
@@ -32,8 +54,10 @@ export default {
     },
 
     data() {
+        const localeStore = getSharedLocaleStore();
         const blocks = this.normalizeValue(this.modelValue);
         return {
+            localeStore,
             blocks,
             selectedUid: blocks.length ? blocks[0]._uid : null,
             inspectorTab: 'content',
@@ -59,11 +83,20 @@ export default {
                     this.syncingFromSelf = false;
                     return;
                 }
+                if (this.localeStore && this.localeStore.active !== 'default') {
+                    return;
+                }
                 this.blocks = this.normalizeValue(next);
                 if (this.blocks.length && !this.findBlockContext(this.blocks, this.selectedUid)) {
                     this.selectedUid = this.blocks[0]._uid;
                 }
             }
+        },
+        'localeStore.active'() {
+            this.loadActiveLocaleBlocks();
+        },
+        'localeStore.rev'() {
+            this.loadActiveLocaleBlocks();
         }
     },
 
@@ -251,9 +284,52 @@ export default {
             return out;
         },
 
+        findHostItem() {
+            let p = this.$parent;
+            while (p) {
+                if (p.item && typeof p.item === 'object' && p.model) {
+                    return p.item;
+                }
+                p = p.$parent;
+            }
+            return window.__bowtieActiveItem || null;
+        },
+
+        loadActiveLocaleBlocks() {
+            const lang = this.localeStore ? this.localeStore.active : 'default';
+            let raw;
+            if (lang === 'default') {
+                raw = this.modelValue;
+            } else {
+                const host = this.findHostItem();
+                raw = host ? host['sections_' + lang] : [];
+            }
+            this.blocks = this.normalizeValue(Array.isArray(raw) ? raw : []);
+            this.selectedUid = this.blocks.length ? this.blocks[0]._uid : null;
+            this.inserterOpen = false;
+            this.codeMode = false;
+        },
+
+        triggerTranslate(code) {
+            window.dispatchEvent(new CustomEvent('bowtie-translate-locale', { detail: { code } }));
+        },
+
+        triggerCopyLocale(code) {
+            window.dispatchEvent(new CustomEvent('bowtie-copy-locale', { detail: { code } }));
+        },
+
         emitUpdate() {
-            this.syncingFromSelf = true;
-            this.$emit('update:modelValue', this.serializeBlocks());
+            const lang = this.localeStore ? this.localeStore.active : 'default';
+            const serialized = this.serializeBlocks();
+            if (lang === 'default') {
+                this.syncingFromSelf = true;
+                this.$emit('update:modelValue', serialized);
+                return;
+            }
+            const host = this.findHostItem();
+            if (host) {
+                host['sections_' + lang] = serialized;
+            }
         },
 
         selectBlock(uid) {
@@ -413,7 +489,7 @@ export default {
             } else if (key === 'testimonials' && (!Array.isArray(settings.items) || !settings.items.length)) {
                 settings.heading = this.tr('Co mówią o podejściu bowtieCMS?', 'What teams appreciate about bowtieCMS');
                 settings.items = [
-                    { quote: this.tr('Po przejściu na statyczny build Astro z edytorem blokowym strony otwierają się natychmiast, a panel dla redaktora pozostał bajecznie prosty.', 'Pages load instantly while editors enjoy a super clean Gutenberg workflow.'), author: 'Krzysztof Mucha', role: this.tr('Twórca bowtieCMS, Kraków', 'Creator of bowtieCMS'), rating: '5' },
+                    { quote: this.tr('Po przejściu na statyczny build Astro z edytorem blokowym strony otwierają się natychmiast, a panel dla redaktora pozostał bajecznie prosty.', 'Pages load instantly while editors enjoy a super clean block workflow.'), author: 'Krzysztof Mucha', role: this.tr('Twórca bowtieCMS, Kraków', 'Creator of bowtieCMS'), rating: '5' },
                     { quote: this.tr('Możliwość instalacji zarówno na zwykłych plikach SQLite, jak i w bazie MySQL hostingu oszczędza godziny konfiguracji u klientów.', 'Supporting both file-based SQLite and hosting MySQL saves hours of client setup.'), author: 'Zespół Wdrożeniowy', role: this.tr('Architektura Jamstack', 'Jamstack Architecture'), rating: '5' },
                     { quote: this.tr('Zagnieżdżane bloki Grupa i Okładka z edycją kolorów i nakładek pozwalają układać dowolne landingi bez dotykania kodu.', 'Nested Group & Cover blocks with live overlay controls let us build landing pages effortlessly.'), author: 'Studio Produktowe', role: this.tr('Design & Frontend', 'Design & Frontend'), rating: '5' }
                 ];
@@ -843,7 +919,7 @@ export default {
 
     template: /*html*/`
         <div class="bowtie-gutenberg-editor" :class="{'is-fullscreen': fullscreen}" field="layout">
-            <!-- Górny pasek narzędzi Gutenberga -->
+            <!-- Górny pasek narzędzi edytora -->
             <div class="bowtie-gb-topbar">
                 <div class="kiss-flex kiss-flex-middle kiss-flex-wrap" gap="small" style="flex:1;">
                     <button type="button" class="kiss-button kiss-button-small kiss-button-primary" @click="openTopbarInserter" style="min-width:34px;">
@@ -869,7 +945,30 @@ export default {
                     </div>
                 </div>
 
-                <div class="kiss-flex kiss-flex-middle" gap="small">
+                <div class="kiss-flex kiss-flex-middle kiss-flex-wrap" gap="small">
+                    <div class="kiss-button-group" v-if="localeStore && localeStore.languages && localeStore.languages.length">
+                        <button
+                            type="button"
+                            class="kiss-button kiss-button-small"
+                            :class="{'kiss-button-primary': localeStore.active === 'default'}"
+                            @click="localeStore.active = 'default'"
+                            :title="localeStore.defaultName"
+                        >
+                            {{ (localeStore.defaultLocale || 'pl').toUpperCase() }}
+                        </button>
+                        <button
+                            type="button"
+                            v-for="lang in localeStore.languages"
+                            :key="lang.code"
+                            class="kiss-button kiss-button-small"
+                            :class="{'kiss-button-primary': localeStore.active === lang.code}"
+                            @click="localeStore.active = lang.code"
+                            :title="lang.name"
+                        >
+                            {{ lang.code.toUpperCase() }}
+                        </button>
+                    </div>
+
                     <button type="button" class="kiss-button kiss-button-small" :class="{'kiss-button-primary': fullscreen}" @click="fullscreen = !fullscreen">
                         <icon class="kiss-margin-xsmall-end">{{ fullscreen ? 'fullscreen_exit' : 'fullscreen' }}</icon>
                         {{ fullscreen ? tr('Zamknij pełny ekran', 'Exit fullscreen') : tr('Pełny ekran', 'Fullscreen') }}
@@ -898,12 +997,37 @@ export default {
                 </div>
             </div>
 
-            <!-- Główny obszar roboczy: Canvas WYSIWYG + Prawy Inspektor Gutenberga -->
+            <!-- Główny obszar roboczy: Canvas WYSIWYG + Prawy Inspektor -->
             <div v-else class="bowtie-gb-workspace">
                 <!-- Środek: Wizualne płótno WYSIWYG -->
                 <div class="bowtie-gb-canvas-scroll">
                     <div class="bowtie-gb-canvas-frame" :style="canvasWidthStyle">
                         <div class="bowtie-gb-empty" v-if="!blocks.length">
+                            <div v-if="localeStore && localeStore.active !== 'default'" style="margin-bottom:1.25rem;padding:1rem;border-radius:10px;background:#f8fafc;border:1px solid #cbd5e1;">
+                                <p style="margin:0 0 0.75rem;color:#0f172a;font-weight:600;">
+                                    {{ tr('Wersja językowa ' + localeStore.active.toUpperCase() + ' nie ma jeszcze bloków.', 'No blocks yet for ' + localeStore.active.toUpperCase() + '.') }}
+                                </p>
+                                <div class="kiss-flex kiss-flex-center kiss-flex-wrap" gap="small">
+                                    <button
+                                        type="button"
+                                        class="kiss-button kiss-button-small kiss-button-primary"
+                                        :class="{'kiss-disabled': localeStore.translating}"
+                                        @click="triggerTranslate(localeStore.active)"
+                                    >
+                                        <icon class="kiss-margin-xsmall-end">translate</icon>
+                                        {{ localeStore.translating ? tr('Tłumaczenie...', 'Translating...') : tr('Przetłumacz automatycznie (' + (localeStore.provider === 'deepl' ? 'DeepL' : 'OpenAI') + ')', 'Auto-translate') }}
+                                    </button>
+                                    <button
+                                        type="button"
+                                        class="kiss-button kiss-button-small"
+                                        :class="{'kiss-disabled': localeStore.translating}"
+                                        @click="triggerCopyLocale(localeStore.active)"
+                                    >
+                                        <icon class="kiss-margin-xsmall-end">content_copy</icon>
+                                        {{ tr('Kopiuj bloki z ' + (localeStore.defaultLocale || 'pl').toUpperCase(), 'Copy blocks from default') }}
+                                    </button>
+                                </div>
+                            </div>
                             <p style="margin:0 0 1rem;color:#475569;">
                                 {{ tr('Strona jest pusta. Wybierz pierwszy blok, aby zacząć projektować wizualnie:', 'Page is empty. Pick your first block to start designing:') }}
                             </p>
@@ -930,7 +1054,7 @@ export default {
                     </div>
                 </div>
 
-                <!-- Prawy panel Gutenberga: Inspektor zaznaczonego bloku + Mapa bloków -->
+                <!-- Prawy panel: Inspektor zaznaczonego bloku + Mapa bloków -->
                 <aside class="bowtie-gb-inspector">
                     <div class="bowtie-inspector-tabs">
                         <button type="button" :class="{'is-active': inspectorTab === 'content'}" @click="inspectorTab = 'content'">
