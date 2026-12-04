@@ -1,0 +1,298 @@
+[
+    {
+        "title": "Dlaczego statyczne strony Astro z headless CMS wygrywają wydajnością",
+        "slug": "dlaczego-statyczne-strony-astro-wygrywaja-wydajnoscia",
+        "featuredImage": {
+            "path": "/2026/11/30/bowtie-hero-architecture.jpg",
+            "title": "Architektura blokowa bowtieCMS",
+            "mime": "image/jpeg",
+            "type": "image",
+            "description": "Izometryczna ilustracja modularnych bloków i interfejsu bowtieCMS",
+            "tags": [
+                "bowtieCMS",
+                "demo"
+            ],
+            "size": 551463,
+            "colors": [],
+            "width": 1200,
+            "height": 896,
+            "altText": "Izometryczna ilustracja modularnych bloków i interfejsu bowtieCMS",
+            "folder": "",
+            "_modified": 1796023479,
+            "_created": 1796023479,
+            "_id": "6b0d24b774a5acf4bd05972b"
+        },
+        "publishedAt": "2026-11-30",
+        "readingTime": "",
+        "seoDescription": "Poznaj architekturę łączącą edytor blokowy w PHP Cockpit z generatorem statycznym Astro SSG i zobacz, skąd biorą się wyniki 100/100 w Lighthouse.",
+        "sections": [
+            {
+                "component": "text",
+                "settings": {
+                    "bgVariant": "white",
+                    "width": "narrow",
+                    "content": "<h2>Koniec z ciężkimi zapytaniami do bazy przy każdej wizycie</h2><p>Tradycyjne systemy CMS przy każdym odświeżeniu strony wykonują dziesiątki zapytań SQL i renderują szablony po stronie serwera. W <strong>bowtieCMS</strong> treść powstaje w wygodnym edytorze blokowym, ale końcowy użytkownik otrzymuje czysty, statyczny kod HTML i CSS wygenerowany przez Astro.</p><p>Dzięki temu czas reakcji serwera spada poniżej 50 ms, a strona jest odporna na nagłe skoki ruchu oraz typowe ataki wymierzone w wtyczki bazodanowe. Redaktor nadal pracuje wizualnie — zmienia tła sekcji, zagnieżdża bloki i dobiera multimedia — podczas gdy warstwa produkcyjna pozostaje maksymalnie lekka.</p>"
+                }
+            },
+            {
+                "component": "stats",
+                "settings": {
+                    "bgVariant": "muted",
+                    "width": "default",
+                    "heading": "Kluczowe metryki po migracji na bowtieCMS",
+                    "items": [
+                        {
+                            "value": "100/100",
+                            "label": "Wydajność Mobile",
+                            "detail": "Google Lighthouse Performance"
+                        },
+                        {
+                            "value": "< 40 ms",
+                            "label": "TTFB z CDN",
+                            "detail": "Statyczny HTML serwowany z edge"
+                        },
+                        {
+                            "value": "0 KB",
+                            "label": "Zbędnego JS",
+                            "detail": "Brak ciężkich runtime frameworków"
+                        }
+                    ]
+                }
+            },
+            {
+                "component": "text",
+                "settings": {
+                    "bgVariant": "white",
+                    "width": "narrow",
+                    "content": "<h3>Jak wygląda codzienna praca redaktora?</h3><p>Po zalogowaniu do panelu CMS autor ma do dyspozycji pasek boczny inspirowany WordPressem, automatyczne generowanie adresów URL oraz natychmiastowy podgląd bloków. Każde zapisanie wpisu może automatycznie uruchomić przebudowę witryny przez webhook GitHub Actions lub panel wdrożeniowy.</p>"
+                }
+            }
+        ],
+        "_created": 1796042390,
+        "_modified": 1796054090,
+        "_state": 1,
+        "_mby": "6b0cabcf74a5ac7f9ba0e7fa",
+        "_cby": null,
+        "_id": "6b0d6e9674a5ac55a746e9ba",
+        "title_en": "Why Static Astro Sites with Headless CMS Win on Speed",
+        "slug_en": "why-static-astro-sites-win",
+        "seoDescription_en": "Comparison of static Astro builds with headless bowtieCMS.",
+        "sections_en": [
+            {
+                "component": "text",
+                "settings": {
+                    "bgVariant": "white",
+                    "width": "narrow",
+                    "content": "<h2>Koniec z ciężkimi zapytaniami do bazy przy każdej wizycie</h2><p>Tradycyjne systemy CMS przy każdym odświeżeniu strony wykonują dziesiątki zapytań SQL i renderują szablony po stronie serwera. W <strong>bowtieCMS</strong> treść powstaje w wygodnym edytorze blokowym, ale końcowy użytkownik otrzymuje czysty, statyczny kod HTML i CSS wygenerowany przez Astro.</p><p>Dzięki temu czas reakcji serwera spada poniżej 50 ms, a strona jest odporna na nagłe skoki ruchu oraz typowe ataki wymierzone w wtyczki bazodanowe. Redaktor nadal pracuje wizualnie — zmienia tła sekcji, zagnieżdża bloki i dobiera multimedia — podczas gdy warstwa produkcyjna pozostaje maksymalnie lekka.</p>"
+                }
+            },
+            {
+                "component": "stats",
+                "settings": {
+                    "bgVariant": "muted",
+                    "width": "default",
+                    "heading": "Kluczowe metryki po migracji na bowtieCMS",
+                    "items": [
+                        {
+                            "value": "100/100",
+                            "label": "Wydajność Mobile",
+                            "detail": "Google Lighthouse Performance"
+                        },
+                        {
+                            "value": "< 40 ms",
+                            "label": "TTFB z CDN",
+                            "detail": "Statyczny HTML serwowany z edge"
+                        },
+                        {
+                            "value": "0 KB",
+                            "label": "Zbędnego JS",
+                            "detail": "Brak ciężkich runtime frameworków"
+                        }
+                    ]
+                }
+            },
+            {
+                "component": "text",
+                "settings": {
+                    "bgVariant": "white",
+                    "width": "narrow",
+                    "content": "<h3>Jak wygląda codzienna praca redaktora?</h3><p>Po zalogowaniu do panelu CMS autor ma do dyspozycji pasek boczny inspirowany WordPressem, automatyczne generowanie adresów URL oraz natychmiastowy podgląd bloków. Każde zapisanie wpisu może automatycznie uruchomić przebudowę witryny przez webhook GitHub Actions lub panel wdrożeniowy.</p>"
+                }
+            }
+        ]
+    },
+    {
+        "title": "Architektura modułowa w bowtieCMS: jak rozwijamy blog i bramki płatności",
+        "slug": "architektura-modulowa-bowtiecms-blog-i-platnosci",
+        "featuredImage": {
+            "path": "/2026/11/30/bowtie-modular-blocks.jpg",
+            "title": "Rozbudowa modułowa bowtieCMS",
+            "mime": "image/jpeg",
+            "type": "image",
+            "description": "Modularne klocki 3D reprezentujące wtyczki i rozszerzenia bowtieCMS",
+            "tags": [
+                "bowtieCMS",
+                "demo"
+            ],
+            "size": 402018,
+            "colors": [],
+            "width": 1024,
+            "height": 1024,
+            "altText": "Modularne klocki 3D reprezentujące wtyczki i rozszerzenia bowtieCMS",
+            "folder": "",
+            "_modified": 1796023479,
+            "_created": 1796023479,
+            "_id": "6b0d24b774a5acf4bd05972e"
+        },
+        "publishedAt": "2026-11-24",
+        "readingTime": "",
+        "seoDescription": "Zobacz jak katalog cms/addons/ pozwala rozszerzać bowtieCMS o nowe moduły biznesowe, własne typy wpisów oraz przyszłe integracje płatności.",
+        "sections": [
+            {
+                "component": "text",
+                "settings": {
+                    "bgVariant": "white",
+                    "width": "narrow",
+                    "content": "<h2>Jeden rdzeń, niezależne moduły w cms/addons/</h2><p>Silnik Kokpitu automatycznie wykrywa rozszerzenia umieszczone w folderze <code>cms/addons/</code>. Każdy addon posiada własne widoki, kontrolery, trasy API oraz uprawnienia, dzięki czemu kolejne funkcje nie zaśmiecają głównego kodu aplikacji.</p>"
+                }
+            },
+            {
+                "component": "group",
+                "settings": {
+                    "bgVariant": "muted",
+                    "width": "default",
+                    "layoutMode": "grid",
+                    "gap": "md",
+                    "radius": "xl",
+                    "bordered": true,
+                    "blocks": [
+                        {
+                            "component": "text",
+                            "settings": {
+                                "bgVariant": "white",
+                                "content": "<h3>Moduł Wpisy / Blog</h3><p>Elastyczna zmiana nazwy typu wpisu (np. Aktualności, Poradnik, Case Studies), obrazki wyróżniające, data publikacji i automatyczny czas czytania.</p>"
+                            }
+                        },
+                        {
+                            "component": "text",
+                            "settings": {
+                                "bgVariant": "white",
+                                "content": "<h3>Bramki płatności (Plan)</h3><p>Bezpieczne endpointy PHP obsługujące sesje Stripe, Przelewy24 i PayU bez konieczności rezygnowania ze statycznego frontendu.</p>"
+                            }
+                        }
+                    ]
+                }
+            },
+            {
+                "component": "faq",
+                "settings": {
+                    "bgVariant": "white",
+                    "width": "narrow",
+                    "heading": "Najczęstsze pytania o moduły",
+                    "items": [
+                        {
+                            "question": "Czy mogę zmienić nazwę „Wpisy blogowe” na „Aktualności”?",
+                            "answer": "Tak — w ustawieniach modułu Blog jednym kliknięciem zmienisz nazwę typu wpisu w panelu CMS, w menu głównym strony oraz prefiks adresu URL."
+                        },
+                        {
+                            "question": "Czy we wpisach działa pełny edytor blokowy?",
+                            "answer": "Tak, wszystkie 12 bloków wizualnych — w tym Grupa, Okładka, Cennik, Statystyki, Opinie i FAQ — działają identycznie jak na podstronach."
+                        }
+                    ]
+                }
+            }
+        ],
+        "_created": 1796042390,
+        "_modified": 1796042390,
+        "_state": 1,
+        "_mby": null,
+        "_cby": null,
+        "_id": "6b0d6e9674a5ac55a746e9bb"
+    },
+    {
+        "title": "Projektowanie czytelnych sekcji z wykorzystaniem bloków Grupa i Okładka",
+        "slug": "projektowanie-sekcji-grupa-i-okladka",
+        "featuredImage": {
+            "path": "/2026/11/30/bowtie-studio-krakow.jpg",
+            "title": "Studio projektowe bowtieCMS w Krakowie",
+            "mime": "image/jpeg",
+            "type": "image",
+            "description": "Minimalistyczne biuro deweloperskie z widokiem na Kraków",
+            "tags": [
+                "bowtieCMS",
+                "demo"
+            ],
+            "size": 674155,
+            "colors": [],
+            "width": 1264,
+            "height": 848,
+            "altText": "Minimalistyczne biuro deweloperskie z widokiem na Kraków",
+            "folder": "",
+            "_modified": 1796023479,
+            "_created": 1796023479,
+            "_id": "6b0d24b774a5acf4bd05972d"
+        },
+        "publishedAt": "2026-11-18",
+        "readingTime": "3 min czytania",
+        "seoDescription": "Praktyczny przewodnik po zagnieżdżaniu bloków w edytorze bowtieCMS, dobieraniu nakładek kolorystycznych i budowaniu kontrastowych banerów.",
+        "sections": [
+            {
+                "component": "cover",
+                "settings": {
+                    "image": {
+                        "path": "/2026/11/30/bowtie-cover-studio.jpg",
+                        "title": "Tło architektoniczne Okładki bowtieCMS",
+                        "mime": "image/jpeg",
+                        "type": "image",
+                        "description": "Ciemna abstrakcyjna kompozycja szkła i granatowego światła",
+                        "tags": [
+                            "bowtieCMS",
+                            "demo"
+                        ],
+                        "size": 515612,
+                        "colors": [],
+                        "width": 1376,
+                        "height": 768,
+                        "altText": "Ciemna abstrakcyjna kompozycja szkła i granatowego światła",
+                        "folder": "",
+                        "_modified": 1796023479,
+                        "_created": 1796023479,
+                        "_id": "6b0d24b774a5acf4bd05972c"
+                    },
+                    "overlayColor": "dark",
+                    "overlayOpacity": "60",
+                    "minHeight": "md",
+                    "verticalAlign": "center",
+                    "blocks": [
+                        {
+                            "component": "cta",
+                            "settings": {
+                                "bgVariant": "transparent",
+                                "textColor": "light",
+                                "align": "center",
+                                "heading": "Warstwy wizualne bezpośrednio w edytorze",
+                                "description": "Łącz zdjęcia tła z półprzezroczystą nakładką oraz dowolnymi blokami zagnieżdżonymi wewnątrz.",
+                                "buttonText": "Zobacz cennik wdrożenia",
+                                "buttonLink": "/cennik"
+                            }
+                        }
+                    ]
+                }
+            },
+            {
+                "component": "text",
+                "settings": {
+                    "bgVariant": "white",
+                    "width": "narrow",
+                    "content": "<h2>Zagnieżdżanie bez kodowania</h2><p>Wewnątrz bloków <strong>Grupa</strong> oraz <strong>Okładka</strong> możesz umieszczać akapity, statystyki, karty kolumnowe czy wezwania do działania. Inspektor po prawej stronie pozwala ustawić układ siatki, promień zaokrąglenia oraz kolor tekstu dopasowany automatycznie do kontrastu tła.</p>"
+                }
+            }
+        ],
+        "_created": 1796042390,
+        "_modified": 1796042390,
+        "_state": 1,
+        "_mby": null,
+        "_cby": null,
+        "_id": "6b0d6e9674a5ac55a746e9bc"
+    }
+]

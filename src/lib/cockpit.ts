@@ -1,3 +1,7 @@
+import demoPages from '../data/demo-pages.json';
+import demoPosts from '../data/demo-posts.json';
+import demoSiteMeta from '../data/demo-site-meta.json';
+
 export interface SiteContact {
   email?: string;
   phone?: string;
@@ -412,6 +416,19 @@ export async function fetchSiteMeta(): Promise<SiteMeta> {
 
   const requestPromise = (async () => {
     const metaUrl = getEnv('BOWTIE_META_URL');
+    if (metaUrl === '') {
+      const raw = demoSiteMeta as Partial<SiteMeta>;
+      return {
+        company_name: raw.company_name?.trim() || DEFAULT_SITE_META.company_name,
+        domain: raw.domain?.trim() || '',
+        logo: raw.logo?.trim() || '',
+        primary_color: raw.primary_color?.trim() || DEFAULT_SITE_META.primary_color,
+        contact: raw.contact ?? DEFAULT_SITE_META.contact,
+        blog: raw.blog ? normalizeBlogSettings(raw.blog) : { ...DEFAULT_BLOG_SETTINGS, enabled: true },
+        theme_layout: (raw.theme_layout as ThemeBuilderLayout | null | undefined) ?? null,
+        translations: raw.translations ? normalizeTranslationSettings(raw.translations) : { ...DEFAULT_TRANSLATION_SETTINGS },
+      };
+    }
     let result: SiteMeta = { ...DEFAULT_SITE_META, blog: { ...DEFAULT_BLOG_SETTINGS } };
 
     if (metaUrl !== '') {
@@ -507,7 +524,14 @@ export async function fetchCollection<T = Record<string, unknown>>(
   const requestPromise = (async () => {
     const apiUrl = getEnv('COCKPIT_API_URL').replace(/\/+$/, '');
     if (apiUrl === '') {
-      console.warn(`[bowtieCMS] Brak zmiennej COCKPIT_API_URL — pomijam pobieranie kolekcji "${model}".`);
+      if (model === 'pages') {
+        const rows = demoPages as unknown as T[];
+        return typeof options?.limit === 'number' ? rows.slice(0, options.limit) : rows;
+      }
+      if (model === 'posts') {
+        const rows = demoPosts as unknown as T[];
+        return typeof options?.limit === 'number' ? rows.slice(0, options.limit) : rows;
+      }
       return [];
     }
 
@@ -589,7 +613,11 @@ export function getAssetUrl(asset: CockpitAsset | string | null | undefined): st
 
   const baseUrl = getEnv('COCKPIT_ASSET_URL').replace(/\/+$/, '');
   if (baseUrl === '') {
-    return rawPath.startsWith('/') ? rawPath : `/${rawPath}`;
+    const clean = rawPath.replace(/^\/+/, '');
+    if (clean.startsWith('storage/uploads/')) {
+      return `/${clean}`;
+    }
+    return `/storage/uploads/${clean}`;
   }
 
   let normalizedPath = rawPath.replace(/^\/+/, '');

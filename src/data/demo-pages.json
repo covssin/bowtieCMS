@@ -1,0 +1,504 @@
+[
+    {
+        "title": "Strona główna",
+        "slug": "home",
+        "seoDescription": "bowtieCMS — świeży, bezpieczny i ultraszybki CMS łączący statyczny frontend Astro 5 z wizualnym edytorem blokowym i wyborem bazy SQLite lub MySQL.",
+        "sections": [
+            {
+                "component": "hero",
+                "settings": {
+                    "heading": "bowtieCMS — świeże spojrzenie na strony firmowe",
+                    "subheading": "Pożegnaj podatności wtyczek i ciężkie szablony. Twórz błyskawiczne, statyczne serwisy w Astro 5 i Tailwind CSS v4 z wizualnym edytorem WYSIWYG oraz wyborem bazy SQLite lub MySQL/MariaDB.",
+                    "ctaText": "Poznaj funkcje",
+                    "ctaLink": "/funkcjonalnosci",
+                    "image": {
+                        "_id": "6b0d24b774a5acf4bd05972b",
+                        "path": "/2026/11/30/bowtie-hero-architecture.jpg",
+                        "title": "Architektura blokowa bowtieCMS",
+                        "mime": "image/jpeg",
+                        "width": 1200,
+                        "height": 896,
+                        "altText": "Izometryczna ilustracja modularnych bloków i interfejsu bowtieCMS",
+                        "type": "image"
+                    },
+                    "imagePosition": "right",
+                    "bgVariant": "muted",
+                    "padding": "lg",
+                    "width": "wide"
+                }
+            },
+            {
+                "component": "stats",
+                "settings": {
+                    "heading": "",
+                    "bgVariant": "white",
+                    "padding": "md",
+                    "items": [
+                        {
+                            "value": "100/100",
+                            "label": "Google Lighthouse",
+                            "detail": "Czysty statyczny HTML/CSS bez ciężkich skryptów"
+                        },
+                        {
+                            "value": "< 50 ms",
+                            "label": "Czas reakcji strony",
+                            "detail": "Brak zapytań do bazy podczas wizyty użytkownika"
+                        },
+                        {
+                            "value": "2 tryby DB",
+                            "label": "SQLite lub MySQL",
+                            "detail": "Wybór silnika bazy danych w kreatorze Kickstart"
+                        },
+                        {
+                            "value": "0",
+                            "label": "Wektorów ataku wtyczek",
+                            "detail": "Odizolowany panel CMS z automatycznym buildem"
+                        }
+                    ]
+                }
+            },
+            {
+                "component": "columns",
+                "settings": {
+                    "heading": "Dlaczego firmy i agencje wybierają bowtieCMS?",
+                    "columnsCount": "3",
+                    "bgVariant": "muted",
+                    "padding": "lg",
+                    "items": [
+                        {
+                            "title": "Edytor blokowy WYSIWYG",
+                            "text": "Układaj strony wizualnie jak w Gutenbergu — z zagnieżdżanymi blokami Grupa i Okładka, zmianą tła, kolorów oraz nakładkami na zdjęcia.",
+                            "linkText": "Zobacz bloki",
+                            "linkUrl": "/funkcjonalnosci"
+                        },
+                        {
+                            "title": "Gotowy na dowolny hosting",
+                            "text": "Rozpakuj paczkę na zwykłym hostingu PHP i wybierz bazę w plikach projektu lub firmową bazę MySQL/MariaDB.",
+                            "linkText": "Sprawdź elastyczność",
+                            "linkUrl": "/elastycznosc"
+                        },
+                        {
+                            "title": "Architektura modułowa",
+                            "text": "Natywny mechanizm addons/ pozwala łatwo dopisywać moduły bramek płatności, bloga, CRM czy integracji zewnętrznych.",
+                            "linkText": "O projekcie",
+                            "linkUrl": "/o-projekcie"
+                        }
+                    ]
+                }
+            },
+            {
+                "component": "cover",
+                "settings": {
+                    "image": {
+                        "_id": "6b0d24b774a5acf4bd05972c",
+                        "path": "/2026/11/30/bowtie-cover-studio.jpg",
+                        "title": "Tło architektoniczne Okładki bowtieCMS",
+                        "mime": "image/jpeg",
+                        "width": 1376,
+                        "height": 768,
+                        "altText": "Ciemna abstrakcyjna kompozycja szkła i granatowego światła",
+                        "type": "image"
+                    },
+                    "overlayColor": "dark",
+                    "overlayOpacity": "65",
+                    "minHeight": "sm",
+                    "verticalAlign": "center",
+                    "align": "center",
+                    "padding": "lg",
+                    "blocks": [
+                        {
+                            "component": "text",
+                            "settings": {
+                                "content": "<h2>Zbuduj nowoczesną stronę bez kompromisów</h2><p>Przetestuj przejrzysty cennik, zobacz jak działa edytor z podglądem na żywo lub skontaktuj się z zespołem z Krakowa.</p>"
+                            }
+                        },
+                        {
+                            "component": "cta",
+                            "settings": {
+                                "heading": "Chcesz wdrożyć bowtieCMS u siebie?",
+                                "description": "Porozmawiajmy o architekturze i dedykowanych modułach.",
+                                "buttonText": "Przejdź do kontaktu",
+                                "buttonLink": "/kontakt",
+                                "bgVariant": "primary",
+                                "padding": "sm"
+                            }
+                        }
+                    ]
+                }
+            }
+        ],
+        "_state": 1,
+        "_created": 1795994665,
+        "_modified": 1796023691,
+        "_id": "6b0cb42974a5ac6dc55d0bdc",
+        "_mby": "6b0cabcf74a5ac7f9ba0e7fa"
+    },
+    {
+        "title": "O projekcie",
+        "slug": "o-projekcie",
+        "seoDescription": "Poznaj historię, założenia i filozofię stojącą za projektem bowtieCMS tworzonym w Krakowie.",
+        "sections": [
+            {
+                "component": "hero",
+                "settings": {
+                    "heading": "Nowoczesny CMS stworzony z myślą o szybkości i prostocie",
+                    "subheading": "bowtieCMS łączy wygodę redakcji znaną z najlepszych edytorów blokowych z bezpieczeństwem statycznych stron generowanych przez Astro 5.",
+                    "image": {
+                        "_id": "6b0d24b774a5acf4bd05972d",
+                        "path": "/2026/11/30/bowtie-studio-krakow.jpg",
+                        "title": "Studio projektowe bowtieCMS w Krakowie",
+                        "mime": "image/jpeg",
+                        "width": 1264,
+                        "height": 848,
+                        "altText": "Minimalistyczne biuro deweloperskie z widokiem na Kraków",
+                        "type": "image"
+                    },
+                    "imagePosition": "right",
+                    "bgVariant": "muted",
+                    "padding": "lg"
+                }
+            },
+            {
+                "component": "text",
+                "settings": {
+                    "bgVariant": "white",
+                    "padding": "lg",
+                    "width": "narrow",
+                    "content": "<h2>Dlaczego powstał bowtieCMS?</h2><p>W klasycznych systemach CMS każda wizyta odwiedzającego uruchamia dziesiątki zapytań PHP i wtyczek narażonych na luki bezpieczeństwa. W <strong>bowtieCMS</strong> warstwa edycji treści jest oddzielona od strony publicznej.</p><ul><li><strong>Bezpieczeństwo z natury</strong> — odwiedzający pobiera czyste pliki HTML, CSS i zoptymalizowane obrazy.</li><li><strong>Swoboda wdrożenia</strong> — panel działa na standardowym hostingu PHP 8.3+ z bazą SQLite w plikach lub MySQL/MariaDB.</li><li><strong>Przejrzystość dla klienta</strong> — rola klienta ukrywa techniczne ustawienia, eksponując prosty edytor podstron i mediów.</li></ul>"
+                }
+            },
+            {
+                "component": "testimonials",
+                "settings": {
+                    "heading": "Opinie o podejściu bowtieCMS",
+                    "bgVariant": "muted",
+                    "padding": "lg",
+                    "items": [
+                        {
+                            "quote": "Oddzielenie lekkiego panelu Cockpit CMS od statycznego Astro 5 wyeliminowało problemy z aktualizacjami wtyczek na stronach firmowych.",
+                            "author": "Krzysztof Mucha",
+                            "role": "Autor bowtieCMS · Kraków",
+                            "rating": "5"
+                        },
+                        {
+                            "quote": "Nowy edytor z podglądem bloków na żywo, zagnieżdżaniem Grupy i Okładki oraz trybem jasnym i ciemnym sprawia, że klienci od razu rozumieją układ strony.",
+                            "author": "Zespół Wdrożeniowy",
+                            "role": "Projektowanie i UX",
+                            "rating": "5"
+                        },
+                        {
+                            "quote": "Wybór bazy danych w instalatorze Kickstart — pliki SQLite lub hostingowy MySQL — sprawia, że wdrożenie trwa kilka minut.",
+                            "author": "Partner Technologiczny",
+                            "role": "Hosting & DevOps",
+                            "rating": "5"
+                        }
+                    ]
+                }
+            },
+            {
+                "component": "cta",
+                "settings": {
+                    "heading": "Sprawdź model współpracy i cennik",
+                    "description": "Zobacz dostępne warianty licencyjne oraz możliwości rozbudowy modułowej.",
+                    "buttonText": "Zobacz cennik",
+                    "buttonLink": "/cennik",
+                    "bgVariant": "primary"
+                }
+            }
+        ],
+        "_state": 1,
+        "_created": 1795994666,
+        "_modified": 1796023691,
+        "_id": "6b0cb42974a5ac6dc55d0bdd"
+    },
+    {
+        "title": "Funkcjonalności",
+        "slug": "funkcjonalnosci",
+        "seoDescription": "Przegląd funkcji bowtieCMS: wizualny edytor WYSIWYG, bloki Grupa i Okładka, tryb jasny/ciemny, wielojęzyczność i rozbudowa modułowa.",
+        "sections": [
+            {
+                "component": "hero",
+                "settings": {
+                    "heading": "Funkcje zaprojektowane dla redaktorów i programistów",
+                    "subheading": "Wizualna edycja sekcji w stylu WordPress Gutenberga, swobodna zmiana kolorów i teł obrazkowych, tryb ciemny/jasny oraz tłumaczenia .pot/.po.",
+                    "bgVariant": "primary",
+                    "padding": "lg",
+                    "align": "center"
+                }
+            },
+            {
+                "component": "group",
+                "settings": {
+                    "layoutMode": "grid",
+                    "gap": "lg",
+                    "radius": "xl",
+                    "bordered": true,
+                    "bgVariant": "muted",
+                    "padding": "lg",
+                    "blocks": [
+                        {
+                            "component": "image",
+                            "settings": {
+                                "image": {
+                                    "_id": "6b0d24b774a5acf4bd05972e",
+                                    "path": "/2026/11/30/bowtie-modular-blocks.jpg",
+                                    "title": "Rozbudowa modułowa bowtieCMS",
+                                    "mime": "image/jpeg",
+                                    "width": 1024,
+                                    "height": 1024,
+                                    "altText": "Modularne klocki 3D reprezentujące wtyczki i rozszerzenia bowtieCMS",
+                                    "type": "image"
+                                },
+                                "alt": "Modułowa architektura bowtieCMS",
+                                "caption": "Architektura gotowa na moduły płatności, bloga i własne rozszerzenia"
+                            }
+                        },
+                        {
+                            "component": "text",
+                            "settings": {
+                                "content": "<h2>Rozbudowa modułowa (Addons)</h2><p>Kokpit bowtieCMS opiera się na modularnym rdzeniu, który automatycznie wczytuje rozszerzenia z katalogu <code>cms/addons/</code>.</p><p>W kolejnym etapie rozwoju system można rozbudować o dedykowany <strong>Panel Modułów</strong> oraz wtyczki biznesowe:</p><ul><li><strong>Moduł płatności online</strong> (Stripe, Przelewy24, PayU) z bezpiecznymi endpointami PHP i webhookami.</li><li><strong>Moduł blogowy</strong> z kategoriami, tagami i statycznym generowaniem wpisów <code>/blog</code> w Astro.</li><li><strong>Własne bloki i kolekcje</strong> dopasowane do branży klienta.</li></ul>"
+                            }
+                        }
+                    ]
+                }
+            },
+            {
+                "component": "columns",
+                "settings": {
+                    "heading": "Kompletny zestaw narzędzi w standardzie",
+                    "columnsCount": "3",
+                    "bgVariant": "white",
+                    "padding": "lg",
+                    "items": [
+                        {
+                            "title": "Bloki i zagnieżdżanie",
+                            "text": "Hero, Tekst, Obraz, CTA, Kolumny, Cennik, Statystyki, Opinie, FAQ, Kontakt oraz kontenery Grupa i Okładka.",
+                            "linkText": "",
+                            "linkUrl": ""
+                        },
+                        {
+                            "title": "Pełna kontrola tła",
+                            "text": "Dowolny kolor HEX, automatyczny kontrast tekstu oraz nakładki kolorystyczne na obrazy w tle dla każdego bloku.",
+                            "linkText": "",
+                            "linkUrl": ""
+                        },
+                        {
+                            "title": "Tryb jasny, ciemny i PL/EN",
+                            "text": "Przełącznik motywu Light/Dark w nagłówku oraz pełne wsparcie tłumaczeń interfejsu przez pliki Gettext (.pot/.po).",
+                            "linkText": "",
+                            "linkUrl": ""
+                        }
+                    ]
+                }
+            },
+            {
+                "component": "faq",
+                "settings": {
+                    "heading": "Najczęściej zadawane pytania techniczne",
+                    "subheading": "Sprawdź, jak wygląda codzienna praca z bowtieCMS.",
+                    "bgVariant": "muted",
+                    "items": [
+                        {
+                            "question": "Czy miniaturki obrazów działają od razu na każdym hostingu?",
+                            "answer": "Tak. Kokpit wykorzystuje rozszerzenie PHP GD i generuje zoptymalizowane miniaturki WebP w katalogu storage/tmp/thumbs/ bezpiecznie udostępnionym w regułach serwera."
+                        },
+                        {
+                            "question": "Jak dodać nowy moduł, np. bramkę płatności lub blog?",
+                            "answer": "Wystarczy utworzyć folder w cms/addons/<NazwaModulu>/ z plikami bootstrap.php, admin.php i api.php oraz dodać widoki Astro w src/pages/."
+                        },
+                        {
+                            "question": "Czy zmiana treści automatycznie aktualizuje stronę?",
+                            "answer": "Tak — zapis wpisu w CMS wysyła webhook do GitHub Actions, który przebudowuje paczkę Astro SSG i wysyła ją na serwer."
+                        }
+                    ]
+                }
+            }
+        ],
+        "_state": 1,
+        "_created": 1795994667,
+        "_modified": 1796023691,
+        "_id": "6b0cb42974a5ac6dc55d0bde"
+    },
+    {
+        "title": "Elastyczność",
+        "slug": "elastycznosc",
+        "seoDescription": "Elastyczność bowtieCMS: wybór bazy danych SQLite lub MySQL/MariaDB, własne moduły PHP i pełna kontrola nad kodem Astro.",
+        "sections": [
+            {
+                "component": "hero",
+                "settings": {
+                    "heading": "Jedno narzędzie — pełna swoboda bazy danych i kodu",
+                    "subheading": "Zacznij na lekkich plikach SQLite albo podepnij hostingową bazę MySQL/MariaDB jednym wyborem podczas pierwszej instalacji.",
+                    "image": {
+                        "_id": "6b0d24b774a5acf4bd05972e",
+                        "path": "/2026/11/30/bowtie-modular-blocks.jpg",
+                        "title": "Rozbudowa modułowa bowtieCMS",
+                        "mime": "image/jpeg",
+                        "width": 1024,
+                        "height": 1024,
+                        "altText": "Modularne klocki 3D reprezentujące wtyczki i rozszerzenia bowtieCMS",
+                        "type": "image"
+                    },
+                    "imagePosition": "left",
+                    "bgVariant": "dark",
+                    "padding": "lg"
+                }
+            },
+            {
+                "component": "text",
+                "settings": {
+                    "bgVariant": "white",
+                    "padding": "lg",
+                    "width": "narrow",
+                    "content": "<h2>Architektura gotowa na rozwój firmy</h2><p>bowtieCMS nie zamyka projektu w sztywnych ramach jednego szablonu ani narzuconej bazy danych:</p><ol><li><strong>Wybór bazy przy starcie (Kickstart)</strong> — dla mniejszych wizytówek wystarczy samowystarczalny SQLite w plikach projektu, a dla dużych serwisów i wymogów IT działa wbudowany sterownik MySQL/MariaDB.</li><li><strong>Rozbudowa panelu przez addons/</strong> — moduły płatności online (np. Przelewy24, Stripe, PayU) działają bezpiecznie po stronie PHP w Cockpit CMS, a moduł bloga bez wysiłku generuje statyczne wpisy Astro.</li><li><strong>Czysty Tailwind CSS v4 i TypeScript</strong> — pełna kontrola nad wydajnością i dostępnością WCAG każdego komponentu.</li></ol>"
+                }
+            },
+            {
+                "component": "cta",
+                "settings": {
+                    "heading": "Zobacz przejrzyste pakiety i plany rozwoju",
+                    "description": "Porównaj wariant open-source oraz pakiety wdrożeniowe i partnerskie.",
+                    "buttonText": "Przejdź do cennika",
+                    "buttonLink": "/cennik",
+                    "bgVariant": "primary"
+                }
+            }
+        ],
+        "_state": 1,
+        "_created": 1795994668,
+        "_modified": 1796023691,
+        "_id": "6b0cb42974a5ac6dc55d0bdf"
+    },
+    {
+        "title": "Cennik",
+        "slug": "cennik",
+        "seoDescription": "Cennik bowtieCMS i planowany model biznesowy dla wdrożeń firmowych oraz modułów dodatkowych.",
+        "sections": [
+            {
+                "component": "hero",
+                "settings": {
+                    "heading": "Przejrzysty cennik i rozwijany model biznesowy",
+                    "subheading": "Rdzeń bowtieCMS rozwijany jest jako lekkie, otwarte narzędzie. Szczegółowa oferta modułów komercyjnych i pakietów wsparcia jest w trakcie klarowania.",
+                    "bgVariant": "muted",
+                    "padding": "md",
+                    "align": "center"
+                }
+            },
+            {
+                "component": "pricing",
+                "settings": {
+                    "heading": "Dostępne warianty współpracy",
+                    "subheading": "Finalny cennik modułów dodatkowych jest dopracowywany — poniżej aktualne kierunki oferty.",
+                    "bgVariant": "white",
+                    "padding": "lg",
+                    "plans": [
+                        {
+                            "name": "Rdzeń Open-Source",
+                            "price": "0 zł",
+                            "period": "na własnym hostingu",
+                            "description": "Kompletny starter Astro 5 + Cockpit CMS v2 do samodzielnych wdrożeń.",
+                            "features": "Edytor WYSIWYG z zagnieżdżaniem\nTryb jasny/ciemny i PL/EN (.pot/.po)\nWybór SQLite lub MySQL/MariaDB\nAutomatyczny deploy GitHub Actions",
+                            "ctaText": "Skontaktuj się",
+                            "ctaLink": "/kontakt",
+                            "highlighted": false
+                        },
+                        {
+                            "name": "Wdrożenie Studio",
+                            "price": "od 1 900 zł",
+                            "period": "wycena projektowa",
+                            "description": "Kompleksowe uruchomienie pod markę firmy na Twoim hostingu.",
+                            "features": "Dedykowany projekt UI i bloków\nKonfiguracja bazy MySQL i SSL\nPodpięcie GitHub Actions + FTP\nSzkolenie zespołu i wsparcie",
+                            "ctaText": "Zamów wycenę",
+                            "ctaLink": "/kontakt",
+                            "highlighted": true
+                        },
+                        {
+                            "name": "Moduły & Partnerstwo",
+                            "price": "W trakcie klarowania",
+                            "period": "model licencyjny / abonament",
+                            "description": "Przyszły Panel Modułów: płatności online, blog, formularze pro i integracje.",
+                            "features": "Moduł płatności (Stripe / P24)\nModuł blogowy i aktualności\nDedykowane wsparcie SLA",
+                            "ctaText": "Zapytaj o współpracę",
+                            "ctaLink": "/kontakt",
+                            "highlighted": false
+                        }
+                    ]
+                }
+            },
+            {
+                "component": "faq",
+                "settings": {
+                    "heading": "Pytania o cennik i licencjonowanie",
+                    "bgVariant": "muted",
+                    "items": [
+                        {
+                            "question": "Czy w wariancie Open-Source są ukryte opłaty miesięczne?",
+                            "answer": "Nie. Płacisz wyłącznie za swój własny tani hosting PHP i domenę (lub darmowe repozytorium GitHub Actions)."
+                        },
+                        {
+                            "question": "Jak będzie wyglądać model płatnych modułów w przyszłości?",
+                            "answer": "Model biznesowy jest w trakcie klarowania — planowane są lekkie rozszerzenia w ramach Panelu Modułów (m.in. bramki płatności i rozbudowany blog)."
+                        }
+                    ]
+                }
+            }
+        ],
+        "_state": 1,
+        "_created": 1795994669,
+        "_modified": 1796023691,
+        "_id": "6b0cb42974a5ac6dc55d0be0"
+    },
+    {
+        "title": "Kontakt",
+        "slug": "kontakt",
+        "seoDescription": "Skontaktuj się z twórcą bowtieCMS — e-mail kontakt@kmucha.pl, telefon +48 797 455 805, lokalizacja Kraków.",
+        "sections": [
+            {
+                "component": "cover",
+                "settings": {
+                    "image": {
+                        "_id": "6b0d24b774a5acf4bd05972d",
+                        "path": "/2026/11/30/bowtie-studio-krakow.jpg",
+                        "title": "Studio projektowe bowtieCMS w Krakowie",
+                        "mime": "image/jpeg",
+                        "width": 1264,
+                        "height": 848,
+                        "altText": "Minimalistyczne biuro deweloperskie z widokiem na Kraków",
+                        "type": "image"
+                    },
+                    "overlayColor": "dark",
+                    "overlayOpacity": "65",
+                    "minHeight": "sm",
+                    "verticalAlign": "center",
+                    "align": "center",
+                    "padding": "lg",
+                    "blocks": [
+                        {
+                            "component": "text",
+                            "settings": {
+                                "content": "<h1>Porozmawiajmy o Twoim serwisie w bowtieCMS</h1><p>Masz pytania dotyczące wdrożenia, modułów płatności, bloga lub hostingu? Napisz przez formularz poniżej lub skontaktuj się bezpośrednio z Krakowa.</p>"
+                            }
+                        }
+                    ]
+                }
+            },
+            {
+                "component": "contact",
+                "settings": {
+                    "heading": "Dane kontaktowe",
+                    "description": "Odpowiadam sprawnie w dni robocze — pomagam w doborze architektury, migracjach i wdrożeniach bowtieCMS.",
+                    "email": "kontakt@kmucha.pl",
+                    "phone": "+48 797 455 805",
+                    "address": "Kraków",
+                    "submitText": "Wyślij wiadomość",
+                    "bgVariant": "white",
+                    "padding": "lg"
+                }
+            }
+        ],
+        "_state": 1,
+        "_created": 1795994670,
+        "_modified": 1796023691,
+        "_id": "6b0cb42974a5ac6dc55d0be1"
+    }
+]
